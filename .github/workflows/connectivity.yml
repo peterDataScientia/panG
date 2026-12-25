@@ -1,0 +1,35 @@
+name: Galaxy connectivity
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Galaxy server
+        type: choice
+        options:
+          - both
+          - GU
+          - GE
+        default: both
+permissions:
+  contents: read
+jobs:
+  connectivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test Galaxy authentication
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          TARGET: ${{ inputs.target }}
+        run: python -m pang.connectivity "$TARGET"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: connectivity-report
+          path: results/connectivity.json
