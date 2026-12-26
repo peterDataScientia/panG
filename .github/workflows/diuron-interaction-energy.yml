@@ -1,0 +1,38 @@
+name: GU Diuron Stage 11 interaction energy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diuron-interaction-energy.yml'
+      - 'pang/diuron_interaction_energy.py'
+permissions:
+  contents: read
+jobs:
+  energy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: pang-gmx
+          create-args: >-
+            -c conda-forge
+            python=3.12
+            gromacs=2026.3=nompi_h26635d9_100
+          cache-environment: true
+      - name: Audit and extract existing pair energies
+        shell: bash -el {0}
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          gmx --version
+          python -m pang.diuron_interaction_energy
+      - name: Upload energy audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diuron-stage11-interaction-energy
+          path: results/diuron_interaction_energy/
+          if-no-files-found: warn
