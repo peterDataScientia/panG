@@ -1,0 +1,39 @@
+name: DIURON trajectory and energy verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diuron_trajectory.yml'
+      - 'pang/diuron_trajectory.py'
+permissions:
+  contents: read
+concurrency:
+  group: diuron-trajectory-audit
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: pang-gmx
+          create-args: >-
+            -c conda-forge
+            gromacs=2026.3=nompi_h26635d9_100
+          cache-environment: true
+      - name: Validate Galaxy trajectories and energies
+        shell: bash -el {0}
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          gmx --version
+          python -m pang.diuron_trajectory
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diuron-trajectory-energy-audit
+          path: results/diuron_trajectory/
