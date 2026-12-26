@@ -1,0 +1,40 @@
+name: Galaxy account identity
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/account_identity.yml'
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Print authenticated usernames
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json
+          from pang.connectivity import SERVERS, get_json
+          results = []
+          for profile, url in SERVERS.items():
+              try:
+                  user = get_json(url + "/api/users/current", os.environ[profile + "_API_KEY"])
+                  if not user.get("id") or user.get("is_anonymous"):
+                      raise ValueError("Authentication not confirmed")
+                  username = user.get("username")
+                  results.append({"profile": profile, "username": username, "status": "PASS" if username else "USERNAME_NOT_EXPOSED"})
+              except Exception as e:
+                  results.append({"profile": profile, "status": "FAIL", "error_type": type(e).__name__})
+          print(json.dumps(results, indent=2))
+          raise SystemExit(any(r["status"] == "FAIL" for r in results))
+          PY
