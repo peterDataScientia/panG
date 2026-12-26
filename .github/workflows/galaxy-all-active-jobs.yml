@@ -1,0 +1,31 @@
+name: Galaxy all accounts active jobs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/galaxy-all-active-jobs.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from pang.connectivity import SERVERS,get_json
+          for name,base in SERVERS.items():
+              try:
+                  key=os.environ[name+"_API_KEY"]
+                  if not key: raise ValueError("Missing key")
+                  histories=get_json(base+"/api/histories",key)
+                  for state in ("running","queued","new","waiting","error"):
+                      jobs=get_json(base+"/api/jobs?state="+state,key)
+                      print(json.dumps({"account":name,"state":state,"count":len(jobs),"jobs":[{k:j.get(k) for k in ("id","tool_id","history_id","create_time","update_time","state")} for j in jobs] if state!="error" else []}),flush=True)
+                  print(json.dumps({"account":name,"histories":[{"id":h.get("id"),"name":h.get("name")} for h in histories]}))
+              except Exception as e:
+                  print(name,"AUDIT_FAILED",type(e).__name__,flush=True)
+          PY
