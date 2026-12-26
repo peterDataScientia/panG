@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/diuron-hbond.yml'
+      - 'pang/diuron_hbond.py'
 permissions:
   contents: read
 jobs:
