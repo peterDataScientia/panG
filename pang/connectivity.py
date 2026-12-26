@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
-SERVERS = {"GU": "https://usegalaxy.org", "GE": "https://usegalaxy.eu"}
+SERVERS = {"GU": "https://usegalaxy.org", "GE": "https://usegalaxy.eu", "GE2": "https://usegalaxy.eu"}
 
 def get_json(url, key=None):
     headers = {"Accept": "application/json"}
@@ -38,9 +38,10 @@ def check(name):
 
 def main():
     target = sys.argv[1] if len(sys.argv) > 1 else "both"
-    if target not in (*SERVERS, "both"):
-        raise SystemExit("Choose GU, GE or both")
-    results = [check(name) for name in (SERVERS if target == "both" else [target])]
+    if target not in (*SERVERS, "both", "all"):
+        raise SystemExit("Choose GU, GE, GE2, both or all")
+    targets = list(SERVERS) if target == "all" else (["GU", "GE"] if target == "both" else [target])
+    results = [check(name) for name in targets]
     report = json.dumps(results, indent=2)
     Path("results").mkdir(exist_ok=True)
     Path("results/connectivity.json").write_text(report + "\n")
