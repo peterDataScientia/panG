@@ -1,0 +1,33 @@
+name: GE CBSD MSA status
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ge_msa_status.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect MSA jobs
+        env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,datetime
+          from pang.connectivity import SERVERS,get_json
+          ids = ["4838ba20a6d86765727b3ce00a4cd009","4838ba20a6d86765053207661421ec9e","4838ba20a6d86765308cfe732232d89e","4838ba20a6d867659c84ebcf86e4d2bb"]
+          now=datetime.datetime.now(datetime.timezone.utc)
+          results=[]
+          for jid in ids:
+              try:
+                  j=get_json(SERVERS["GE"]+"/api/jobs/"+jid,os.environ["GE_API_KEY"])
+                  results.append({k:j.get(k) for k in ("id","state","create_time","update_time","exit_code","tool_id")})
+              except Exception as exc:
+                  results.append({"id":jid,"error":type(exc).__name__})
+          print(json.dumps({"checked_at":now.isoformat(),"jobs":results},indent=2))
+          PY
