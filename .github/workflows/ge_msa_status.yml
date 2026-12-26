@@ -27,6 +27,23 @@ jobs:
               try:
                   j=get_json(SERVERS["GE"]+"/api/jobs/"+jid,os.environ["GE_API_KEY"])
                   row={k:j.get(k) for k in ("id","state","create_time","update_time","exit_code","tool_id")}
+                  params=j.get("params",{})
+                  row["parameter_names"]=list(params) if isinstance(params,dict) else []
+                  row["database_settings"]={}
+                  if isinstance(params,dict):
+                      import re
+                      def inspect(value,label):
+                          if isinstance(value,str):
+                              try: value=json.loads(value)
+                              except (ValueError,TypeError): pass
+                          if isinstance(value,dict):
+                              for k,v in value.items(): inspect(v,label+"|"+k)
+                          elif isinstance(value,list):
+                              for i,v in enumerate(value): inspect(v,label+"|"+str(i))
+                          elif re.search(r"database|uniref|uniprot|msa_mode|pair_mode|use_env|template|(^|[|_])db($|[|_])|mmseqs",label,re.I):
+                              if isinstance(value,(bool,int,float)) or (isinstance(value,str) and len(value)<100 and re.fullmatch(r"[a-zA-Z0-9 ._+\-]+",value)):
+                                  row["database_settings"][label]=value
+                      for k,v in params.items(): inspect(v,k)
                   row["input_datasets"]=[]
                   def walk(value, label=""):
                       if isinstance(value,dict):
