@@ -1,0 +1,37 @@
+name: GU Diuron Stage 10 hydrogen bonds
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diuron-hbond.yml'
+permissions:
+  contents: read
+jobs:
+  hbond:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: pang-gmx
+          create-args: >-
+            -c conda-forge
+            python=3.12
+            gromacs=2026.3=nompi_h26635d9_100
+          cache-environment: true
+      - name: Analyze direct hydrogen bonds
+        shell: bash -el {0}
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          gmx --version
+          python -m pang.diuron_hbond
+      - name: Upload hydrogen bond results and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diuron-stage10-hbond
+          path: results/diuron_hbond/
+          if-no-files-found: warn
