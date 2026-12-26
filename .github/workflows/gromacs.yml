@@ -1,0 +1,32 @@
+name: GROMACS installation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gromacs.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Install GROMACS
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gromacs
+      - name: Verify GROMACS
+        run: |
+          mkdir -p results/gromacs
+          set -o pipefail
+          gmx --version 2>&1 | tee results/gromacs/version.txt
+          gmx help > results/gromacs/help.txt
+          dpkg-query -W gromacs > results/gromacs/package.txt
+          nproc > results/gromacs/cpu_count.txt
+          free -h > results/gromacs/memory.txt
+      - name: Upload verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: gromacs-installation-report
+          path: results/gromacs/
