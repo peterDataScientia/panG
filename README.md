@@ -16,3 +16,6 @@ Local: Python 3.11+, set the corresponding environment variables and run `python
 
 ## Stage 05 — Resource discovery
 Run Actions → Galaxy resource discovery or push changes to its Python module/workflow. It produces a read-only JSON inventory per profile and a summary artifact. Tool keyword matches are candidates, not verified execution capability. CPU, RAM and GPU allocations require separate authorized tests. No jobs are submitted by discovery.
+
+## Stage 06 — Remote job smoke test
+The `Galaxy remote job smoke test` workflow uses BioBlend 1.10.0 to create a dedicated synthetic test history, upload three text lines, run the Galaxy `Select first` tool (`Show beginning1`), wait for the output, and download/validate the expected first two lines. An initial workflow-path push triggers GU; manual runs allow a single authorized profile. The test history is retained for audit. The `galaxy-smoke-report` artifact records input, output, job IDs and validation status. No GPU requests or automatic account switching are performed.
