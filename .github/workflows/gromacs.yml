@@ -31,6 +31,30 @@ jobs:
           micromamba list -n pang-gmx --explicit > results/gromacs/environment.txt
           nproc > results/gromacs/cpu_count.txt
           free -h > results/gromacs/memory.txt
+      - name: Verify installed force fields
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          mkdir -p results/gromacs
+          TOPDIR="$CONDA_PREFIX/share/gromacs/top"
+          test -d "$TOPDIR"
+          export GMXLIB="$TOPDIR"
+          echo "GROMACS force-field directory: $GMXLIB"
+          count=0
+          for ff in "$TOPDIR"/*.ff; do
+            test -d "$ff" || continue
+            test -s "$ff/forcefield.itp" || continue
+            name="$(basename "$ff")"
+            printf '%s\n' "$name" | tee -a results/gromacs/forcefields.txt
+            count=$((count+1))
+          done
+          printf 'Verified force fields: %s\n' "$count" | tee results/gromacs/forcefield_count.txt
+          test "$count" -gt 0
+          for ff in oplsaa amber99sb-ildn charmm27; do
+            test -s "$TOPDIR/$ff.ff/forcefield.itp"
+            echo "$ff: PASS"
+          done
+          printf 'GMXLIB=%s\n' "$GMXLIB" >> "$GITHUB_ENV"
       - name: Upload verification
         if: always()
         uses: actions/upload-artifact@v4
