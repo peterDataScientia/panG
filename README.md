@@ -14,4 +14,5 @@ Run Actions → Galaxy connectivity → Run workflow. Select a single profile, `
 
 Local: Python 3.11+, set the corresponding environment variables and run `python -m pang.connectivity all`.
 
-This release tests connectivity only; resource allocation and job submission are future stages.
+## Stage 05 — Resource discovery
+Run Actions → Galaxy resource discovery or push changes to its Python module/workflow. It produces a read-only JSON inventory per profile and a summary artifact. Tool keyword matches are candidates, not verified execution capability. CPU, RAM and GPU allocations require separate authorized tests. No jobs are submitted by discovery.
