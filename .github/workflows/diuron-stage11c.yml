@@ -1,0 +1,33 @@
+name: GU Diuron Stage 11C energy rerun
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diuron-stage11c.yml'
+      - 'pang/diuron_energy_rerun.py'
+permissions:
+  contents: read
+jobs:
+  rerun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: gmx
+          create-args: >-
+            python=3.12
+            gromacs=2026.3
+          init-shell: bash
+      - name: Run energy analysis
+        shell: bash -el {0}
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: python -m pang.diuron_energy_rerun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diuron-stage11c-energy
+          path: results/diuron_stage11c/
