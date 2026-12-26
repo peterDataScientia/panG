@@ -40,13 +40,18 @@ def main():
                     raise ValueError("Invalid carbon/diuron selections")
                 row.update(carbon_atoms=len(g["CAR"]),diuron_atoms=len(g["LIG"]))
                 num=dest/"hbnum.xvg"
-                gmx(["hbond","-f",str(xtc),"-s",str(tpr),"-n",str(ndx),
-                     "-r",'group "CAR"',"-t",'group "LIG"',
-                     "-ae","O","-hbr","0.35","-hba","30","-cutoff","0.35",
-                     "-pbc","-num",str(num),"-dan",str(dest/"donors_acceptors.xvg"),
-                     "-o",str(dest/"hbond.ndx"),"-pf"],dest/"hbond.log")
+                # Legacy engine uses atom names and bonded hydrogens; oxygen-only acceptors.
+                try:
+                    gmx(["hbond-legacy","-f",str(xtc),"-s",str(tpr),"-n",str(ndx),
+                         "-r","0.35","-a","30","-da","-nonitacc",
+                         "-num",str(num),"-hbn",str(dest/"hbond.ndx")],
+                        dest/"hbond.log","0\n1\n")
+                except ValueError:
+                    print(label, (dest/"hbond.log").read_text()[-6000:],flush=True)
+                    raise
+                row["engine"]="hbond-legacy"
                 data=xvg_data(num)
-                if len(data)!=1001 or any(len(a)!=2 for a in data):
+                if len(data)!=1001 or any(len(a) not in (2,3) for a in data):
                     raise ValueError("Unexpected hydrogen-bond series dimensions")
                 times=[a[0] for a in data]
                 vals=[a[1] for a in data]
@@ -62,7 +67,7 @@ def main():
                            second_half_mean_hbonds=statistics.fmean(half),
                            second_half_occupancy_pct=100*sum(v>0 for v in half)/len(half),
                            frames_with_hbonds=sum(v>0 for v in vals),status="PASS")
-            # Per-frame index retains donor/hydrogen/acceptor IDs for subsequent atom-specific audit.
+            # Index retains donor/hydrogen/acceptor IDs for subsequent atom-specific audit.
         except Exception as exc:
             row["error"]=str(exc) if isinstance(exc,ValueError) else type(exc).__name__
         rows.append(row)
@@ -73,7 +78,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     (OUT/"README.txt").write_text(
-        "Direct carbon–diuron hydrogen bonds; oxygen acceptors only (urea nitrogen excluded), "
+        "Direct carbon–diuron hydrogen bonds using GROMACS hbond-legacy; oxygen acceptors only (urea nitrogen excluded), "
         "N/O donors with topology-bonded hydrogens; donor–acceptor cutoff 0.35 nm, "
         "A-D-H angle <=30 degrees, periodic boundaries. "
         "Occupancy is fraction of sampled frames with at least one direct hydrogen bond. "
