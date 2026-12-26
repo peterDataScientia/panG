@@ -47,3 +47,41 @@ jobs:
                   results.append({"id":jid,"error":type(exc).__name__})
           print(json.dumps({"checked_at":now.isoformat(),"jobs":results},indent=2))
           PY
+
+      - name: Verify FASTA sizes and amino acid lengths
+        env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          from pang.connectivity import SERVERS
+          ids={"MES03":"40160950115d555e9845a1306606d0a9","CBSV_HAM1":"40160950115d555eedcdb2508547c6eb","UCBSV_HAM1":"40160950115d555e52b7c40153b2ff82","MES15":"40160950115d555e0493e99f7ab700a2"}
+          reports=[]
+          for name,dsid in ids.items():
+              try:
+                  req=urllib.request.Request(SERVERS["GE"]+"/api/datasets/"+dsid+"/display",headers={"x-api-key":os.environ["GE_API_KEY"]})
+                  with urllib.request.urlopen(req,timeout=30) as resp: raw=resp.read(1024*1024+1)
+                  if len(raw)>1024*1024: raise ValueError("FASTA exceeds audit limit")
+                  records=[]; header=None; sequence=[]
+                  for line in raw.decode("utf-8").splitlines():
+                      if line.startswith(">"):
+                          if header is not None: records.append((header,"".join(sequence)))
+                          header=line[1:];sequence=[]
+                      elif line.strip():
+                          if header is None: raise ValueError("Non-FASTA response")
+                          sequence.append("".join(line.split()).upper())
+                  if header is not None: records.append((header,"".join(sequence)))
+                  if not records: raise ValueError("No FASTA records")
+                  record_lengths=[]; total=0
+                  for h,s in records:
+                      chains=s.split(":")
+                      if not all(c and c.isalpha() and c.isascii() for c in chains): raise ValueError("Unexpected protein sequence")
+                      lengths=[len(c) for c in chains]
+                      total+=sum(lengths)
+                      record_lengths.append({"chain_lengths_aa":lengths,"total_aa":sum(lengths),"identical_chains":len(chains)>1 and len(set(chains))==1})
+                  reports.append({"target":name,"file_bytes":len(raw),"records":len(records),"sequence_lengths":record_lengths,"total_aa":total})
+              except Exception as e:
+                  reports.append({"target":name,"error":type(e).__name__})
+          print(json.dumps(reports,indent=2))
+          raise SystemExit(any("error" in r for r in reports))
+          PY
