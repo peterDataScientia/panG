@@ -1,0 +1,36 @@
+name: Find activated carbon project
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/find_activated_carbon.yml'
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find histories by project keywords
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,re,json
+          from pang.connectivity import SERVERS,get_json
+          pattern=re.compile(r"activated|carbon|diuron|baobab|adsorp",re.I)
+          results=[]
+          for profile,url in SERVERS.items():
+              try:
+                  histories=get_json(url+"/api/histories",os.environ[profile+"_API_KEY"])
+                  available=[h for h in histories if not h.get("deleted") and not h.get("purged")]
+                  matches=[{k:h.get(k) for k in ("id","name","update_time")} for h in available if pattern.search(h.get("name") or "")]
+                  results.append({"profile":profile,"histories_checked":len(available),"matches":matches})
+              except Exception as e:
+                  results.append({"profile":profile,"error":type(e).__name__})
+          print(json.dumps(results,indent=2))
+          PY
