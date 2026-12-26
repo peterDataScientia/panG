@@ -1,0 +1,45 @@
+name: Galaxy remote job smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Authorized Galaxy profile
+        type: choice
+        options:
+          - GU
+          - GE
+          - GE2
+        default: GU
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/smoke.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pang-smoke-${{ inputs.profile || 'GU' }}
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install BioBlend
+        run: python -m pip install bioblend==1.10.0
+      - name: Submit and validate synthetic job
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+          PROFILE: ${{ inputs.profile || 'GU' }}
+        run: python -m pang.smoke "$PROFILE"
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: galaxy-smoke-report
+          path: results/smoke/
