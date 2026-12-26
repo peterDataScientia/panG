@@ -1,0 +1,31 @@
+name: DIURON activated carbon progress
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diuron_history.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect existing history datasets and jobs
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,collections
+          from pang.connectivity import SERVERS,get_json
+          base=SERVERS["GU"]
+          key=os.environ["GU_API_KEY"]
+          hid="bbd44e69cb8906b5496af3ce7f3c1c84"
+          h=get_json(base+"/api/histories/"+hid,key)
+          items=get_json(base+"/api/histories/"+hid+"/contents",key)
+          rows=[{k:x.get(k) for k in ("hid","id","name","state","extension","history_content_type","visible","deleted","purged","update_time")} for x in items if not x.get("deleted") and not x.get("purged")]
+          jobs=get_json(base+"/api/jobs?history_id="+hid,key)
+          print(json.dumps({"history":h.get("name"),"history_id":hid,"dataset_count":len(rows),"dataset_states":dict(collections.Counter(x.get("state") for x in rows)),"datasets":rows,"job_states":dict(collections.Counter(x.get("state") for x in jobs)),"jobs":[{k:j.get(k) for k in ("id","tool_id","state","create_time","update_time")} for j in jobs]},indent=2))
+          PY
