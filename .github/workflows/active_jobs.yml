@@ -1,0 +1,42 @@
+name: Galaxy active jobs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/active_jobs.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Inspect active Galaxy jobs
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pang.connectivity import SERVERS, get_json
+          results = []
+          for profile, url in SERVERS.items():
+              try:
+                  active = []
+                  for state in ('new', 'queued', 'running', 'waiting', 'paused'):
+                      jobs = get_json(url + '/api/jobs?state=' + state, os.environ[profile + '_API_KEY'])
+                      if not isinstance(jobs, list):
+                          raise ValueError('Unexpected response')
+                      active.extend({k: j.get(k) for k in ('id','tool_id','state','create_time','update_time','history_id')} for j in jobs)
+                  results.append({'profile':profile,'status':'PASS','active_count':len(active),'jobs':active})
+              except Exception as exc:
+                  results.append({'profile':profile,'status':'FAIL','error_type':type(exc).__name__})
+          print(json.dumps(results, indent=2))
+          raise SystemExit(any(r['status'] != 'PASS' for r in results))
+          PY
