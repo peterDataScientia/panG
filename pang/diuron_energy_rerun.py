@@ -7,7 +7,9 @@ OUT=Path("results/diuron_stage11c").resolve()
 def gmx(args,log,stdin=None):
     p=subprocess.run(["gmx",*map(str,args)],input=stdin,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=7200)
     log.write_text(p.stdout)
-    if p.returncode: raise ValueError("Failed: "+args[0])
+    if p.returncode:
+        print(p.stdout,flush=True)
+        raise ValueError("Failed: "+args[0])
     return p.stdout
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
