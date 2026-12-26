@@ -30,7 +30,7 @@ def main():
                     row[typ+"_hid"]=hid
                 if by[xhid]["name"].split(" on dataset",1)[-1]!=by[thid]["name"].split(" on dataset",1)[-1]: raise ValueError("Trajectory provenance mismatch")
                 ndx=w/"groups.ndx"
-                for field in ("moltype","resname"):
+                for field in ("resname",):
                     try:
                         gmx(["select","-s",files["tpr"],"-select",f'"CAR" {field} CAR; "LIG" {field} LIG; "REST" not ({field} CAR or {field} LIG)',"-on",ndx],dest/("select_"+field+".log"))
                         gr=groups(ndx)
@@ -48,7 +48,10 @@ def main():
                     return [s[:15] for s in lines[2:2+int(lines[1])]]
                 if signature(original)!=signature(files["gro"]): raise ValueError("Original TPR/GRO atom order mismatch")
                 mdp=files["mdp"].read_text()
-                updates={"energygrps":"CAR LIG REST","nstenergy":"1","nstcalcenergy":"1","gen-vel":"no","continuation":"yes"}
+                # Rerun evaluates stored coordinates; thermostat/barostat and COM removal are not needed.
+                # Preserve force-field and nonbonded settings.
+                
+                updates={"energygrps":"CAR LIG REST","nstenergy":"1","nstcalcenergy":"1","gen-vel":"no","continuation":"yes","tcoupl":"no","pcoupl":"no","comm-mode":"none","tc-grps":"","tau-t":"","ref-t":"","comm-grps":"","annealing":"no","annealing-npoints":"","annealing-time":"","annealing-temp":""}
                 # Preserve production settings; replace only rerun-specific keys.
                 for k,v in updates.items():
                     pattern=r"(?im)^\s*"+k+r"\s*=.*$"
