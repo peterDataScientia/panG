@@ -1,0 +1,34 @@
+name: GE HAM1 job diagnostics
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ge-ham1-diagnostics.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read GE job diagnostics
+        env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from pang.connectivity import SERVERS,get_json
+          base=SERVERS["GE"]
+          key=os.environ["GE_API_KEY"]
+          ids=["4838ba20a6d867659c84ebcf86e4d2bb","4838ba20a6d86765308cfe732232d89e","4838ba20a6d86765053207661421ec9e","4838ba20a6d86765727b3ce00a4cd009"]
+          for jid in ids:
+              for route in ("?full=true","/metrics"):
+                  try:
+                      obj=get_json(base+"/api/jobs/"+jid+route,key)
+                      if isinstance(obj,dict):
+                          obj={k:v for k,v in obj.items() if k in ("id","state","create_time","update_time","job_metrics","stdout","stderr","tool_stdout","tool_stderr","job_stdout","job_stderr","exit_code")}
+                      raw=json.dumps(obj,default=str).replace(key,"[REDACTED]")
+                      print(jid,route,raw[:16000],flush=True)
+                  except Exception as e:
+                      print(jid,route,type(e).__name__,getattr(e,"code",""),flush=True)
+          PY
