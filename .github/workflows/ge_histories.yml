@@ -1,0 +1,28 @@
+name: Galaxy GE histories
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ge_histories.yml'
+permissions:
+  contents: read
+jobs:
+  histories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Print GE histories
+        env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json
+          from pang.connectivity import SERVERS, get_json
+          histories = get_json(SERVERS["GE"] + "/api/histories", os.environ["GE_API_KEY"])
+          print(json.dumps([{"name": h.get("name"), "id": h.get("id"), "update_time": h.get("update_time")} for h in histories if not h.get("deleted") and not h.get("purged")], indent=2))
+          PY
