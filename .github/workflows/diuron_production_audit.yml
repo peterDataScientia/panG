@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/diuron_production_audit.yml'
+      - 'pang/diuron_audit.py'
 permissions:
   contents: read
 jobs:
