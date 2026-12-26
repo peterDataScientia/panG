@@ -1,0 +1,25 @@
+name: DIURON production validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diuron_production_audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit existing production logs
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: python -m pang.diuron_audit
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diuron-production-audit
+          path: results/diuron_audit/
