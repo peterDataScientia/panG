@@ -1,0 +1,25 @@
+name: GU Diuron Stage 11B rerun preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diuron-rerun-preflight.yml'
+      - 'pang/diuron_rerun_preflight.py'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve original topology and production inputs
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: python -m pang.diuron_rerun_preflight
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diuron-stage11b-rerun-preflight
+          path: results/diuron_rerun_preflight/
