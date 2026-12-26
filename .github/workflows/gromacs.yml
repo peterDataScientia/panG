@@ -10,23 +10,30 @@ permissions:
 jobs:
   install:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Install GROMACS
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends gromacs
+      - name: Install GROMACS 2026.3
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: pang-gmx
+          create-args: >-
+            -c conda-forge
+            gromacs=2026.3=nompi_h26635d9_100
+          cache-environment: true
       - name: Verify GROMACS
+        shell: bash -el {0}
         run: |
           mkdir -p results/gromacs
           set -o pipefail
           gmx --version 2>&1 | tee results/gromacs/version.txt
+          grep -E 'GROMACS version:[[:space:]]+2026\.3([[:space:]-]|$)' results/gromacs/version.txt
           gmx help > results/gromacs/help.txt
-          dpkg-query -W gromacs > results/gromacs/package.txt
+          micromamba list -n pang-gmx --explicit > results/gromacs/environment.txt
           nproc > results/gromacs/cpu_count.txt
           free -h > results/gromacs/memory.txt
       - name: Upload verification
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gromacs-installation-report
+          name: gromacs-2026-installation-report
           path: results/gromacs/
