@@ -1,0 +1,80 @@
+"""Stage 11C: CPU short-range interaction energy rerun."""
+import csv, json, re, statistics, subprocess, tempfile, hashlib
+from pathlib import Path
+from pang.diuron_trajectory import BASE,HID,key,get_json,download,xvg_data
+from pang.diuron_adsorption import RUNS,groups
+OUT=Path("results/diuron_stage11c").resolve()
+def gmx(args,log,stdin=None):
+    p=subprocess.run(["gmx",*map(str,args)],input=stdin,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=7200)
+    log.write_text(p.stdout)
+    if p.returncode: raise ValueError("Failed: "+args[0])
+    return p.stdout
+def main():
+    OUT.mkdir(parents=True,exist_ok=True)
+    by={d["hid"]:d for d in get_json(BASE+"/api/histories/"+HID+"/contents",key) if not d.get("deleted") and not d.get("purged")}
+    rows=[]
+    for i,(label,xhid,thid) in enumerate(RUNS):
+        dest=OUT/label;dest.mkdir(exist_ok=True)
+        row={"model":label,"status":"FAIL"}
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                w=Path(tmp)
+                files={}
+                for typ,hid in dict(xtc=xhid,tpr=thid,top=195+i,mdp=315+7*i,gro=316+7*i).items():
+                    meta=by[hid]
+                    if meta["state"]!="ok" or meta["extension"]!=typ: raise ValueError("Invalid "+typ)
+                    p=w/("input."+typ);download(meta,p);files[typ]=p
+                    with p.open("rb") as f: row[typ+"_sha256"]=hashlib.file_digest(f,"sha256").hexdigest()
+                    row[typ+"_hid"]=hid
+                if by[xhid]["name"].split(" on dataset",1)[-1]!=by[thid]["name"].split(" on dataset",1)[-1]: raise ValueError("Trajectory provenance mismatch")
+                ndx=w/"groups.ndx"
+                for field in ("moltype","resname"):
+                    try:
+                        gmx(["select","-s",files["tpr"],"-select",f'"CAR" {field} CAR; "LIG" {field} LIG; "REST" not ({field} CAR or {field} LIG)',"-on",ndx],dest/("select_"+field+".log"))
+                        gr=groups(ndx)
+                        if all(gr.get(k) for k in ("CAR","LIG","REST")): break
+                    except ValueError: continue
+                else: raise ValueError("Cannot resolve energy groups")
+                atoms=gr["CAR"]+gr["LIG"]+gr["REST"]
+                n=int(files["gro"].read_text().splitlines()[1])
+                if sorted(atoms)!=list(range(1,n+1)): raise ValueError("Index coverage mismatch")
+                # Recover original atom names and order from TPR for comparison.
+                original=w/"original.gro"
+                gmx(["editconf","-f",files["tpr"],"-o",original],dest/"original_gro.log")
+                def signature(p):
+                    lines=p.read_text().splitlines()
+                    return [s[:15] for s in lines[2:2+int(lines[1])]]
+                if signature(original)!=signature(files["gro"]): raise ValueError("Original TPR/GRO atom order mismatch")
+                mdp=files["mdp"].read_text()
+                updates={"energygrps":"CAR LIG REST","nstenergy":"1","nstcalcenergy":"1","gen-vel":"no","continuation":"yes"}
+                # Preserve production settings; replace only rerun-specific keys.
+                for k,v in updates.items():
+                    pattern=r"(?im)^\s*"+k+r"\s*=.*$"
+                    mdp=re.sub(pattern,k+" = "+v,mdp) if re.search(pattern,mdp) else mdp+"\n"+k+" = "+v
+                m=w/"rerun.mdp";m.write_text(mdp+"\n")
+                t=w/"rerun.tpr"
+                gmx(["grompp","-f",m,"-c",files["gro"],"-p",files["top"],"-n",ndx,"-o",t,"-po",dest/"processed.mdp"],dest/"grompp.log")
+                rebuilt=w/"rebuilt.gro"
+                gmx(["editconf","-f",t,"-o",rebuilt],dest/"rebuilt_gro.log")
+                if signature(rebuilt)!=signature(original): raise ValueError("Rebuilt TPR atom order mismatch")
+                gmx(["check","-f",files["xtc"]],dest/"trajectory_check.log")
+                gmx(["mdrun","-s",t,"-rerun",files["xtc"],"-deffnm",w/"rerun","-ntmpi","1","-ntomp","2","-nb","cpu","-pme","cpu"],dest/"rerun.log")
+                xvg=dest/"pair.xvg"
+                gmx(["energy","-f",w/"rerun.edr","-o",xvg],dest/"energy.log","Coul-SR:CAR-LIG\nLJ-SR:CAR-LIG\n0\n")
+                data=xvg_data(xvg)
+                legends=re.findall(r'(?m)^\s*@\s+s(\d+)\s+legend\s+"([^"]+)"',xvg.read_text())
+                if len(data)<2 or any(len(d)!=3 for d in data) or len(legends)!=2: raise ValueError("Invalid energy series")
+                for j,name in legends:
+                    vals=[d[int(j)+1] for d in data]
+                    if name not in ("Coul-SR:CAR-LIG","LJ-SR:CAR-LIG"): raise ValueError("Unexpected energy term")
+                    row[name+"_mean"]=statistics.fmean(vals);row[name+"_sd"]=statistics.stdev(vals)
+                vals=[d[1]+d[2] for d in data]
+                row.update(frames=len(data),mean_pair_sr_kj_mol=statistics.fmean(vals),sd_pair_sr_kj_mol=statistics.stdev(vals),status="PASS")
+        except Exception as e: row["error"]=str(e) if isinstance(e,ValueError) else type(e).__name__
+        rows.append(row);print(json.dumps(row),flush=True)
+    with (OUT/"summary.csv").open("w",newline="") as f:
+        writer=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in rows for k in r)));writer.writeheader();writer.writerows(rows)
+    (OUT/"summary.json").write_text(json.dumps(rows,indent=2))
+    print("PAIR_ENERGY_RERUN",sum(r["status"]=="PASS" for r in rows),"/",len(rows))
+    return int(any(r["status"]!="PASS" for r in rows))
+if __name__=="__main__": raise SystemExit(main())
