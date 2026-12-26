@@ -26,7 +26,23 @@ jobs:
           for jid in ids:
               try:
                   j=get_json(SERVERS["GE"]+"/api/jobs/"+jid,os.environ["GE_API_KEY"])
-                  results.append({k:j.get(k) for k in ("id","state","create_time","update_time","exit_code","tool_id")})
+                  row={k:j.get(k) for k in ("id","state","create_time","update_time","exit_code","tool_id")}
+                  row["input_datasets"]=[]
+                  def walk(value, label=""):
+                      if isinstance(value,dict):
+                          if value.get("src")=="hda" and value.get("id"):
+                              dsid=value["id"]
+                              try:
+                                  ds=get_json(SERVERS["GE"]+"/api/datasets/"+dsid,os.environ["GE_API_KEY"])
+                                  row["input_datasets"].append({"parameter":label,"id":dsid,"name":ds.get("name"),"state":ds.get("state")})
+                              except Exception as exc:
+                                  row["input_datasets"].append({"parameter":label,"id":dsid,"error":type(exc).__name__})
+                          else:
+                              for k,v in value.items(): walk(v,label+"."+k if label else k)
+                      elif isinstance(value,list):
+                          for v in value: walk(v,label)
+                  walk(j.get("inputs",{}))
+                  results.append(row)
               except Exception as exc:
                   results.append({"id":jid,"error":type(exc).__name__})
           print(json.dumps({"checked_at":now.isoformat(),"jobs":results},indent=2))
