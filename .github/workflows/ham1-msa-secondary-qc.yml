@@ -1,0 +1,65 @@
+name: HAM1 MSA secondary QC
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ham1-msa-secondary-qc.yml']
+permissions:
+  contents: read
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,json,os,tarfile,io,re
+          base='https://usegalaxy.eu'
+          def read(path):
+              with urllib.request.urlopen(urllib.request.Request(base+path,headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=120) as r:
+                  b=r.read(1073741825)
+                  if len(b)>1073741824: raise ValueError('download limit')
+                  return b
+          def get(path): return json.loads(read(path))
+          ds={x['hid']:x for x in get('/api/histories/11ac94870d0bb33a10fff89bf7b21522/contents') if x.get('history_content_type')=='dataset'}
+          def data(h): return read('/api/datasets/'+ds[h]['id']+'/display')
+          def records(raw):
+              out=[]; head=None; seq=[]
+              for line in raw.decode('utf-8').splitlines():
+                  if line.startswith('>'):
+                      if head is not None: out.append((head,''.join(seq)))
+                      head=line[1:]; seq=[]
+                  elif head is not None and not line.startswith('#'): seq.append(line.strip())
+              if head is not None: out.append((head,''.join(seq)))
+              return out
+          for h,orig in [(99,4),(101,1),(103,2),(105,3)]:
+              try:
+                  source=records(data(orig)); inp=records(data(h-1))
+                  ref=source[0][1].upper()
+                  print('SECOND_INPUT',h,json.dumps({'reference_length':len(ref),'input_records':[(a,len(b),b==ref,b==ref+':'+ref,b==ref*2,b.split(':')==[ref,ref]) for a,b in inp]}),flush=True)
+                  with tarfile.open(fileobj=io.BytesIO(data(h)),mode='r:*') as t:
+                      for m in t:
+                          if not m.isfile(): continue
+                          if m.name.endswith('config.json'):
+                              print('SECOND_CONFIG',h,t.extractfile(m).read().decode(),flush=True)
+                          elif m.name.endswith('.a3m'):
+                              raw=t.extractfile(m).read(); rr=records(raw)
+                              q=re.sub('[a-z.]','',rr[0][1])
+                              bad=[{'header':a[:200],'raw_length':len(b),'aligned_length':len(re.sub('[a-z.]','',b)),'prefix':repr(b[:100]),'suffix':repr(b[-100:])} for a,b in rr if len(re.sub('[a-z.]','',b))!=len(q)]
+                              print('SECOND_ALIGNMENT',h,m.name,json.dumps({'query_exact':q==ref,'anomalies':bad,'nul_count':raw.count(b'\x00'),'metadata':[x for x in raw.decode().splitlines() if x.startswith('#')][:5]}),flush=True)
+                          elif m.name.endswith('out.tar.gz'):
+                              with tarfile.open(fileobj=io.BytesIO(t.extractfile(m).read()),mode='r:*') as n:
+                                  for k in n:
+                                      print('SECOND_NESTED',h,k.name,k.size,flush=True)
+                                      if k.isfile() and k.name.endswith(('.a3m','.json','.fasta')):
+                                          raw=n.extractfile(k).read()
+                                          print('SECOND_NESTED_HEAD',h,k.name,repr(raw[:1000]),flush=True)
+              except Exception as e: print('SECOND_ERROR',h,type(e).__name__,str(e),flush=True)
+          tool='toolshed.g2.bx.psu.edu/repos/iuc/colabfold_alphafold/colabfold_alphafold/1.5.5+galaxy2'
+          for path in ['/api/tools/'+urllib.parse.quote(tool,safe='')+'?io_details=true','/api/tools/'+tool+'?io_details=true','/api/tools/'+urllib.parse.quote(tool,safe='')+'/build?history_id=11ac94870d0bb33a10fff89bf7b21522']:
+              try:
+                  d=get(path); print('SECOND_SCHEMA',json.dumps(d),flush=True)
+                  if d.get('inputs'): break
+              except Exception as e: print('SECOND_SCHEMA_ERROR',path,type(e).__name__,str(e),flush=True)
+          PY
