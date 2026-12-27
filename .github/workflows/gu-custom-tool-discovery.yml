@@ -1,0 +1,29 @@
+name: GU Custom Tool Discovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gu-custom-tool-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          for path in ['/api/configuration','/api/dynamic_tools','/api/tools?in_panel=false']:
+              try:
+                  req=urllib.request.Request('https://usegalaxy.org'+path,headers={'x-api-key':os.environ['GU_API_KEY'],'Accept':'application/json'})
+                  with urllib.request.urlopen(req,timeout=45) as r:
+                      d=json.load(r)
+                      if path=='/api/configuration': d={k:v for k,v in d.items() if any(s in k.lower() for s in ['tool','dynamic','admin','user_defined']) and isinstance(v,(bool,int,type(None)))}
+                      elif path.startswith('/api/tools'): d={'total':len(d),'matches':[{'id':x.get('id'),'name':x.get('name')} for x in d if isinstance(x,dict) and any(s in str(x.get('name','')).lower()+' '+str(x.get('id','')).lower() for s in ['custom tool','dynamic tool','tool builder','tool factory','user defined','tool development'])]}
+                      else: d={'count':len(d),'entries':[{'id':x.get('id'),'name':x.get('name')} for x in d if isinstance(x,dict)]} if isinstance(d,list) else {'keys':list(d)}
+                      print(path,r.status,json.dumps(d))
+              except urllib.error.HTTPError as e: print(path,'HTTP',e.code)
+              except Exception as e: print(path,type(e).__name__)
+          PY
