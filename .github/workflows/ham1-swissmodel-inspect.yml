@@ -1,0 +1,37 @@
+name: HAM1 SWISS-MODEL feasibility
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-swissmodel-inspect.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,tarfile,io
+          base='https://usegalaxy.eu'
+          def get(path):
+              with urllib.request.urlopen(urllib.request.Request(base+path,headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=60) as r: return r.read()
+          for tool in ['swissmodel_modelling_api','swissmodel_template_search']:
+              tools=json.loads(get('/api/tools?in_panel=false'))
+              for t in tools:
+                  if tool not in t.get('id',''): continue
+                  p='/api/tools/'+urllib.parse.quote(t['id'],safe='')
+                  for suffix in ['?io_details=true','/raw_tool_source']:
+                      try: print('TOOL',t['id'],suffix,get(p+suffix).decode(),flush=True)
+                      except Exception as e: print('ERROR',str(e),flush=True)
+          h='11ac94870d0bb33a10fff89bf7b21522'
+          for name,did in [('CBSV','40160950115d555e1963cac397ecc898'),('UCBSV','40160950115d555ee9913c0090fe754c'),('MES15','40160950115d555e5df5af366a50fc4d'),('MES03','40160950115d555e9a7716afbe496faf')]:
+              try:
+                  raw=get('/api/histories/'+h+'/contents/'+did+'/display')
+                  with tarfile.open(fileobj=io.BytesIO(raw)) as t:
+                      for m in t.getmembers():
+                          if m.isfile() and m.name.endswith('pdb70.m8'):
+                              print('EXISTING_TEMPLATE_HITS',name,m.name,t.extractfile(m).read().decode(),flush=True)
+              except Exception as e: print('TEMPLATE_ERROR',name,str(e),flush=True)
+          PY
