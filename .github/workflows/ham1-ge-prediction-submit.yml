@@ -1,0 +1,44 @@
+name: HAM1 GE homodimer prediction submission
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-ge-prediction-submit.yml'
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          base='https://usegalaxy.eu'
+          history='11ac94870d0bb33a10fff89bf7b21522'
+          tool='toolshed.g2.bx.psu.edu/repos/iuc/colabfold_alphafold/colabfold_alphafold/1.5.5+galaxy2'
+          targets=[('CBSV',101,'40160950115d555e1963cac397ecc898'),('UCBSV',103,'40160950115d555ee9913c0090fe754c'),('MES15',105,'40160950115d555e5df5af366a50fc4d'),('MES03',99,'40160950115d555e9a7716afbe496faf')]
+          def api(path,data=None):
+              req=urllib.request.Request(base+path,data=None if data is None else json.dumps(data).encode(),headers={'x-api-key':os.environ['GE_API_KEY'],'Content-Type':'application/json','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=90) as r: return json.load(r)
+          for name,hid,did in targets:
+              d=api('/api/datasets/'+did)
+              assert d['state']=='ok' and d.get('extension',d.get('file_ext'))=='colab.tar' and not d.get('deleted'),name
+          existing=api('/api/histories/'+history+'/contents')
+          assert not any('Colabfold Alphafold on dataset' in d.get('name','') and not d.get('deleted') for d in existing),'Existing prediction outputs: inspect before submitting'
+          failed=False
+          for name,hid,did in targets:
+              inputs={'input':{'src':'hda','id':did},'advanced|num_recycles':10,'advanced|num_ensemble':1,'advanced|random_seed':42,'advanced|num_seeds':1,'advanced|num_models':5,'advanced|max_msa':'512:1024','advanced|use_dropout':False,'advanced|amber|use_amber':'yes','advanced|amber|num_relaxed':1,'output_options|save_all':False,'output_options|save_recycles':False,'output_options|save_single_representations':False,'output_options|save_pair_representations':False}
+              try:
+                  r=api('/api/tools',{'history_id':history,'tool_id':tool,'inputs':inputs,'inputs_format':'legacy'})
+                  print('SUBMITTED',name,hid,json.dumps({'jobs':r.get('jobs'),'output_collections':r.get('output_collections')}),flush=True)
+              except urllib.error.HTTPError as e:
+                  print('SUBMISSION_ERROR',name,e.code,e.read().decode()[:3000],flush=True)
+                  failed=True
+                  break
+              except Exception as e:
+                  print('SUBMISSION_UNCERTAIN',name,str(e),flush=True)
+                  failed=True
+                  break
+          if failed: raise SystemExit(1)
+          PY
