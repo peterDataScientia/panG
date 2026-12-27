@@ -1,0 +1,21 @@
+name: HAM1 prediction read-only status
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-ge-prediction-status.yml'
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          for name,id in [('CBSV','4838ba20a6d8676512d0ef296c324d48'),('UCBSV','4838ba20a6d867653612d172d806bf76'),('MES15','4838ba20a6d867650a917d3d3b5e7f26'),('MES03','4838ba20a6d8676599d6833c98573ce3')]:
+              req=urllib.request.Request('https://usegalaxy.eu/api/jobs/'+id,headers={'x-api-key':os.environ['GE_API_KEY']})
+              with urllib.request.urlopen(req,timeout=30) as r: d=json.load(r)
+              print('PREDICTION_STATUS',name,json.dumps({k:d.get(k) for k in ['id','state','exit_code','create_time','update_time']}),flush=True)
+          PY
