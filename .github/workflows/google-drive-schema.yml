@@ -1,0 +1,35 @@
+name: Google Drive Template Schema Discovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/google-drive-schema.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect template metadata only
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          def clean(x):
+              if isinstance(x,list): return [clean(v) for v in x]
+              if isinstance(x,dict): return {k:clean(v) for k,v in x.items() if k.lower() not in ('client_secret','client_id','access_token','refresh_token','password','api_key','default','value')}
+              return x
+          for server,base in [('GU','https://usegalaxy.org'),('GE','https://usegalaxy.eu'),('GE2','https://usegalaxy.eu')]:
+              for path in ['/api/file_source_templates','/api/file_source_templates/google_drive/0']:
+                  try:
+                      req=urllib.request.Request(base+path,headers={'x-api-key':os.environ[server+'_API_KEY'],'Accept':'application/json'})
+                      with urllib.request.urlopen(req,timeout=30) as r:
+                          data=json.load(r)
+                          if isinstance(data,list): data=[x for x in data if x.get('id')=='google_drive' and x.get('version')==0]
+                          print(server,path,r.status,json.dumps(clean(data)))
+                  except urllib.error.HTTPError as e: print(server,path,'HTTP',e.code)
+                  except Exception as e: print(server,path,type(e).__name__)
+          PY
