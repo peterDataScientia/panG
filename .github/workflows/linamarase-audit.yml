@@ -1,0 +1,32 @@
+name: Linamarase Modeling Audit
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/linamarase-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from pang.connectivity import SERVERS,get_json
+          base=SERVERS["GE"]; key=os.environ["GE_API_KEY"]
+          def get(p): return get_json(base+p,key)
+          for h in get("/api/histories"):
+              if "linamarase" not in h.get("name","").lower(): continue
+              hid=h["id"]
+              print("LIN_HISTORY",json.dumps({k:h.get(k) for k in ["id","name","state"]}))
+              for d in get("/api/histories/"+hid+"/contents"):
+                  print("LIN_DATASET",json.dumps({k:d.get(k) for k in ["hid","name","state","history_content_type","deleted","id"]}))
+              for j in get("/api/jobs?history_id="+hid):
+                  try:
+                      d=get("/api/jobs/"+j["id"]+"?full=true")
+                      print("LIN_JOB",json.dumps({k:d.get(k) for k in ["id","tool_id","tool_version","state","create_time","update_time","exit_code","params"]}))
+                  except Exception as e: print("LIN_JOB_ERROR",type(e).__name__)
+          PY
