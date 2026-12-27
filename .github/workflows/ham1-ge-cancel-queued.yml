@@ -1,0 +1,60 @@
+name: HAM1 cancel queued predictions
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-ge-cancel-queued.yml'
+permissions:
+  contents: read
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,time
+          base='https://usegalaxy.eu/api'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          jobs=['4838ba20a6d8676512d0ef296c324d48','4838ba20a6d867653612d172d806bf76','4838ba20a6d867650a917d3d3b5e7f26','4838ba20a6d8676599d6833c98573ce3']
+          expected=['5b8bb514d63993cf','5881a04b9f269452','fc13f0537d60fd32','2018772286712477','a71653211a5bca12','49abc9f0b2e778fd','c57204292db53a8e','9fdac45f563f3eeb','06c5d760012b43b1','d9b8a972808b53a8d','aacb65466fbd4702','a3a8a88013569210','588d9da1cb462b72','3388af8fc0bc1ca7','f0984a03a59c941e','f1f5d56e82d1f2fb']
+          def api(path,method='GET',body=None):
+              req=urllib.request.Request(base+path,method=method,headers={'x-api-key':os.environ['GE_API_KEY'],'Content-Type':'application/json'},data=json.dumps(body).encode() if body is not None else None)
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
+          contents=api('/histories/'+hist+'/contents')
+          byhid={x['hid']:x for x in contents}
+          for hid,id in zip(range(106,122),expected):
+              x=byhid[hid]
+              assert x['id']==id and x['history_content_type']=='dataset_collection' and not x['deleted'] and x['name'].startswith('Colabfold Alphafold on dataset'), (hid,x['id'])
+          for hid in [99,101,103,105]:
+              assert byhid[hid]['state']=='ok' and not byhid[hid]['deleted']
+          for id in jobs:
+              d=api('/jobs/'+id)
+              print('PREFLIGHT',id,d['state'],flush=True)
+              assert d['state']=='queued', 'Job no longer queued; abort before mutations'
+          for id in jobs:
+              d=api('/jobs/'+id)
+              assert d['state']=='queued', 'State changed; stop further mutations'
+              print('CANCEL',id,api('/jobs/'+id,'DELETE'),flush=True)
+          for attempt in range(12):
+              states=[api('/jobs/'+id)['state'] for id in jobs]
+              print('POST_CANCEL',states,flush=True)
+              if all(s in ['deleted','deleting','stopped'] for s in states): break
+              time.sleep(5)
+          else: raise RuntimeError('Cancellation not confirmed; no collection deletion')
+          for hid,id in zip(range(106,122),expected):
+              x=api('/histories/'+hist+'/contents/dataset_collections/'+id)
+              assert x['id']==id
+              if not x.get('deleted'):
+                  api('/histories/'+hist+'/contents/dataset_collections/'+id,'DELETE',{'purge':False})
+              print('COLLECTION',hid,api('/histories/'+hist+'/contents/dataset_collections/'+id).get('deleted'),flush=True)
+          after={x['hid']:x for x in api('/histories/'+hist+'/contents')}
+          for hid in [99,101,103,105]:
+              print('MSA_PRESERVED',hid,after[hid]['state'],after[hid]['deleted'],flush=True)
+          for hid,x in byhid.items():
+              if hid not in range(106,122) and not x.get('deleted'):
+                  assert hid in after and not after[hid].get('deleted'), ('Unexpected change',hid)
+          print('PREVIOUS_DATASETS_PRESERVED',flush=True)
+          PY
