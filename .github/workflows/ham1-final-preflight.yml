@@ -1,0 +1,32 @@
+name: HAM1 final preflight
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ham1-final-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import urllib.request,json,os,tarfile,io,urllib.parse
+          base='https://usegalaxy.eu'
+          def read(url,auth=False):
+              return urllib.request.urlopen(urllib.request.Request(url,headers={'x-api-key':os.environ['GE_API_KEY']} if auth else {}),timeout=60).read()
+          def get(p): return json.loads(read(base+p,True))
+          ds={x['hid']:x for x in get('/api/histories/11ac94870d0bb33a10fff89bf7b21522/contents') if x.get('history_content_type')=='dataset'}
+          for h in [99,101,103,105]:
+              d=get('/api/datasets/'+ds[h]['id'])
+              print('PREFLIGHT_DATA',h,json.dumps({k:d.get(k) for k in ['id','name','state','extension','file_ext','deleted','visible']}),flush=True)
+              with tarfile.open(fileobj=io.BytesIO(read(base+'/api/datasets/'+ds[h]['id']+'/display',True)),mode='r:*') as t:
+                  print('PREFLIGHT_MEMBERS',h,json.dumps(t.getnames()),flush=True)
+          tool='toolshed.g2.bx.psu.edu/repos/iuc/colabfold_alphafold/colabfold_alphafold/1.5.5+galaxy2'
+          for url,auth in [(base+'/api/tools/'+urllib.parse.quote(tool,safe='')+'/raw_tool_source',True),('https://toolshed.g2.bx.psu.edu/repos/iuc/colabfold_alphafold/raw-file/2eaf50b9b2f3/colabfold_alphafold.xml',False),('https://raw.githubusercontent.com/galaxyproject/tools-iuc/main/tools/colabfold/colabfold_alphafold.xml',False)]:
+              try: print('PREFLIGHT_SOURCE',url,read(url,auth).decode()[:60000],flush=True)
+              except Exception as e: print('PREFLIGHT_SOURCE_ERROR',url,str(e),flush=True)
+          PY
