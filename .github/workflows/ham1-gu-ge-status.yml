@@ -1,0 +1,28 @@
+name: HAM1 GU GE status
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ham1-gu-ge-status.yml']
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,datetime
+          from pang.connectivity import SERVERS,get_json
+          print("CHECK_UTC",datetime.datetime.now(datetime.timezone.utc).isoformat())
+          for profile,ids in {"GU":["bbd44e69cb8906b552a0fff7cc2babbe"],"GE":["4838ba20a6d867659c84ebcf86e4d2bb","4838ba20a6d86765308cfe732232d89e","4838ba20a6d86765053207661421ec9e","4838ba20a6d86765727b3ce00a4cd009"]}.items():
+              for jid in ids:
+                  try:
+                      d=get_json(SERVERS[profile]+"/api/jobs/"+jid+"?full=true",os.environ[profile+"_API_KEY"])
+                      print("HAM1_STATUS",profile,json.dumps({k:d.get(k) for k in ["id","state","create_time","update_time","exit_code"]}),flush=True)
+                  except Exception as e:
+                      print("HAM1_CHECK_FAILED",profile,jid,type(e).__name__,flush=True)
+          PY
