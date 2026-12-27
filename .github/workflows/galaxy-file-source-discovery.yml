@@ -1,0 +1,38 @@
+name: Galaxy File Source Discovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/galaxy-file-source-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read-only authenticated discovery
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          for server,base in [('GU','https://usegalaxy.org'),('GE','https://usegalaxy.eu'),('GE2','https://usegalaxy.eu')]:
+              key=os.environ.get(server+'_API_KEY')
+              if not key:
+                  print(server,'MISSING KEY')
+                  continue
+              for path in ['/api/remote_files/plugins','/api/file_source_templates','/api/file_source_instances']:
+                  try:
+                      req=urllib.request.Request(base+path,headers={'x-api-key':key,'Accept':'application/json'})
+                      with urllib.request.urlopen(req,timeout=30) as r:
+                          data=json.load(r)
+                          def summarize(x):
+                              if isinstance(x,list): return [summarize(v) for v in x]
+                              if isinstance(x,dict): return {k:(summarize(v) if isinstance(v,(list,dict)) else v) for k,v in x.items() if k in ('id','name','label','type','template_id','template_version','version','writable','configuration','plugins','templates','instances','items','plugin_type','active')}
+                              return x
+                          print(server,path,r.status,json.dumps(summarize(data)))
+                  except urllib.error.HTTPError as e: print(server,path,'HTTP',e.code)
+                  except Exception as e: print(server,path,type(e).__name__)
+          PY
