@@ -1,0 +1,25 @@
+name: HAM1 resource check
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-ge-resource-check.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          for name,id in [('CBSV','4838ba20a6d8676512d0ef296c324d48'),('UCBSV','4838ba20a6d867653612d172d806bf76'),('MES15','4838ba20a6d867650a917d3d3b5e7f26'),('MES03','4838ba20a6d8676599d6833c98573ce3')]:
+              for suffix in ['', '?full=true','/metrics']:
+                  try:
+                      req=urllib.request.Request('https://usegalaxy.eu/api/jobs/'+id+suffix,headers={'x-api-key':os.environ['GE_API_KEY']})
+                      with urllib.request.urlopen(req,timeout=30) as r: d=json.load(r)
+                      if isinstance(d,dict): d={k:v for k,v in d.items() if k in ['id','state','create_time','update_time','exit_code'] or any(s in k.lower() for s in ['metric','resource','destination','runner','cpu','gpu','memory','ram'])}
+                      print('RESOURCE',name,suffix,json.dumps(d),flush=True)
+                  except urllib.error.HTTPError as e: print('RESOURCE_ERROR',name,suffix,e.code,flush=True)
+          PY
