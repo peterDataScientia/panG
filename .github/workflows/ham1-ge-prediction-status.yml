@@ -21,3 +21,5 @@ jobs:
           PY
 
 # Fresh status snapshot requested; GET only.
+
+# Progress check: existing jobs only.
