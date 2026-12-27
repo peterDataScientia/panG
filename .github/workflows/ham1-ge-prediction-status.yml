@@ -19,3 +19,5 @@ jobs:
               with urllib.request.urlopen(req,timeout=30) as r: d=json.load(r)
               print('PREDICTION_STATUS',name,json.dumps({k:d.get(k) for k in ['id','state','exit_code','create_time','update_time']}),flush=True)
           PY
+
+# Fresh status snapshot requested; GET only.
