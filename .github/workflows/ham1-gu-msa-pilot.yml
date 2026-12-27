@@ -38,14 +38,26 @@ jobs:
               tool=tools[-1]["id"]
               detail=gu.tools.show_tool(tool,io_details=True)
               inputs=detail.get("inputs",[])
-              fasta=[i for i in inputs if i.get("type")=="data" and ("fasta" in str(i.get("format","")).lower() or "fasta" in str(i.get("extensions","")).lower())]
-              if len(fasta)!=1: 
-                  print("Tool input schema:",[(i.get("name"),i.get("type"),i.get("format")) for i in inputs])
-                  raise ValueError("Cannot unambiguously identify FASTA input")
+              import json
+              q=next(i for i in inputs if i.get("name")=="query_type" and i.get("type")=="conditional")
+              print("QUERY_SCHEMA",json.dumps(q,default=str),flush=True)
+              selector=q.get("test_param") or q.get("test_parameter")
+              if not isinstance(selector,dict) or not selector.get("name"): raise ValueError("Missing conditional selector")
+              matches=[]
+              for case in q.get("cases",[]):
+                  for i in case.get("inputs",[]):
+                      if i.get("type")=="data" and "fasta" in str(i.get("format",i.get("extensions",""))).lower():
+                          matches.append((case,i))
+              if len(matches)!=1: raise ValueError("Ambiguous nested FASTA input")
+              case,fasta=matches[0]
+              value=case.get("value")
+              if value is None: raise ValueError("Missing case value")
+              prefix=q["name"]+"|"
+              print("VERIFIED_MAPPING",prefix+selector["name"],value,prefix+fasta["name"],flush=True)
               h=gu.histories.create_history(name=label)["id"]
               d=gu.tools.paste_content(seq,h,file_type="fasta")["outputs"][0]["id"]
               gu.datasets.wait_for_dataset(d,maxwait=240,interval=5)
-              result=gu.tools.run_tool(h,tool,{fasta[0]["name"]:{"src":"hda","id":d}})
+              result=gu.tools.run_tool(h,tool,{prefix+selector["name"]:value,prefix+fasta["name"]:{"src":"hda","id":d}})
               print("PILOT_SUBMITTED",h,[j["id"] for j in result.get("jobs",[])])
           except Exception as e:
               print("PILOT_FAILED",type(e).__name__)
