@@ -59,4 +59,4 @@ jobs:
           name: notebook-results
           path: notebook-results/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 0
