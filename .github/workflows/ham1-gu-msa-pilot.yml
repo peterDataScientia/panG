@@ -1,0 +1,53 @@
+name: HAM1 GU MSA pilot
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ham1-gu-msa-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ham1-gu-msa-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install bioblend==1.10.0
+      - env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          from bioblend.galaxy import GalaxyInstance
+          ge=GalaxyInstance(url="https://usegalaxy.eu",key=os.environ["GE_API_KEY"])
+          gu=GalaxyInstance(url="https://usegalaxy.org",key=os.environ["GU_API_KEY"])
+          try:
+              tools=[t for t in gu.tools.get_tools() if "/colabfold_msa/" in t["id"]]
+              if not tools: raise ValueError("GU ColabFold MSA unavailable")
+              hid="11ac94870d0bb33a10fff89bf7b21522"
+              datasets=ge.histories.show_history(hid,contents=True)
+              candidates=[d for d in datasets if d.get("name","").lower()=="cbsv_ham1.fasta" and d.get("state")=="ok" and not d.get("deleted")]
+              if not candidates: raise ValueError("Exact source FASTA unavailable")
+              raw=ge.datasets.download_dataset(candidates[-1]["id"])
+              seq=raw.decode()
+              assert len("".join(x.strip() for x in seq.splitlines() if not x.startswith(">")))==226
+              label="panG_HAM1_GU_MSA_comparative_pilot"
+              if gu.histories.get_histories(name=label): raise ValueError("Pilot history already exists; refusing duplicate")
+              tool=tools[-1]["id"]
+              detail=gu.tools.show_tool(tool,io_details=True)
+              inputs=detail.get("inputs",[])
+              fasta=[i for i in inputs if i.get("type")=="data" and ("fasta" in str(i.get("format","")).lower() or "fasta" in str(i.get("extensions","")).lower())]
+              if len(fasta)!=1: 
+                  print("Tool input schema:",[(i.get("name"),i.get("type"),i.get("format")) for i in inputs])
+                  raise ValueError("Cannot unambiguously identify FASTA input")
+              h=gu.histories.create_history(name=label)["id"]
+              d=gu.tools.paste_content(seq,h,file_type="fasta")["outputs"][0]["id"]
+              gu.datasets.wait_for_dataset(d,maxwait=240,interval=5)
+              result=gu.tools.run_tool(h,tool,{fasta[0]["name"]:{"src":"hda","id":d}})
+              print("PILOT_SUBMITTED",h,[j["id"] for j in result.get("jobs",[])])
+          except Exception as e:
+              print("PILOT_FAILED",type(e).__name__)
+              raise SystemExit(1)
+          PY
