@@ -30,3 +30,5 @@ jobs:
               print("GU_DATASETS",json.dumps([{k:x.get(k) for k in ["id","hid","name","state","deleted","visible"]} for x in d]))
           except Exception as e: print("GU_DATASETS_CHECK_FAILED",type(e).__name__)
           PY
+
+# Refresh status 2026-12-27 12:34 EAT
