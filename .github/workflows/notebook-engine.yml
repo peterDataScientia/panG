@@ -1,0 +1,62 @@
+name: Notebook Execution Engine
+on:
+  workflow_dispatch:
+    inputs:
+      notebook:
+        description: Repository-relative notebook path
+        required: true
+        default: notebooks/smoke.ipynb
+      parameters:
+        description: Optional repository-relative YAML parameter file
+        required: false
+        default: ''
+  push:
+    paths:
+      - '.github/workflows/notebook-engine.yml'
+      - 'notebooks/smoke.ipynb'
+permissions:
+  contents: read
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install notebook runtime
+        run: |
+          python -m pip install papermill==2.6.0 ipykernel==6.29.5
+          if [ -f notebooks/requirements.txt ]; then python -m pip install -r notebooks/requirements.txt; fi
+      - name: Execute notebook
+        env:
+          NOTEBOOK: ${{ inputs.notebook || 'notebooks/smoke.ipynb' }}
+          PARAMETERS: ${{ inputs.parameters || '' }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, subprocess, json
+          root=pathlib.Path.cwd().resolve()
+          def checked(value,suffixes):
+              p=(root/value).resolve()
+              if not p.is_relative_to(root) or p.suffix not in suffixes or not p.is_file():
+                  raise ValueError("Invalid repository input path")
+              return p
+          notebook=checked(os.environ["NOTEBOOK"],{".ipynb"})
+          out=root/"notebook-results"
+          out.mkdir(exist_ok=True)
+          cmd=["papermill",str(notebook),str(out/"executed.ipynb"),"-k","python3","--cwd",str(root),"--execution-timeout","1800"]
+          if os.environ["PARAMETERS"]:
+              cmd.extend(["-f",str(checked(os.environ["PARAMETERS"],{".yaml",".yml"}))])
+          env=dict(os.environ, PANG_OUTPUT_DIR=str(out))
+          subprocess.run(cmd,check=True,env=env)
+          (out/"manifest.json").write_text(json.dumps({"notebook":str(notebook.relative_to(root)),"commit":os.environ.get("GITHUB_SHA"),"status":"success"},indent=2))
+          PY
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: notebook-results
+          path: notebook-results/
+          if-no-files-found: warn
+          retention-days: 14
