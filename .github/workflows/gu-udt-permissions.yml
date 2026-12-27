@@ -1,0 +1,30 @@
+name: GU UDT Permission Inspection
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/gu-udt-permissions.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          for path in ['/api/whoami','/api/unprivileged_tools','/api/openapi.json','/api/configuration']:
+              try:
+                  req=urllib.request.Request('https://usegalaxy.org'+path,headers={'x-api-key':os.environ['GU_API_KEY'],'Accept':'application/json'})
+                  with urllib.request.urlopen(req,timeout=45) as r:
+                      d=json.load(r)
+                      if path.endswith('openapi.json'):
+                          d={'paths':{k:v for k,v in d.get('paths',{}).items() if 'unprivileged_tool' in k or 'whoami' in k},'schemas':{k:v for k,v in d.get('components',{}).get('schemas',{}).items() if any(t in k.lower() for t in ['unprivileged','whoami','userdefined','customtool'])}}
+                      elif path.endswith('configuration') or path.endswith('whoami'):
+                          d={'keys':list(d),'permissions':{k:v for k,v in d.items() if any(t in k.lower() for t in ['permission','role','admin','beta','custom','unprivileged','user_defined','can_create','can_execute']) and isinstance(v,(bool,int,list,dict,type(None)))}}
+                      else: d={'count':len(d),'type':type(d).__name__}
+                      print('UDT_RESULT',path,r.status,json.dumps(d))
+              except urllib.error.HTTPError as e: print('UDT_RESULT',path,'HTTP',e.code)
+              except Exception as e: print('UDT_RESULT',path,type(e).__name__)
+          PY
