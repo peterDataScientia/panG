@@ -1,0 +1,43 @@
+name: HAM1 GE scheduler audit
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-ge-scheduler-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error,collections
+          def get(path):
+              try:
+                  req=urllib.request.Request('https://usegalaxy.eu'+path,headers={'x-api-key':os.environ['GE_API_KEY'],'Accept':'application/json'})
+                  with urllib.request.urlopen(req,timeout=30) as r: return json.load(r)
+              except Exception as e:
+                  print('UNAVAILABLE',path,str(e),flush=True)
+          for name,id in [('CBSV','4838ba20a6d8676512d0ef296c324d48'),('UCBSV','4838ba20a6d867653612d172d806bf76'),('MES15','4838ba20a6d867650a917d3d3b5e7f26'),('MES03','4838ba20a6d8676599d6833c98573ce3')]:
+              d=get('/api/jobs/'+id+'?full=true')
+              if isinstance(d,dict):
+                  print('JOB',name,json.dumps({k:v for k,v in d.items() if k in ['id','state','create_time','update_time','exit_code','job_metrics','job_runner_name','info','stderr','stdout','job_messages','state_history','destination_id','external_id'] or any(s in k.lower() for s in ['resource','queue','schedul','memory','cpu','gpu','limit'])}),flush=True)
+              print('METRICS',name,json.dumps(get('/api/jobs/'+id+'/metrics')),flush=True)
+          d=get('/api/jobs?limit=1000')
+          if isinstance(d,list):
+              print('ACCOUNT_JOBS',len(d),dict(collections.Counter(x.get('state') for x in d)),flush=True)
+              print('ACTIVE_TOOLS',dict(collections.Counter((x.get('tool_id','unknown'),x.get('state')) for x in [])),flush=True)
+              print('ACTIVE_JOB_COUNTS',json.dumps([{'tool':k[0],'state':k[1],'count':v} for k,v in collections.Counter((x.get('tool_id'),x.get('state')) for x in d if x.get('state') in ['new','queued','running','waiting']).items()]),flush=True)
+          d=get('/api/configuration')
+          if isinstance(d,dict): print('CONFIG_LIMITS',json.dumps({k:v for k,v in d.items() if any(s in k.lower() for s in ['concurr','limit','quota','schedul','resource','job','gpu'])}),flush=True)
+          d=get('/api/users/current')
+          if isinstance(d,dict): print('USER_LIMITS',json.dumps({k:v for k,v in d.items() if any(s in k.lower() for s in ['quota','limit','concurr','disk_usage','resource'])}),flush=True)
+          d=get('/api/histories/11ac94870d0bb33a10fff89bf7b21522/contents')
+          if isinstance(d,list): print('HISTORY_OUTPUTS',json.dumps([{k:x.get(k) for k in ['hid','name','state','populated_state','job_state_summary']} for x in d if x.get('hid',0) in range(106,122)]),flush=True)
+          for p in ['/api/job_lock','/api/jobs/summary','/api/job_destinations']:
+              d=get(p)
+              if isinstance(d,dict): print('SCHEDULER',p,json.dumps({k:v for k,v in d.items() if isinstance(v,(bool,int,float))}),flush=True)
+              elif isinstance(d,list): print('SCHEDULER_LIST',p,len(d),flush=True)
+          PY
