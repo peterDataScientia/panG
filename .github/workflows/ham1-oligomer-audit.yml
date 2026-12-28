@@ -1,0 +1,44 @@
+name: HAM1 oligomer root cause audit
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-oligomer-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,collections,pathlib,hashlib
+          def get(url,auth=False):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'x-api-key':os.environ['GE_API_KEY']} if auth else {}),timeout=60) as r:return r.read()
+          def emit(t,d):print(t,json.dumps(d))
+          def audit(n,b):
+              ls=b.decode().splitlines()
+              emit('TEMPLATE',dict(name=n,sha256=hashlib.sha256(b).hexdigest(),records=dict(collections.Counter(l[:6].strip() for l in ls)),chains=dict(collections.Counter(l[21:22] for l in ls if l.startswith('ATOM  '))),assembly=[l for l in ls if l.startswith('REMARK 350') or 'BIOMOLECULE' in l or 'BIOMT' in l],seqres=[l for l in ls if l.startswith('SEQRES')],ter=[l for l in ls if l.startswith('TER')]))
+          base='https://usegalaxy.eu'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          def dataset(i):return get(base+'/api/histories/'+hist+'/contents/'+i+'/display',True)
+          for n,url in [('original_asymmetric','https://files.rcsb.org/download/2CAR.pdb'),('original_assembly1','https://files.rcsb.org/download/2CAR.pdb1')]:
+              try:audit(n,get(url))
+              except Exception as e:emit('ERROR',dict(source=n,error=str(e)))
+          audit('prepared_v0.0.2',pathlib.Path('results/HAM1/templates/2CAR_assembly1_prepared_v0.0.2.pdb').read_bytes())
+          audit('uploaded_v0.0.3_HID122',dataset('40160950115d555ea230df26c5988a39'))
+          for n,i in {'CBSV':'40160950115d555e40a38517530a698c','UCBSV':'40160950115d555e2894887ef98f00a4','MES15':'40160950115d555ec83f0e57cd60fd80','MES03':'40160950115d555e4caeb0ff47a31bf4'}.items():
+              emit('METADATA',dict(target=n,data=json.loads(dataset(i))))
+          # Retrieve exact installed revision from Tool Shed archive; inspect source without executing it.
+          import tarfile,io
+          url='https://toolshed.g2.bx.psu.edu/repos/iuc/swissmodel_modelling_api/archive/1bd7ae173c66.tar.gz'
+          try:
+              raw=get(url)
+              with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as t:
+                  for m in t.getmembers():
+                      if m.isfile() and m.name.endswith(('.xml','.py')) and m.size<200000:
+                          emit('WRAPPER',dict(path=m.name,source=t.extractfile(m).read().decode(errors='replace')))
+          except Exception as e:emit('ERROR',dict(source='exact_wrapper_archive',error=str(e)))
+          PY
