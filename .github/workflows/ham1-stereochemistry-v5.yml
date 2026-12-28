@@ -1,0 +1,164 @@
+name: HAM1 Structural Validation v0.0.5
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-stereochemistry-v5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: ham1
+          python-version: '3.11'
+          miniforge-version: latest
+          channels: conda-forge
+      - name: Install official CCTBX and chem_data
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          conda install -y --override-channels -c conda-forge -c chem_data cctbx-base=2026.11 chem_data::chem_data 2>&1 | tee results/install.log
+          conda list --explicit > results/environment.txt
+          conda list --json > results/packages.json
+          conda list cctbx
+          conda list chem_data
+      - name: Smoke test official dependencies
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          cat > smoke.py <<'PY'
+          import importlib, pathlib
+          import libtbx.load_env
+          from mmtbx.monomer_library import server
+          from mmtbx.rotamer.rotamer_eval import find_rotarama_data_dir, RotamerEval
+          for name in ('mmtbx.programs.rotalyze','mmtbx.programs.reduce2','mmtbx.programs.probe2','mmtbx.programs.clashscore2','mmtbx_probe_ext'):
+              mod=importlib.import_module(name)
+              print('MODULE_OK', name, mod.__file__)
+          mon=server.server()
+          print('MONOMER_LIBRARY_OK')
+          rota=pathlib.Path(find_rotarama_data_dir())
+          print('ROTARAMA_DIR',rota)
+          assert rota.is_dir()
+          print('ROTARAMA_FILES',len(list(rota.iterdir())))
+          ev=RotamerEval(mon_lib_srv=mon)
+          val=ev.evaluate('ser',[60.0])
+          assert val is not None and 0 <= val <= 1, val
+          print('ROTAMER_REFERENCE_OK',val)
+          PY
+          if ! python smoke.py 2>&1 | tee results/smoke-initial.log; then
+            if grep -Fq 'pickle files are missing or out of date' results/smoke-initial.log; then
+              python -m mmtbx.command_line.rebuild_rotarama_cache 2>&1 | tee results/rebuild-cache.log
+            else
+              exit 1
+            fi
+          fi
+          python smoke.py 2>&1 | tee results/smoke-final.log
+      - name: Retrieve existing models
+        env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        shell: bash -el {0}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,hashlib,pathlib
+          base='https://usegalaxy.eu'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          def get(p,raw=False):
+              with urllib.request.urlopen(urllib.request.Request(base+p,method='GET',headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=90) as f:b=f.read()
+              return b if raw else json.loads(b)
+          assert get('/api/users/current')['username']=='tony-2024'
+          rows=[('CBSV','b0a67721c209de20','model_01','aaa2f65e0928906efe4f9e58f3eddddde435cf24a10221a7089bee5693b9c951'),('UCBSV','15be362bd4e6f458','model_01','ac1e665331085ddadff38378094082f26e448aff1505f94beb4db77e09915c14'),('MES15','1ae324a5705ff849','model_02','a91fb6757b0b5227352b047e8cf0296e9ceafbdf869aae63c8782054ceebddd6'),('MES03','af518f38776504d0','model_02','2283ecd29ab86eda2dfa657c0f57246682351ad3b66ffa376b4c7ec626e997d2')]
+          provenance=[]
+          for n,c,m,h in rows:
+              d=get('/api/dataset_collections/'+c);assert d['populated_state']=='ok'
+              e=next(e for e in d['elements'] if e['element_identifier']==m)
+              id=e['object']['id'];raw=get('/api/histories/'+hist+'/contents/'+id+'/display',True)
+              assert hashlib.sha256(raw).hexdigest()==h
+              pathlib.Path('results/'+n+'.pdb').write_bytes(raw)
+              provenance.append(dict(target=n,dataset=id,sha256=h))
+          pathlib.Path('results/provenance.json').write_text(json.dumps(provenance,indent=2))
+          PY
+      - name: Run RotAnalyze and integrated Clashscore2
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          cat > validate.py <<'PY'
+          import sys,json,math,pathlib,hashlib
+          from iotbx.cli_parser import run_program
+          from mmtbx.programs import rotalyze,clashscore2
+          n,t=sys.argv[1:]
+          p=pathlib.Path('results')/(n+'.pdb')
+          before=hashlib.sha256(p.read_bytes()).hexdigest()
+          args=[str(p),'verbose=True']
+          if t=='rotalyze':
+              cls=rotalyze.Program
+          elif t=='clashscore2':
+              cls=clashscore2.Program
+              args += ['keep_hydrogens=False','do_flips=False','ignore_missing_restraints=False']
+          else:
+              raise ValueError(t)
+          result=run_program(program_class=cls,args=args,json=True,hide_parsing_output=True)
+          data=json.loads(result) if isinstance(result,str) else result
+          assert isinstance(data,dict)
+          expected='rotalyze' if t=='rotalyze' else 'clashscore'
+          assert data['validation_type']==expected,data['validation_type']
+          sm=data['summary_results']
+          assert len(sm)==1,sm
+          row=next(iter(sm.values()))
+          if t=='rotalyze':
+              total=row['num_residues']
+              assert total>0 and row['num_favored']+row['num_allowed']+row['num_outliers']==total,row
+              assert math.isclose(row['outlier_percentage'],100*row['num_outliers']/total,abs_tol=1e-6),row
+          else:
+              assert math.isfinite(row['clashscore']) and row['clashscore']>=0 and row['num_clashes']>=0,row
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==before
+          pathlib.Path('results',n+'_'+t+'.json').write_text(json.dumps(data,indent=2))
+          print('VALIDATION_RESULT',n,t,json.dumps(row,sort_keys=True))
+          PY
+          # CBSV is the first functional smoke test, then run all remaining targets.
+          failed=0
+          for n in CBSV UCBSV MES15 MES03; do
+            for t in rotalyze clashscore2; do
+              if python validate.py "$n" "$t" > "results/${n}_${t}.log" 2>&1; then
+                grep '^VALIDATION_RESULT' "results/${n}_${t}.log"
+              else
+                echo "VALIDATION_FAILED $n $t"
+                tail -n 60 "results/${n}_${t}.log"
+                failed=1
+              fi
+            done
+          done
+          python - <<'PY'
+          import json,csv,pathlib,hashlib
+          root=pathlib.Path('results')
+          provenance=json.loads((root/'provenance.json').read_text())
+          rows=[]
+          for v in provenance:
+              n=v['target']
+              assert hashlib.sha256((root/(n+'.pdb')).read_bytes()).hexdigest()==v['sha256']
+              row={'target':n,'dataset':v['dataset'],'sha256':v['sha256']}
+              for t in ('rotalyze','clashscore2'):
+                  f=root/(n+'_'+t+'.json')
+                  if f.exists():
+                      row.update(next(iter(json.loads(f.read_text())['summary_results'].values())))
+                  else:
+                      row[t+'_status']='FAILED'
+              rows.append(row)
+          keys=list(dict.fromkeys(k for r in rows for k in r))
+          with (root/'summary.csv').open('w',newline='') as f:
+              writer=csv.DictWriter(f,fieldnames=keys)
+              writer.writeheader()
+              writer.writerows(rows)
+          (root/'summary.json').write_text(json.dumps(rows,indent=2))
+          print('SUMMARY',json.dumps(rows))
+          PY
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HAM1-stereochemistry-v0.0.5
+          path: results/
