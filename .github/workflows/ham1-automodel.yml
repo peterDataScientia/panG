@@ -1,0 +1,65 @@
+name: HAM1 automodel submission and verification
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-automodel.yml'
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,time,collections
+          base='https://usegalaxy.eu'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          tool='toolshed.g2.bx.psu.edu/repos/iuc/swissmodel_modelling_api/swissmodel_modelling_api/3.0.1+galaxy1'
+          def req(p,data=None,raw=False):
+              r=urllib.request.Request(base+p,data=None if data is None else json.dumps(data).encode(),headers={'x-api-key':os.environ['GE_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(r,timeout=90) as f:b=f.read()
+              return b if raw else json.loads(b)
+          assert req('/api/users/current')['username']=='tony-2024'
+          x=next(x for x in req('/api/users/current/credentials') if x['id']=='3ed73ef227771f67' and x['source_id']==tool and x['name']=='swissmodel_api_credentials' and x['version']=='1.0')
+          g=next(g for g in x['groups'] if g['id']==x['current_group_id']=='776296f49a8ecc0d')
+          ctx=[dict(user_credentials_id=x['id'],name=x['name'],version=x['version'],selected_group=dict(id=g['id'],name=g['name']))]
+          ids={'CBSV':'40160950115d555ef72f4fd7aa76bab9','UCBSV':'40160950115d555e90bb1171faeb2d32','MES15':'40160950115d555eaf64de6f3562dc25','MES03':'40160950115d555ec9770852b035757f'}
+          for n,i in ids.items():
+              d=req('/api/histories/'+hist+'/contents/'+i)
+              assert d['state']=='ok' and not d.get('deleted') and not d.get('purged')
+              s=req('/api/histories/'+hist+'/contents/'+i+'/display',raw=True).decode().splitlines()
+              assert sum(l.startswith('>') for l in s)==1
+              assert len(''.join(l.strip() for l in s if not l.startswith('>')))=={'CBSV':226,'UCBSV':226,'MES15':264,'MES03':259}[n]
+          jobs={}
+          for n,i in ids.items():
+              p=dict(history_id=hist,tool_id=tool,credentials_context=ctx,inputs={'project_title':'HAM1 '+n+' automodel v0.0.1','project|project_type':'automodel','project|target_sequences':dict(src='hda',id=i),'output_format|modelcif':True,'output_format|pdb':True})
+              try:d=req('/api/tools',p)
+              except urllib.error.HTTPError as e:print('SUBMISSION_ERROR',n,e.code,flush=True);raise
+              jobs[n]=(d['jobs'][0]['id'],d['output_collections'])
+              print('SUBMITTED',n,json.dumps(jobs[n]),flush=True)
+          pending=set(jobs)
+          for _ in range(100):
+              for n in sorted(pending.copy()):
+                  j,cs=jobs[n];d=req('/api/jobs/'+j+'?full=true')
+                  state=d['state']
+                  print('STATUS',n,state,flush=True)
+                  if state not in ['ok','error','deleted','discarded','failed']:continue
+                  pending.remove(n)
+                  print('FINAL',n,json.dumps({k:d.get(k) for k in ['state','exit_code','create_time','update_time']}),flush=True)
+                  if state!='ok':continue
+                  for c in cs:
+                      col=req('/api/dataset_collections/'+c['id'])
+                      print('COLLECTION',n,c['hid'],col.get('populated_state'),col.get('element_count'),flush=True)
+                      for e in col.get('elements',[]):
+                          i=e['object']['id'];b=req('/api/histories/'+hist+'/contents/'+i+'/display',raw=True)
+                          if 'Metadata' in c['name']:
+                              m=json.loads(b);print('MODEL',n,json.dumps(dict(model_id=m.get('model_id'),oligo_state=m.get('oligo_state'),oligo_based_on=m.get('oligo_based_on'),gmqe=m.get('gmqe'),coverage=m.get('coverage'),qsqe=m.get('qsqe'),qmean_global=m.get('qmean_global'),chains=[dict(id=z.get('id'),templates=[{k:t.get(k) for k in ['qualified_name','oligo_state','sequence_identity']} for t in z.get('templates',[])]) for t in m.get('targets',[]) for z in t.get('model_chains',[])])),flush=True)
+                          elif 'PDB files' in c['name']:
+                              print('PDB_CHAINS',n,e.get('element_identifier'),json.dumps(dict(collections.Counter(l[21:22] for l in b.decode().splitlines() if l.startswith('ATOM  ')))),flush=True)
+              if not pending:break
+              time.sleep(30)
+          print('PENDING',sorted(pending),flush=True)
+          PY
