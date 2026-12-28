@@ -1,0 +1,40 @@
+name: HAM1 homodimer feasibility v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-homodimer-feasibility.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,gzip,collections
+          def get(u,auth=False):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'x-api-key':os.environ['GE_API_KEY']} if auth else {}),timeout=45) as r:return r.read()
+          for u in ['https://files.rcsb.org/download/2CAR.pdb1.gz','https://files.rcsb.org/download/2CAR-assembly1.cif.gz']:
+              try:
+                  raw=gzip.decompress(get(u)).decode()
+                  if '.pdb1' in u:
+                      models=collections.defaultdict(lambda:collections.defaultdict(set));m=1;het=collections.Counter()
+                      for l in raw.splitlines():
+                          if l.startswith('MODEL '):m=int(l[10:14])
+                          if l.startswith('ATOM  '):models[m][l[21]].add((l[22:27],l[17:20]))
+                          if l.startswith('HETATM'):het[l[17:20]]+=1
+                      print('PDB',json.dumps(dict(models={k:{c:len(v) for c,v in z.items()} for k,z in models.items()},heteroatoms=het)))
+                  else:print('CIF_AVAILABLE',len(raw))
+              except Exception as e:print('ERROR',u,str(e))
+          try:
+              d=json.loads(get('https://data.rcsb.org/rest/v1/core/assembly/2CAR/1'))
+              print('ASSEMBLY',json.dumps(d.get('rcsb_struct_symmetry')))
+          except Exception as e:print('ASSEMBLY_ERROR',str(e))
+          try:
+              t='toolshed.g2.bx.psu.edu/repos/iuc/swissmodel_modelling_api/swissmodel_modelling_api/3.0.1+galaxy1'
+              d=json.loads(get('https://usegalaxy.eu/api/tools/'+urllib.parse.quote(t,safe='')+'?io_details=true',True))
+              print('TOOL',json.dumps(d.get('inputs')))
+          except Exception as e:print('TOOL_ERROR',str(e))
+          PY
