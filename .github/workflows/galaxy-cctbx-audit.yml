@@ -1,0 +1,34 @@
+name: Galaxy CCTBX registry audit
+on:
+  push:
+    paths:
+      - '.github/workflows/galaxy-cctbx-audit.yml'
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query authenticated Galaxy APIs
+        env:
+          GU_KEY: ${{ secrets.GU_API_KEY }}
+          GE_KEY: ${{ secrets.GE_API_KEY }}
+          GE2_KEY: ${{ secrets.GE2_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          for account,base in [('GU','https://usegalaxy.org'),('GE','https://usegalaxy.eu'),('GE2','https://usegalaxy.eu')]:
+              try:
+                  key=os.environ[account+'_KEY']
+                  if not key: raise ValueError('Missing credential')
+                  def get(path):
+                      req=urllib.request.Request(base+path,headers={'x-api-key':key})
+                      with urllib.request.urlopen(req,timeout=90) as r: return json.load(r)
+                  user=get('/api/users/current')
+                  assert user.get('id'), 'Authentication not verified'
+                  tools=get('/api/tools?in_panel=false')
+                  matches=[{k:t.get(k) for k in ('id','name','version')} for t in tools if isinstance(t,dict) and any(s in json.dumps(t).lower() for s in ('cctbx','mmtbx','iotbx','scitbx','molprobity'))]
+                  print(account,'AUTH PASS', 'REGISTRY MATCHES',json.dumps(matches))
+                  print(account,'Python import availability: NOT TESTED')
+              except Exception as e:
+                  print(account,'AUDIT FAILED',type(e).__name__)
+          PY
