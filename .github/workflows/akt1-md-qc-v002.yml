@@ -1,0 +1,80 @@
+name: AKT1 MD QC v0.0.2
+on:
+  push:
+    paths: ['.github/workflows/akt1-md-qc-v002.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y gromacs && gmx --version
+      - run: python -m pip install MDAnalysis requests
+      - name: Read existing datasets and inspect binary trajectories
+        run: |
+          python -u - <<'PY'
+          import os, requests, subprocess, tempfile, statistics, json, re
+          s=requests.Session()
+          s.headers['x-api-key']=os.environ['GE2_API_KEY']
+          base='https://usegalaxy.eu'
+          def get(p):
+              r=s.get(base+p,timeout=120); r.raise_for_status(); return r.json()
+          h=next(h for h in get('/api/histories') if h['name']=='AKT1_CuC7_MD' and not h.get('deleted'))
+          ds=[d for d in get('/api/histories/'+h['id']+'/contents') if not d.get('deleted') and d.get('state')=='ok']
+          groups={'CuC7_R1':[219,225],'CuC7_R2':[234],'CuC7_R3':[286,292],'IQO_R1':[300,306],'IQO_R2':[314,320],'IQO_R3':[328,334]}
+          targets={i for ids in groups.values() for i in ids}|{340}
+          print('GROUPS',groups)
+          times={}
+          for d in ds:
+              print('INVENTORY',d['hid'],d['name'],d.get('extension'))
+          for d in ds:
+              ext=d.get('extension','').lower()
+              if d['hid'] not in targets and ext not in ('edr','xvg','mdp','log') and not re.search(r'rmsd|energy|gromacs.*log',d['name'],re.I): continue
+              if ext not in ('xtc','edr','xvg','mdp','log','txt','tabular','data'): continue
+              try:
+                  with tempfile.TemporaryDirectory() as td:
+                      p=td+'/input.'+ext
+                      with s.get(base+'/api/histories/'+h['id']+'/contents/'+d['id']+'/display',stream=True,timeout=180) as r:
+                          r.raise_for_status()
+                          with open(p,'wb') as f:
+                              for b in r.iter_content(1048576): f.write(b)
+                      print('QC',d['hid'],d['name'],os.path.getsize(p))
+                      if ext=='xtc':
+                          from MDAnalysis.coordinates.XTC import XTCReader
+                          with XTCReader(p) as reader:
+                              ts=[float(frame.time) for frame in reader]
+                          times[d['hid']]=ts
+                          dif=[b-a for a,b in zip(ts,ts[1:])]
+                          print('TIMESTAMPS',d['hid'],json.dumps(ts))
+                          print('TRAJECTORY',d['hid'],json.dumps({'frames':len(ts),'first_ps':ts[0],'last_ps':ts[-1],'duration_ps':ts[-1]-ts[0],'median_dt_ps':statistics.median(dif) if dif else None,'nonincreasing':sum(x<=0 for x in dif),'max_dt_ps':max(dif) if dif else None}))
+                      if ext in ('xtc','edr'):
+                          q=subprocess.run(['gmx','check','-f' if ext=='xtc' else '-e',p],capture_output=True,text=True,timeout=600)
+                          print('CHECK',q.returncode,(q.stdout+q.stderr).replace('\r','\n')[-5000:])
+                          if ext=='edr':
+                              q=subprocess.run(['gmx','energy','-f',p,'-o',td+'/energy.xvg'],input='Potential\nTemperature\nPressure\nDensity\n0\n',capture_output=True,text=True,timeout=120)
+                              print('ENERGY',q.returncode,(q.stdout+q.stderr)[-4000:])
+                      else:
+                          t=open(p,errors='replace').read()
+                          rows=[]
+                          for l in t.splitlines():
+                              try: rows.append([float(x) for x in l.split()])
+                              except ValueError: pass
+                          rows=[r for r in rows if len(r)>=2]
+                          if rows:
+                              n=min(map(len,rows))
+                              print('SERIES',json.dumps({'n':len(rows),'first':rows[0],'last':rows[-1],'columns':[{'min':min(r[j] for r in rows),'max':max(r[j] for r in rows),'mean':statistics.mean(r[j] for r in rows),'sd':statistics.pstdev(r[j] for r in rows)} for j in range(1,n)],'nonincreasing':sum(b[0]<=a[0] for a,b in zip(rows,rows[1:]))}))
+                          print('TEXT_METADATA','\n'.join(l for l in t.splitlines() if l.startswith(('@','#')) or re.search(r'LINCS WARNING|fatal error|nsteps\s*=|dt\s*=|Finished mdrun|Performance:',l,re.I))[:3000])
+              except Exception as e: print('QC_ERROR',d['hid'],type(e).__name__,str(e)[:200])
+          for group,ids in groups.items():
+              for a,b in zip(ids,ids[1:]):
+                  if a not in times or b not in times:
+                      print('BOUNDARY_MISSING',group,a,b); continue
+                  x,y=times[a],times[b]
+                  dt=statistics.median([j-i for i,j in zip(x,x[1:])]) if len(x)>1 else None
+                  delta=y[0]-x[-1]
+                  print('BOUNDARY',group,a,b,json.dumps({'delta_ps':delta,'expected_dt_ps':dt,'overlap_ps':max(0,-delta),'gap_beyond_step_ps':max(0,delta-dt) if dt is not None else None,'duplicate_boundary':delta==0}))
+          PY
