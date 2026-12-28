@@ -1,0 +1,83 @@
+name: HAM1 residue prioritization v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-residue-prioritization.yml'
+permissions:
+  contents: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 biopython==1.85
+          python -m pip check
+          python -c "import sys,numpy,scipy,Bio; from scipy.spatial.distance import cdist; from Bio.PDB import MMCIFParser; assert sys.version_info[:2]==(3,11); assert (numpy.__version__,scipy.__version__,Bio.__version__)==('1.26.4','1.15.3','1.85'); print(sys.version,numpy.__version__,scipy.__version__,Bio.__version__)"
+      - run: |
+          python - <<'PY'
+          import os,io,json,gzip,urllib.request,copy
+          from Bio.PDB import MMCIFParser
+          from Bio.PDB.MMCIF2Dict import MMCIF2Dict
+          from Bio.PDB.SASA import ShrakeRupley
+          from Bio.Align import substitution_matrices
+          from Bio.SeqUtils.ProtParamData import kd
+          import numpy as np
+          os.makedirs('results',exist_ok=True)
+          qc=json.load(open('results/HAM1/HAM1_residue_QC_v0.0.1.json'))
+          candidates=[x for x in qc['DISCRIM'] if x['pdb']=='2CAR' and x['stable']]
+          positions={x['canonical'] for x in candidates}
+          sasa=[]
+          for pdb,ids in [('2CAR',['1']),('2J4E',list(map(str,range(1,7))))]:
+              for aid in ids:
+                  with urllib.request.urlopen('https://files.rcsb.org/download/'+pdb+'-assembly'+aid+'.cif.gz',timeout=60) as f:cif=gzip.decompress(f.read()).decode()
+                  d=MMCIF2Dict(io.StringIO(cif))
+                  model=MMCIFParser(QUIET=True,auth_chains=False,auth_residues=True).get_structure(pdb,io.StringIO(cif))[0]
+                  maps={}
+                  for ch,auth,ins,label,group in zip(d['_atom_site.label_asym_id'],d['_atom_site.auth_seq_id'],d['_atom_site.pdbx_PDB_ins_code'],d['_atom_site.label_seq_id'],d['_atom_site.group_PDB']):
+                      if group=='ATOM' and label not in ('.','?'):maps[(ch,int(auth),' ' if ins in ('.','?') else ins)]=int(label)
+                  for ch in list(model):
+                      for r in list(ch):
+                          if r.id[0]!=' ':ch.detach_child(r.id)
+                          else:
+                              for atom in list(r):
+                                  if atom.element in ('H','D'):r.detach_child(atom.id)
+                      if not len(ch):model.detach_child(ch.id)
+                  assert len(model)==2
+                  for points in [100,960]:
+                      sr=ShrakeRupley(probe_radius=1.4,n_points=points)
+                      sr.compute(model,level='R')
+                      for ch in model:
+                          mono=copy.deepcopy(ch);sr.compute(mono,level='R')
+                          for r in ch:
+                              p=maps[(ch.id,r.id[1],r.id[2])]
+                              if p not in positions:continue
+                              m=float(mono[r.id].sasa);b=float(r.sasa)
+                              row=dict(pdb=pdb,assembly=aid,chain=ch.id,canonical=p,points=points,monomer_sasa=m,dimer_sasa=b,buried_sasa=m-b)
+                              sasa.append(row)
+          bl=substitution_matrices.load('BLOSUM62')
+          groups={a:g for g,aa in [('positive','KR'),('negative','DE'),('polar','STNQ'),('hydrophobic','AVILMFWY'),('special','GPC'),('histidine','H')] for a in aa}
+          out=[]
+          for x in candidates:
+              p=x['canonical'];v=[x['primary'][n][1] for n in ['CBSV','UCBSV']];h=[x['primary'][n][1] for n in ['MES15','MES03']]
+              contacts=[y for y in qc['CONTACT'] if y['feature']=='interface']
+              counts={str(c):sum(p in y['sites'] for y in contacts if y['cutoff']==c) for c in [4,4.5,5]}
+              obs=[y for y in sasa if y['canonical']==p and y['points']==960]
+              low=[y for y in sasa if y['canonical']==p and y['points']==100]
+              def stats(key):
+                  z=[y[key] for y in obs];return [min(z),float(np.median(z)),max(z)] if z else None
+              row=dict(canonical=p,primary=x['primary'],stable=x['stable'],viral_shared=x['viral_shared'],host_shared=x['host_shared'],contact_counts=counts,consensus=sum(counts.values())==21,blosum_cross=[float(bl[a,b]) for a in v for b in h],hydropathy_delta=[kd[a]-kd[b] for a in v for b in h],chemical_classes=[groups[a] for a in v+h],monomer_sasa=stats('monomer_sasa'),dimer_sasa=stats('dimer_sasa'),buried_sasa=stats('buried_sasa'),sasa_observations=len(obs),sampling_max_delta=max([abs(a['buried_sasa']-b['buried_sasa']) for a,b in zip(obs,low)] or [0]))
+              out.append(row);print('PRIORITY',json.dumps(row))
+          for name,data in [('prioritization',out),('sasa',sasa)]:
+              with open('results/HAM1_'+name+'_v0.0.1.json','w') as f:json.dump(data,f,indent=2)
+          print('SUMMARY',len(out),sum(x['consensus'] for x in out),len(sasa))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HAM1-prioritization-v0.0.1
+          path: results/HAM1_*_v0.0.1.json
