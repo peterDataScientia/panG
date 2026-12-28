@@ -1,0 +1,25 @@
+name: Verify AKT1 selected box
+on:
+  push:
+    paths: ['.github/workflows/akt1-verify-selected-box-v001.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import requests,os,json
+          s=requests.Session()
+          s.headers['x-api-key']=os.environ['GE2_API_KEY']
+          url='https://usegalaxy.eu/api/histories/11ac94870d0bb33af69a1197e621b0a1/contents/40160950115d555e6b2cd2bbd74d9da9'
+          r=s.get(url,timeout=60);r.raise_for_status()
+          d=r.json()
+          print('DATASET',json.dumps({k:d.get(k) for k in ['id','hid','name','state','file_size','deleted','visible']}))
+          if d['state']=='ok':
+              r=s.get(url+'/display',timeout=60);r.raise_for_status()
+              print('CONTENT',json.dumps(r.json()))
+          PY
