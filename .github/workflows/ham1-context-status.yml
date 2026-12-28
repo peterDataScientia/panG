@@ -1,0 +1,26 @@
+name: HAM1 corrected status
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-context-status.yml'
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,datetime
+          def get(p):
+              with urllib.request.urlopen(urllib.request.Request('https://usegalaxy.eu'+p,headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=60) as r:return json.load(r)
+          print('CHECKED',datetime.datetime.now(datetime.timezone.utc).isoformat())
+          for n,i in {'CBSV':'4838ba20a6d86765126c6f91eff3d4a8','UCBSV':'4838ba20a6d867652a624f5fe846706d','MES15':'4838ba20a6d867651044b87336baf468','MES03':'4838ba20a6d8676551ee665b36714ecc'}.items():
+              d=get('/api/jobs/'+i+'?full=true')
+              print('STATUS',json.dumps(dict(target=n,**{k:d.get(k) for k in ['state','exit_code','create_time','update_time']})))
+          for i in ['4eea9b676ee9b5eb','a2a6f0933489a4f4','af9c0c5506867aa8','67ef3a9c345a2f3b','d64f6598f81f43ee','315adf868eb9d911','82bcf931f99380fd','e4a6220e01d81ab7','3bde77050ddd8a27','b181483b74204513','fd6cc503f7b40d0a','b53d78749536ccb9']:
+              d=get('/api/dataset_collections/'+i)
+              print('OUTPUT',json.dumps(dict(id=i,state=d.get('populated_state'),count=len(d.get('elements',[])))))
+          PY
