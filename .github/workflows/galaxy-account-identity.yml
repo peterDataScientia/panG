@@ -1,0 +1,29 @@
+name: Galaxy Europe account identity verification
+on:
+  push:
+    paths:
+      - '.github/workflows/galaxy-account-identity.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+      GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          for label in ['GE_API_KEY','GE2_API_KEY']:
+              key=os.environ.get(label)
+              if not key:
+                  print('IDENTITY',json.dumps(dict(secret=label,status='not configured')))
+                  continue
+              try:
+                  req=urllib.request.Request('https://usegalaxy.eu/api/users/current',headers={'x-api-key':key},method='GET')
+                  with urllib.request.urlopen(req,timeout=30) as r:d=json.load(r)
+                  print('IDENTITY',json.dumps(dict(secret=label,status='ok',username=d.get('username'),id=d.get('id'),matches=d.get('username')=='tony-2024')))
+              except urllib.error.HTTPError as e:print('IDENTITY',json.dumps(dict(secret=label,status='HTTP '+str(e.code))))
+              except Exception as e:print('IDENTITY',json.dumps(dict(secret=label,status=type(e).__name__)))
+          PY
