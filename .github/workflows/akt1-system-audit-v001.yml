@@ -1,0 +1,84 @@
+name: AKT1 Simulation System Audit v0.0.1
+on:
+  push:
+    paths: ['.github/workflows/akt1-system-audit-v001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y gromacs
+      - run: python -m pip install MDAnalysis requests
+      - name: Read existing GE2 system files
+        run: |
+          python -u - <<'PY'
+          import os, requests, subprocess, tempfile, json, re, itertools
+          import numpy as np
+          import MDAnalysis as mda
+          from collections import Counter
+          s=requests.Session(); s.headers['x-api-key']=os.environ['GE2_API_KEY']
+          base='https://usegalaxy.eu'
+          def get(p):
+              r=s.get(base+p,timeout=120); r.raise_for_status(); return r.json()
+          h=next(h for h in get('/api/histories') if h['name']=='AKT1_CuC7_MD' and not h.get('deleted'))
+          ds={d['hid']:d for d in get('/api/histories/'+h['id']+'/contents') if not d.get('deleted') and d.get('state')=='ok'}
+          def download(i,td):
+              d=ds[i]; p=f"{td}/{i}.{d['extension']}"
+              with s.get(base+'/api/histories/'+h['id']+'/contents/'+d['id']+'/display',stream=True,timeout=180) as r:
+                  r.raise_for_status()
+                  with open(p,'wb') as f:
+                      for b in r.iter_content(1048576): f.write(b)
+              return p
+          def run(args,inp=None):
+              q=subprocess.run(args,input=inp,text=True,capture_output=True,timeout=180)
+              if q.returncode: raise RuntimeError((q.stdout+q.stderr)[-800:])
+              return q.stdout
+          groups={'CuC7_R1':[(218,222,221),(224,228,227)],'CuC7_R2':[(233,237,236)],'CuC7_R3':[(285,289,288),(291,295,294)],'IQO_R1':[(299,303,302),(305,309,308)],'IQO_R2':[(313,317,316),(319,323,322)],'IQO_R3':[(327,331,330),(333,337,336)]}
+          errors=[]
+          for name,pairs in groups.items():
+              for gro,tpr,edr in pairs:
+                  try:
+                      with tempfile.TemporaryDirectory() as td:
+                          g=download(gro,td); t=download(tpr,td); e=download(edr,td)
+                          u=mda.Universe(t,g)
+                          v=u.trajectory.ts.triclinic_dimensions.astype(float)/10
+                          vol=abs(np.linalg.det(v))
+                          lattice=min(np.linalg.norm(np.array(k)@v) for k in itertools.product(range(-3,4),repeat=3) if any(k))
+                          counts={}
+                          for res in u.residues:
+                              a=res.atoms; key=res.resname
+                              z=counts.setdefault(key,{'residues':0,'atoms':0,'charge':0.0,'heavy_mass_gt_2':0})
+                              z['residues']+=1; z['atoms']+=len(a); z['charge']+=float(a.charges.sum()); z['heavy_mass_gt_2']+=int((a.masses>2).sum())
+                          protein=u.select_atoms('protein')
+                          print('SYSTEM',name,gro,tpr,json.dumps({'atoms':len(u.atoms),'protein_atoms':len(protein),'protein_residues':len(protein.residues),'charge_e':float(u.atoms.charges.sum()),'box_vectors_nm':v.tolist(),'dimensions_nm_angles_deg':(u.dimensions/np.array([10,10,10,1,1,1])).tolist(),'volume_nm3':vol,'shortest_lattice_vector_nm_search3':lattice,'residue_composition':counts,'molecule_types':dict(Counter(u.atoms.moltypes))}))
+                          dump=run(['gmx','dump','-s',t])
+                          print('TPR_PARAMETERS',name,tpr,'\n'.join(x for x in dump.splitlines() if re.match(r'\s*(integrator|dt|nsteps|pbc|cutoff-scheme|nstlist|rlist|coulombtype|coulomb-modifier|rcoulomb|vdwtype|vdw-modifier|rvdw|fourierspacing|pme-order|ewald-rtol|tcoupl|pcoupl|pcoupltype|tau-t|ref-t|tau-p|ref-p|compressibility|constraint-algorithm|constraints|lincs-order|lincs-iter|continuation|gen-vel|DispCorr|moltype|nmol)\s*=',x,re.I))[:12000])
+                          out=td+'/energy.xvg'
+                          run(['gmx','energy','-f',e,'-o',out], 'Potential\nTemperature\nPressure\nBox-X\nBox-Y\nBox-Z\nVolume\nDensity\n0\n')
+                          rows=np.loadtxt(out,comments=('#','@'))
+                          print('ENERGY',name,edr,json.dumps({'legend':[x.strip() for x in open(out) if 'legend' in x],'n':len(rows),'first':rows[0].tolist(),'last':rows[-1].tolist(),'mean':rows[:,1:].mean(0).tolist(),'sd':rows[:,1:].std(0).tolist(),'min':rows[:,1:].min(0).tolist(),'max':rows[:,1:].max(0).tolist()}))
+                  except Exception as ex:
+                      errors.append((name,gro)); print('AUDIT_ERROR',name,gro,type(ex).__name__,str(ex)[:800])
+          for i,d in ds.items():
+              if d['extension'] not in ('top','mdp','itp'): continue
+              try:
+                  with tempfile.TemporaryDirectory() as td:
+                      p=download(i,td); lines=open(p,errors='replace').read().splitlines()
+                      if d['extension']=='mdp':
+                          selected=[x for x in lines if x.split(';')[0].strip() and '=' in x.split(';')[0]]
+                      else:
+                          selected=[x for x in lines if '#include' in x or re.search('force.field|water model',x,re.I)]
+                          section=False
+                          for x in lines:
+                              if re.match(r'\s*\[',x): section=bool(re.match(r'\s*\[\s*molecules\s*\]',x))
+                              if section: selected.append(x)
+                      print('SOURCE',i,d['name'],'\n'.join(selected)[:10000])
+              except Exception as ex: print('SOURCE_ERROR',i,type(ex).__name__); errors.append(('source',i))
+          print('AUDIT_ERRORS',json.dumps(errors))
+          if errors: raise SystemExit(1)
+          PY
