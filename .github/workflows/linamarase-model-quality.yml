@@ -1,0 +1,51 @@
+name: Linamarase existing model quality audit
+on:
+  push:
+    paths:
+      - '.github/workflows/linamarase-model-quality.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,collections
+          base='https://usegalaxy.eu'
+          h='11ac94870d0bb33a04803adf878c04bd'
+          def get(p):
+              with urllib.request.urlopen(urllib.request.Request(base+p,headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=60) as r:return r.read()
+          ds=json.loads(get('/api/histories/'+h+'/contents'))
+          for d in ds:
+              if d.get('deleted') or d.get('history_content_type')!='dataset':continue
+              hid=d['hid']
+              try:
+                  meta=json.loads(get('/api/histories/'+h+'/contents/'+d['id']))
+                  raw=get('/api/histories/'+h+'/contents/'+d['id']+'/display').decode()
+                  print('DATA',json.dumps(dict(hid=hid,name=d['name'],ext=meta.get('extension'),size=len(raw))))
+                  if hid==1:print('TARGET',raw)
+                  elif raw.lstrip().startswith(('{','[')):
+                      obj=json.loads(raw)
+                      def clean(x):
+                          if isinstance(x,dict):return {k:clean(v) for k,v in x.items() if not any(s in k.lower() for s in ['token','password','secret','email','api_key','url'])}
+                          if isinstance(x,list):return [clean(v) for v in x]
+                          return x
+                      print('METADATA',hid,json.dumps(clean(obj)))
+                  elif any(x.startswith('ATOM  ') for x in raw.splitlines()):
+                      chains=collections.defaultdict(set)
+                      for x in raw.splitlines():
+                          if x.startswith('ATOM  '):chains[x[21]].add((x[22:27],x[17:20]))
+                      print('PDB',json.dumps(dict(hid=hid,chains={k:len(v) for k,v in chains.items()},headers=[x for x in raw.splitlines() if x.startswith(('REMARK','TITLE','COMPND'))][:100])))
+                  else:
+                      print('OTHER',hid,raw[:12000])
+              except Exception as e:print('ERROR',hid,str(e))
+          for d in ds:
+              if d.get('history_content_type')=='dataset_collection' and not d.get('deleted'):
+                  try:
+                      x=json.loads(get('/api/histories/'+h+'/contents/dataset_collections/'+d['id']))
+                      print('COLLECTION',json.dumps(dict(hid=d['hid'],name=d['name'],elements=[dict(name=e.get('element_identifier'),id=e.get('object',{}).get('id'),hid=e.get('object',{}).get('hid')) for e in x.get('elements',[])])))
+                  except Exception as e:print('COLLECTION_ERROR',d['hid'],str(e))
+          PY
