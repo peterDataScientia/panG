@@ -1,0 +1,75 @@
+name: HAM1 SMTL alignment submission
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-smtl-submit.yml'
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install biopython==1.85
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          from Bio.Align import PairwiseAligner,substitution_matrices
+          base='https://usegalaxy.eu'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          tool='toolshed.g2.bx.psu.edu/repos/iuc/swissmodel_modelling_api/swissmodel_modelling_api/3.0.1+galaxy1'
+          def req(p,data=None,raw=False):
+              r=urllib.request.Request(base+p,data=None if data is None else json.dumps(data).encode(),headers={'x-api-key':os.environ['GE_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(r,timeout=90) as f:b=f.read()
+              return b if raw else json.loads(b)
+          u=req('/api/users/current');assert u['username']=='tony-2024'
+          cs=req('/api/users/current/credentials')
+          x=next(x for x in cs if x['id']=='3ed73ef227771f67' and x['source_id']==tool and x['name']=='swissmodel_api_credentials' and x['version']=='1.0')
+          g=next(g for g in x['groups'] if g['id']==x['current_group_id']=='776296f49a8ecc0d')
+          ctx=[dict(user_credentials_id=x['id'],name=x['name'],version=x['version'],selected_group=dict(id=g['id'],name=g['name']))]
+          tpl='GSMAASLVGKKIVFVTGNAKKLEEVVQILGDKFPCTLVAQKIDLPEYQGEPDEISIQKCQEAVRQVQGPVLVEDTCLCFNALGGLPGPYIKWFLEKLKPEGLHQLLAGFEDKSAYALCTFALSTGDPSQPVRLFRGRTSGRIVAPRGCQDFGWDPCFQPDGYEQTYAEMPKAEKNAVSHRFRALLELQEYFGSLAA'
+          ids={'CBSV':'40160950115d555ef72f4fd7aa76bab9','UCBSV':'40160950115d555e90bb1171faeb2d32','MES15':'40160950115d555eaf64de6f3562dc25','MES03':'40160950115d555ec9770852b035757f'}
+          # Reuse exact server-generated alignments, avoiding new alignment choices.
+          mids={'CBSV':'40160950115d555e40a38517530a698c','UCBSV':'40160950115d555e2894887ef98f00a4','MES15':'40160950115d555ec83f0e57cd60fd80','MES03':'40160950115d555e4caeb0ff47a31bf4'}
+          def download(i):return req('/api/histories/'+hist+'/contents/'+i+'/display',raw=True)
+          # Inspect actual tool schema before any submission.
+          schema=req('/api/tools/'+tool+'/build?history_id='+hist)
+          def walk(x):
+              if isinstance(x,dict):
+                  if x.get('name') in ['target_sequence','template_sequence','pdb_id','assembly_id','auth_asym_id','template_seqres_offset']:print('PARAM',json.dumps({k:v for k,v in x.items() if k in ['name','type','label','help','value','optional']}))
+                  for v in x.values():walk(v)
+              elif isinstance(x,list):
+                  for v in x:walk(v)
+          walk(schema)
+          # Build full-length aligned FASTA inputs with exact SMTL sequence and global alignment.
+          al=PairwiseAligner();al.mode='global';al.substitution_matrix=substitution_matrices.load('BLOSUM62');al.open_gap_score=-10;al.extend_gap_score=-0.5;al.end_gap_score=0
+          payloads=[]
+          for n,i in ids.items():
+              seq=''.join(l.strip() for l in download(i).decode().splitlines() if not l.startswith('>'))
+              assert len(seq)=={'CBSV':226,'UCBSV':226,'MES15':264,'MES03':259}[n]
+              a=al.align(seq,tpl)[0];t,q=a[0],a[1]
+              assert t.replace('-','')==seq and q.replace('-','')==tpl and len(t)==len(q)
+              print('ALIGNMENT',json.dumps(dict(target=n,target_aligned=t,template_aligned=q,offset=0)))
+              # Galaxy alignment-mode inputs are FASTA datasets; upload aligned strings separately.
+              payloads.append((n,t,q))
+          def upload(name,seq):
+              d=req('/api/tools',dict(history_id=hist,tool_id='upload1',inputs={'files_0|url_paste': '>'+name+'\n'+seq+'\n','files_0|file_type':'fasta','files_0|NAME':name,'files_0|to_posix_lines':False}))
+              i=d['outputs'][0]['id']
+              import time
+              for _ in range(90):
+                  s=req('/api/histories/'+hist+'/contents/'+i)
+                  if s['state']=='ok':return i
+                  if s['state'] in ['error','discarded','failed_metadata']:raise RuntimeError('alignment upload failed')
+                  time.sleep(2)
+              raise RuntimeError('alignment upload timeout')
+          for n,t,q in payloads:
+              ti=upload('HAM1_'+n+'_SMTL_alignment_target',t);qi=upload('HAM1_'+n+'_SMTL_alignment_2car_template',q)
+              p=dict(history_id=hist,tool_id=tool,credentials_context=ctx,inputs={'project_title':'HAM1 '+n+' SMTL 2car.1.A alignment v0.0.1','project|project_type':'alignment','project|target_sequence':dict(src='hda',id=ti),'project|pdb_id':'2car','project|assembly_id':1,'project|auth_asym_id':'A','project|template_sequence':dict(src='hda',id=qi),'project|template_seqres_offset':0,'output_format|modelcif':True,'output_format|pdb':True})
+              try:d=req('/api/tools',p)
+              except urllib.error.HTTPError as e:print('SUBMISSION_HTTP_ERROR',n,e.code);raise
+              print('SUBMITTED',json.dumps(dict(target=n,jobs=[{k:j.get(k) for k in ['id','state']} for j in d.get('jobs',[])],collections=[{k:j.get(k) for k in ['id','hid','name']} for j in d.get('output_collections',[])])))
+          PY
