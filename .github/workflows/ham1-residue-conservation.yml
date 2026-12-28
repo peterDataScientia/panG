@@ -1,4 +1,4 @@
-name: HAM1 residue conservation
+name: HAM1 residue conservation v0.0.2
 on:
   push:
     paths:
@@ -11,7 +11,13 @@ jobs:
     env:
       GE_API_KEY: ${{ secrets.GE_API_KEY }}
     steps:
-      - run: pip install biopython==1.85 scipy==1.15.3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 biopython==1.85
+          python -m pip check
+          python -c "import sys,numpy,scipy,Bio; from scipy.spatial.distance import cdist; from Bio.PDB import MMCIFParser; assert sys.version_info[:2]==(3,11); assert (numpy.__version__,scipy.__version__,Bio.__version__)==('1.26.4','1.15.3','1.85'); print(sys.version,numpy.__version__,scipy.__version__,Bio.__version__)"
       - run: |
           python - <<'PY'
           import os,io,json,csv,gzip,urllib.request
@@ -100,12 +106,12 @@ jobs:
                       row=dict(pdb=pdb,target=name,template_pos=p,template_aa=a,target_pos=q,target_aa=b,features=';'.join(sorted(fs)),status='unmapped' if not q else 'identical' if a==b else 'substituted',blosum62=float(aligner.substitution_matrix[a,b]) if b else None)
                       rows.append(row);print('RESIDUE',json.dumps(row))
           for name,items in [('residue_mapping',rows),('terminal_regions',terminals),('template_contacts',contacts)]:
-              with open('results/HAM1_'+name+'_v0.0.1.csv','w') as f:
+              with open('results/HAM1_'+name+'_v0.0.2.csv','w') as f:
                   w=csv.DictWriter(f,fieldnames=list(items[0]));w.writeheader();w.writerows(items)
           print('SUMMARY',len(rows),len(terminals),len(contacts))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: HAM1-residue-conservation-v0.0.1
+          name: HAM1-residue-conservation-v0.0.2
           path: results/
