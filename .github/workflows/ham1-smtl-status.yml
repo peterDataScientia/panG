@@ -1,0 +1,31 @@
+name: HAM1 SMTL status
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-smtl-status.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          def get(p):
+              with urllib.request.urlopen(urllib.request.Request('https://usegalaxy.eu'+p,headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=60) as r:return json.load(r)
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          jobs={'CBSV':('4838ba20a6d867659bc998db501a0900','c49ce3e5da83df54','b1b5a4f8247c7c36','ce40cb1a32f79731'),'UCBSV':('4838ba20a6d86765af405dd7cd39c50e','450c1d431bbf1304','0934ac6c27d1e562','bddbdcd08ff14c50'),'MES15':('4838ba20a6d867656c1a0e11de8de5be','54fe17f7936b8d0a','67507956c9f1f95e','6ec4a2918443838f'),'MES03':('4838ba20a6d867651ad2fe8aa6c63b36','1da66da021f38304','3bd16c2ee0dd2cc5','510c920a17c16fd3')}
+          for n,(j,*cs) in jobs.items():
+              d=get('/api/jobs/'+j+'?full=true')
+              print('STATUS',n,json.dumps({k:d.get(k) for k in ['state','exit_code','create_time','update_time','stderr','tool_stderr']}))
+              for typ,i in zip(['metadata','pdb','cif'],cs):
+                  c=get('/api/dataset_collections/'+i)
+                  print('COLLECTION',n,typ,json.dumps({k:c.get(k) for k in ['populated_state','element_count']}))
+                  if typ=='metadata' and c.get('populated_state')=='ok':
+                      for e in c.get('elements',[]):
+                          m=get('/api/histories/'+hist+'/contents/'+e['object']['id']+'/display')
+                          print('MODEL',n,json.dumps({k:m.get(k) for k in ['oligo_state','oligo_based_on','gmqe','coverage','qsqe','status','major_issues','targets']}))
+          PY
