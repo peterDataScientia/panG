@@ -1,0 +1,43 @@
+name: HAM1 corrected SWISS-MODEL submission
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-swissmodel-context-submit.yml'
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          base='https://usegalaxy.eu'
+          def api(p,data=None):
+              req=urllib.request.Request(base+p,data=None if data is None else json.dumps(data).encode(),headers={'x-api-key':os.environ['GE_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=120) as r:return json.load(r)
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          tool='toolshed.g2.bx.psu.edu/repos/iuc/swissmodel_modelling_api/swissmodel_modelling_api/3.0.1+galaxy1'
+          tid='40160950115d555ea230df26c5988a39'
+          targets={'CBSV':'40160950115d555ef72f4fd7aa76bab9','UCBSV':'40160950115d555e90bb1171faeb2d32','MES15':'40160950115d555eaf64de6f3562dc25','MES03':'40160950115d555ec9770852b035757f'}
+          assert api('/api/users/current')['username']=='tony-2024'
+          records=api('/api/users/current/credentials')
+          x=next(x for x in records if x['id']=='3ed73ef227771f67' and x['source_id']==tool and x['name']=='swissmodel_api_credentials' and x['version']=='1.0')
+          assert x['current_group_id']=='776296f49a8ecc0d'
+          g=next(g for g in x['groups'] if g['id']==x['current_group_id'])
+          assert any(s['name']=='swissmodel_api_token' for s in g['secrets'])
+          context=[dict(user_credentials_id=x['id'],name=x['name'],version=x['version'],selected_group=dict(id=g['id'],name=g['name']))]
+          for i in [tid,*targets.values()]:
+              d=api('/api/histories/'+hist+'/contents/'+i)
+              assert d['state']=='ok' and not d.get('deleted') and not d.get('purged')
+          print('PREFLIGHT',json.dumps(dict(account='tony-2024',group_id=g['id'],datasets=5)))
+          for n,i in targets.items():
+              try:
+                  r=api('/api/tools',dict(history_id=hist,tool_id=tool,credentials_context=context,inputs={'project_title':'HAM1 '+n+' 2CAR v0.0.3 credential context','project|project_type':'usertemplate','project|target_sequences':{'src':'hda','id':i},'project|template_file':{'src':'hda','id':tid},'output_format|modelcif':True,'output_format|pdb':True}))
+                  print('SUBMITTED',json.dumps(dict(target=n,jobs=[{k:j.get(k) for k in ['id','state']} for j in r.get('jobs',[])],collections=[{k:j.get(k) for k in ['id','hid','name']} for j in r.get('output_collections',[])])))
+              except urllib.error.HTTPError as e:
+                  print('SUBMISSION_HTTP_ERROR',n,e.code)
+                  raise SystemExit(1)
+          PY
