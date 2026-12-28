@@ -1,0 +1,77 @@
+name: AKT1 Box Optimization v0.0.1
+on:
+  push:
+    paths: ['.github/workflows/akt1-box-optimization-v001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+    steps:
+      - run: python -m pip install MDAnalysis scipy requests
+      - name: Read-only trajectory assessment
+        run: |
+          python -u - <<'PY'
+          import os,requests,tempfile,itertools,json
+          import numpy as np
+          import MDAnalysis as mda
+          from scipy.spatial.distance import pdist
+          from scipy.spatial import cKDTree
+          from MDAnalysis.lib.mdamath import make_whole
+          s=requests.Session();s.headers['x-api-key']=os.environ['GE2_API_KEY']
+          base='https://usegalaxy.eu'
+          def get(p):
+           r=s.get(base+p,timeout=120);r.raise_for_status();return r.json()
+          h=next(h for h in get('/api/histories') if h['name']=='AKT1_CuC7_MD' and not h.get('deleted'))
+          ds={d['hid']:d for d in get('/api/histories/'+h['id']+'/contents') if not d.get('deleted') and d.get('state')=='ok'}
+          def dl(i,td):
+           d=ds[i];p=f"{td}/{i}.{d['extension']}"
+           with s.get(base+'/api/histories/'+h['id']+'/contents/'+d['id']+'/display',stream=True,timeout=180) as r:
+            r.raise_for_status()
+            with open(p,'wb') as f:
+             for b in r.iter_content(1048576):f.write(b)
+           return p
+          pairs=[(219,222),(225,228),(234,237),(286,289),(292,295),(300,303),(306,309),(314,317),(320,323),(328,331),(334,337)]
+          ks=np.array([k for k in itertools.product(range(-1,2),repeat=3) if any(k)])
+          allrows=[]
+          for x,t in pairs:
+           with tempfile.TemporaryDirectory() as td:
+            u=mda.Universe(dl(t,td),dl(x,td))
+            p=u.select_atoms('protein');l=u.select_atoms('resname UNL');a=p+l
+            assert len(p)==6980 and len(l) in (72,86)
+            rows=[]
+            for ts in u.trajectory:
+             make_whole(p);make_whole(l)
+             v=ts.triclinic_dimensions.astype(float)/10
+             pp=p.positions.astype(float)/10;ll=l.positions.astype(float)/10
+             delta=ll.mean(0)-pp.mean(0); frac=delta@np.linalg.inv(v)
+             shifts=(np.round(frac)+np.vstack(([0,0,0],ks)))@v
+             ll-=shifts[np.argmin(np.linalg.norm(delta-shifts,axis=1))]
+             q=np.vstack((pp,ll));m=a.masses
+             center=np.average(q,axis=0,weights=m)
+             diam=float(pdist(q).max());rg=float(np.sqrt(np.average(np.sum((q-center)**2,axis=1),weights=m)))
+             tree=cKDTree(q); gap=min(float(tree.query(q+k@v,k=1)[0].min()) for k in ks)
+             rows.append([float(ts.time),diam,rg,*np.ptp(q,axis=0).tolist(),gap,float(pdist(pp).max()),float(pdist(ll).max())])
+            arr=np.array(rows);allrows.extend(rows)
+            print('SEGMENT',x,t,json.dumps({'columns':['ps','diameter_nm','rg_nm','span_x','span_y','span_z','image_gap_nm','protein_diameter','ligand_diameter'],'frames':len(rows),'min':arr.min(0).tolist(),'mean':arr.mean(0).tolist(),'max':arr.max(0).tolist()}),flush=True)
+            for row in rows:print('FRAME',x,json.dumps(row))
+          a=np.array(allrows);d=a[:,1].max()
+          for pad in [1,1.2,1.5]:
+           L=d+2*pad;V=L**3/np.sqrt(2)
+           for name,solute,water,ions in [('CuC7',7066,41257,244),('IQO',7052,41254,243)]:
+            # conservative simple bulk-volume scaling; not explicit packing
+            w=round(water*V/1318);i=round(ions*V/1318);n=solute+3*w+i
+            print('CANDIDATE',name,json.dumps(dict(padding=pad,L=L,V=V,water_est=w,ions_est=i,atoms_est=n,hours_per_ns=2.74*n/(solute+3*water+ions),diameter_bound_gap=L-d)))
+          for i,z in ds.items():
+           if z['extension'] not in ('top','itp','mol2','log'):continue
+           if z['extension']=='log' and i>35:continue
+           with tempfile.TemporaryDirectory() as td:
+            p=dl(i,td)
+            lines=open(p,errors='replace').read().splitlines()
+            hits=[v for v in lines if any(k in v.lower() for k in ['gaff','antechamber','acpype','am1-bcc','resp','cgenff','opls','force field','forcefield','parmchk'])]
+            print('PROVENANCE',i,z['name'],json.dumps(hits[:40]))
+          PY
