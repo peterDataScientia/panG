@@ -1,0 +1,89 @@
+name: HAM1 homodimer structural QC v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-dimer-qc.yml'
+permissions:
+  contents: read
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install biopython==1.85 numpy==1.26.4 scipy==1.13.1
+      - run: |
+          mkdir -p qc
+          python - <<'PY'
+          import os,json,urllib.request,io,copy,math,hashlib
+          import numpy as np
+          from scipy.spatial.distance import cdist
+          from Bio.PDB import PDBParser,MMCIFParser,PPBuilder,Superimposer
+          from Bio.PDB.SASA import ShrakeRupley
+          from Bio.SeqUtils import seq1
+          from Bio.Align import PairwiseAligner
+          from Bio.Align.substitution_matrices import load
+          base='https://usegalaxy.eu'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          def get(p,raw=False):
+              with urllib.request.urlopen(urllib.request.Request(base+p,headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=90) as f:b=f.read()
+              return b if raw else json.loads(b)
+          assert get('/api/users/current')['username']=='tony-2024'
+          rows=[('CBSV','b0a67721c209de20','b3db1fd33fe16dbc','40160950115d555ef72f4fd7aa76bab9','model_01'),('UCBSV','15be362bd4e6f458','1f41d97d85045fc5','40160950115d555e90bb1171faeb2d32','model_01'),('MES15','1ae324a5705ff849','a856f7a972ba4fd7','40160950115d555eaf64de6f3562dc25','model_02'),('MES03','af518f38776504d0','98f80917ba0dfbac','40160950115d555ec9770852b035757f','model_02')]
+          def fetch(c,m):
+              d=get('/api/dataset_collections/'+c)
+              assert d['populated_state']=='ok'
+              e=next(e for e in d['elements'] if e['element_identifier']==m)
+              return get('/api/histories/'+hist+'/contents/'+e['object']['id']+'/display',True)
+          def residues(c):return [r for r in c if r.id[0]==' ']
+          def sequence(c):return ''.join(seq1(r.resname) for r in residues(c))
+          def align(a,b):
+              x=PairwiseAligner();x.mode='global';x.substitution_matrix=load('BLOSUM62');x.open_gap_score=-10;x.extend_gap_score=-.5
+              return x.align(a,b)[0]
+          report={}; structures={}
+          for n,p,c,f,m in rows:
+              raw=fetch(p,m);cif=fetch(c,m)
+              ref=''.join(l.strip() for l in get('/api/histories/'+hist+'/contents/'+f+'/display',True).decode().splitlines() if not l.startswith('>'))
+              s=PDBParser(QUIET=True,PERMISSIVE=False).get_structure(n,io.StringIO(raw.decode()))
+              t=MMCIFParser(QUIET=True).get_structure(n,io.StringIO(cif.decode()))
+              assert len(s)==len(t)==1
+              assert [x.id for x in s[0]]==[x.id for x in t[0]]==['A','B']
+              q={'model':m,'pdb_sha256':hashlib.sha256(raw).hexdigest(),'cif_sha256':hashlib.sha256(cif).hexdigest(),'chains':{}}
+              angles=[]
+              for ch in s[0]:
+                  rr=residues(ch);seq=sequence(ch);assert seq==sequence(t[0][ch.id])
+                  al=align(ref,seq);pairs=[(int(i),int(j)) for i,j in zip(*al.indices) if i>=0 and j>=0]
+                  q['chains'][ch.id]={'residues':len(rr),'paired':len(pairs),'identity':sum(ref[i]==seq[j] for i,j in pairs)/len(pairs),'missing_target_positions':sorted(set(range(1,len(ref)+1))-{i+1 for i,j in pairs}),'numbering_map':[[i+1,rr[j].id[1],rr[j].id[2]] for i,j in pairs],'missing_backbone':[[r.id[1],a] for r in rr for a in ['N','CA','C','O'] if a not in r]}
+                  for pp in PPBuilder().build_peptides(ch):
+                      for r,(phi,psi) in zip(pp,pp.get_phi_psi_list()):
+                          if phi is not None and psi is not None:angles.append([ch.id,r.id[1],r.resname,math.degrees(phi),math.degrees(psi)])
+              q['phi_psi']=angles
+              a,b=[[x for x in s[0][k].get_atoms() if x.element not in ('H','D')] for k in ['A','B']]
+              d=cdist([x.coord for x in a],[x.coord for x in b])
+              q['interchain_contacts']={str(cut):{'atom_pairs':int((d<=cut).sum()),'residue_pairs':len({(a[i].parent.id,b[j].parent.id) for i,j in zip(*np.where(d<=cut))})} for cut in [4,4.5,5]}
+              q['interchain_heavy_atom_pairs_below_2A']=int((d<2).sum())
+              sr=ShrakeRupley(probe_radius=1.4,n_points=960);sr.compute(s,level='C')
+              bound={ch.id:ch.sasa for ch in s[0]}
+              buried={}
+              for ch in s[0]:
+                  iso=copy.deepcopy(ch);sr.compute(iso,level='C');buried[ch.id]=iso.sasa-bound[ch.id]
+              q['buried_sasa_A2']=buried;q['interface_area_A2']=sum(buried.values())/2
+              report[n]=q;structures[n]=s
+              print('QC',n,json.dumps({k:v for k,v in q.items() if k not in ['phi_psi','chains']}),flush=True)
+              print('CHAIN_QC',n,json.dumps({k:{i:j for i,j in v.items() if i!='numbering_map'} for k,v in q['chains'].items()}),flush=True)
+          comparisons=[]
+          for i,(n,s) in enumerate(structures.items()):
+              for m,t in list(structures.items())[i+1:]:
+                  a=residues(s[0]['A']);b=residues(t[0]['A']);al=align(sequence(s[0]['A']),sequence(t[0]['A']))
+                  pairs=[(int(x),int(y)) for x,y in zip(*al.indices) if x>=0 and y>=0 and 'CA' in a[x] and 'CA' in b[y]]
+                  sup=Superimposer();sup.set_atoms([a[x]['CA'] for x,y in pairs],[b[y]['CA'] for x,y in pairs])
+                  z=dict(a=n,b=m,paired_CA=len(pairs),rmsd_A=float(sup.rms));comparisons.append(z);print('RMSD',json.dumps(z),flush=True)
+          with open('qc/HAM1_dimer_QC_v0.0.1.json','w') as f:json.dump(dict(models=report,comparisons=comparisons,limitations=['Phi/psi angles only; no reference-distribution Ramachandran classification','Interchain distance screen is not MolProbity clashscore','RMSD is chain A sequence-aligned CA only','2CAR to 4F95 residue remapping pending']),f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HAM1-dimer-QC-v0.0.1
+          path: qc/
