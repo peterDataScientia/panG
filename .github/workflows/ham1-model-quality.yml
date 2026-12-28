@@ -1,0 +1,70 @@
+name: HAM1 model quality assessment
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-model-quality.yml'
+permissions:
+  contents: read
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install biopython==1.85
+      - run: |
+          mkdir -p qc
+          python - <<'PY'
+          import os,json,urllib.request,io,pathlib,hashlib
+          from Bio.PDB import PDBParser,MMCIFParser,MMCIF2Dict
+          from Bio.SeqUtils import seq1
+          from Bio.Align import PairwiseAligner
+          base='https://usegalaxy.eu'
+          def get(p):
+              with urllib.request.urlopen(urllib.request.Request(base+p,headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=90) as r:return r.read()
+          def js(p):return json.loads(get(p))
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          targets={'CBSV':('40160950115d555ef72f4fd7aa76bab9','4eea9b676ee9b5eb','a2a6f0933489a4f4','af9c0c5506867aa8'),'UCBSV':('40160950115d555e90bb1171faeb2d32','67ef3a9c345a2f3b','d64f6598f81f43ee','315adf868eb9d911'),'MES15':('40160950115d555eaf64de6f3562dc25','82bcf931f99380fd','e4a6220e01d81ab7','3bde77050ddd8a27'),'MES03':('40160950115d555ec9770852b035757f','b181483b74204513','fd6cc503f7b40d0a','b53d78749536ccb9')}
+          def download(i):return get('/api/histories/'+hist+'/contents/'+i+'/display')
+          def emit(tag,x):print(tag,json.dumps(x))
+          def metrics(x,path=''):
+              if isinstance(x,dict):
+                  for k,v in x.items():
+                      p=path+'/'+k
+                      if any(s in k.lower() for s in ['gmqe','qmean','qsqe','identity','coverage','oligomer','local_score','template','model_status','major_issues','method','sequence_similarity']) and not isinstance(v,(dict,list)):
+                          yield [p,v]
+                      if isinstance(v,(dict,list)):yield from metrics(v,p)
+              elif isinstance(x,list):
+                  for i,v in enumerate(x):yield from metrics(v,path+'/'+str(i))
+          align=PairwiseAligner();align.mode='global';align.match_score=2;align.mismatch_score=-2;align.open_gap_score=-5;align.extend_gap_score=-0.5
+          for n,(f,*cs) in targets.items():
+              ref=''.join(l.strip() for l in download(f).decode().splitlines() if not l.startswith('>'))
+              files={}
+              for ext,c in zip(['json','pdb','cif'],cs):
+                  d=js('/api/dataset_collections/'+c)
+                  assert len(d['elements'])==1
+                  obj=d['elements'][0]['object'];i=obj['id']
+                  raw=download(i);p=pathlib.Path('qc')/(n+'.'+ext);p.write_bytes(raw);files[ext]=p
+                  emit('FILE',dict(target=n,format=ext,id=i,hid=obj.get('hid'),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+              m=json.loads(files['json'].read_text())
+              emit('METRICS',dict(target=n,fields=list(metrics(m))))
+              for ext,parser in [('pdb',PDBParser(QUIET=True)),('cif',MMCIFParser(QUIET=True))]:
+                  s=parser.get_structure(n,str(files[ext]))
+                  for model in s:
+                      for ch in model:
+                          rs=[r for r in ch if r.id[0]==' ']
+                          if not rs:continue
+                          seq=''.join(seq1(r.resname) for r in rs)
+                          al=align.align(ref,seq)[0];pairs=[(int(a),int(b)) for a,b in zip(*al.indices) if a>=0 and b>=0]
+                          covered={a for a,b in pairs};missing=[i+1 for i in range(len(ref)) if i not in covered]
+                          emit('CHAIN',dict(target=n,format=ext,model=model.id,chain=ch.id,reference_length=len(ref),observed_residues=len(rs),paired=len(pairs),identity=sum(ref[a]==seq[b] for a,b in pairs)/len(pairs),coverage=len(covered)/len(ref),missing_reference_positions=missing,incomplete_backbone=[str(r.id) for r in rs if not all(a in r for a in ['N','CA','C','O'])]))
+              cif=MMCIF2Dict.MMCIF2Dict(str(files['cif']))
+              emit('CIF',dict(target=n,fields={k:v for k,v in cif.items() if k.startswith(('_pdbx_struct_assembly.','_pdbx_struct_assembly_gen.','_ma_qa_metric.','_ma_qa_metric_global.'))}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HAM1-model-quality-v0.0.1
+          path: qc/
