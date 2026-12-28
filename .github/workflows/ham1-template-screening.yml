@@ -1,0 +1,65 @@
+name: HAM1 comprehensive template screening
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-template-screening.yml'
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,tarfile,io,csv
+          def get(url,headers={}):
+              with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=45) as r: return r.read()
+          h='11ac94870d0bb33a10fff89bf7b21522'
+          rows=[]
+          for name,did,n in [('CBSV','40160950115d555e1963cac397ecc898',226),('UCBSV','40160950115d555ee9913c0090fe754c',226),('MES15','40160950115d555e5df5af366a50fc4d',264),('MES03','40160950115d555e9a7716afbe496faf',259)]:
+              raw=get('https://usegalaxy.eu/api/histories/'+h+'/contents/'+did+'/display',{'x-api-key':os.environ['GE_API_KEY']})
+              with tarfile.open(fileobj=io.BytesIO(raw)) as t:
+                  m=[m for m in t.getmembers() if m.isfile() and m.name.endswith('pdb70.m8')]
+                  assert len(m)==1
+                  lines=t.extractfile(m[0]).read().decode().splitlines()
+                  for line in lines:
+                      a=line.split()
+                      if not a: continue
+                      pdb,chain=a[1].split('_',1)
+                      rows.append(dict(target=name,pdb=pdb.upper(),chain=chain,identity=100*float(a[2]),alignment_length=int(a[3]),qstart=int(a[6]),qend=int(a[7]),coverage=100*(int(a[7])-int(a[6])+1)/n,evalue=float(a[10]),bits=float(a[11]),raw=line))
+          assert len(rows)==68,len(rows)
+          os.makedirs('results',exist_ok=True)
+          def save(name,items):
+              with open('results/'+name+'_v0.0.1.csv','w') as f:
+                  w=csv.DictWriter(f,fieldnames=list(items[0]));w.writeheader();w.writerows(items)
+          save('HAM1_template_hits',rows)
+          def rcsb(path): return json.loads(get('https://data.rcsb.org/rest/v1/core/'+path))
+          meta={}
+          for p in sorted({r['pdb'] for r in rows}):
+              try:
+                  e=rcsb('entry/'+p); ids=e['rcsb_entry_container_identifiers']
+                  polymers=[rcsb('polymer_entity/'+p+'/'+i) for i in ids.get('polymer_entity_ids',[])]
+                  assemblies=[rcsb('assembly/'+p+'/'+i) for i in ids.get('assembly_ids',[])]
+                  ligands=[rcsb('nonpolymer_entity/'+p+'/'+i) for i in ids.get('non_polymer_entity_ids',[])]
+                  m=dict(pdb=p,title=e.get('struct',{}).get('title'),method=[x.get('method') for x in e.get('exptl',[])],resolution=e.get('rcsb_entry_info',{}).get('resolution_combined'),rfree=[x.get('ls_R_factor_R_free') for x in e.get('refine',[])],polymers=[dict(chains=x.get('rcsb_polymer_entity_container_identifiers',{}).get('auth_asym_ids'),name=x.get('rcsb_polymer_entity',{}).get('pdbx_description'),mutation=x.get('rcsb_polymer_entity',{}).get('pdbx_mutation'),mutation_count=x.get('rcsb_polymer_entity',{}).get('rcsb_mutation_count'),organism=x.get('rcsb_entity_source_organism')) for x in polymers],assemblies=[dict(id=x.get('rcsb_id'),info=x.get('rcsb_assembly_info'),symmetry=x.get('rcsb_struct_symmetry'),description=x.get('pdbx_struct_assembly')) for x in assemblies],ligands=[x.get('pdbx_entity_nonpoly') for x in ligands],error='')
+                  with open('results/'+p+'.json','w') as f: json.dump(dict(entry=e,polymers=polymers,assemblies=assemblies,ligands=ligands),f)
+              except Exception as ex: m=dict(pdb=p,title=None,method=None,resolution=None,rfree=None,polymers=None,assemblies=None,ligands=None,error=str(ex))
+              meta[p]=m
+              print('METADATA',json.dumps(m),flush=True)
+          save('HAM1_template_metadata',list(meta.values()))
+          combined=[]
+          for r in rows:
+              m=meta[r['pdb']]
+              c=dict(r,identity_preferred=r['identity']>=40,coverage_preferred=r['coverage']>=90,evalue_pass=r['evalue']<=1e-5,resolution_preferred=bool(m['resolution'] and min(m['resolution'])<=2.5),metadata_error=m['error'],title=m['title'],resolution=m['resolution'],polymers=m['polymers'],assemblies=m['assemblies'],ligands=m['ligands'])
+              combined.append(c)
+              print('SCREEN',json.dumps(c),flush=True)
+          save('HAM1_template_screening',combined)
+          print('SUMMARY',len(rows),len(meta),'metadata_errors',sum(bool(m['error']) for m in meta.values()))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HAM1-template-screening-v0.0.1
+          path: results/
