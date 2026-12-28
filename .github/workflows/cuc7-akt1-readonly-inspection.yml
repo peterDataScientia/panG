@@ -13,6 +13,7 @@ jobs:
     env:
       GE_API_KEY: ${{ secrets.GE_API_KEY }}
       GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+      GU_API_KEY: ${{ secrets.GU_API_KEY }}
     steps:
       - name: Inspect existing Galaxy histories, datasets and jobs via GET
         run: |
@@ -28,7 +29,8 @@ jobs:
           def emit(label, data):
               print(label, json.dumps(data, ensure_ascii=True), flush=True)
           def normalize(s): return re.sub(r'[^A-Z0-9]', '', s.upper())
-          for account in ('GE','GE2'):
+          for account in ('GU','GE','GE2'):
+              base = 'https://usegalaxy.org' if account == 'GU' else 'https://usegalaxy.eu'
               key = os.environ.get(account+'_API_KEY','')
               if not key:
                   emit('ACCOUNT_MISSING',account)
