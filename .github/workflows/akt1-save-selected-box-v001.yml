@@ -1,0 +1,30 @@
+name: Save AKT1 selected box configuration v0.0.1
+on:
+  push:
+    paths: ['.github/workflows/akt1-save-selected-box-v001.yml']
+permissions:
+  contents: read
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    env:
+      GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+    steps:
+      - run: |
+          python -m pip install requests
+          python - <<'PY'
+          import requests,os,json
+          s=requests.Session()
+          s.headers['x-api-key']=os.environ['GE2_API_KEY']
+          base='https://usegalaxy.eu'
+          r=s.get(base+'/api/histories',timeout=60);r.raise_for_status()
+          h=next(x for x in r.json() if x['name']=='AKT1_CuC7_MD' and not x.get('deleted'))
+          name='AKT1_selected_box_v0.0.1.json'
+          r=s.get(base+'/api/histories/'+h['id']+'/contents',timeout=60);r.raise_for_status()
+          if any(x['name']==name and not x.get('deleted') for x in r.json()):
+              print('Already exists; no duplicate created');raise SystemExit(0)
+          cfg=dict(version='0.0.1',systems=['CuC7','IQO'],geometry='rhombic dodecahedron',padding_nm=1.0,lattice_dimension_nm=11.564987460741094,volume_nm3=1093.7561319850345,angles_deg=[60,60,90],max_observed_diameter_nm=9.564987460741094,conservative_gap_nm=2.0,source_run=52223132675,status='selected candidate; not benchmarked',estimated_atoms={'CuC7':109982,'IQO':109959},original_systems_unchanged=True)
+          payload={'history_id':h['id'],'tool_id':'upload1','inputs':{'file_type':'txt','dbkey':'?','files_0|type':'upload_dataset','files_0|NAME':name,'files_0|url_paste':json.dumps(cfg,indent=2)}}
+          r=s.post(base+'/api/tools',json=payload,timeout=90);r.raise_for_status()
+          print('UPLOAD_RESPONSE',json.dumps(r.json()))
+          PY
