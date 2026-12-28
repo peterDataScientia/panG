@@ -1,0 +1,27 @@
+name: HAM1 failure diagnostics
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-swissmodel-errors.yml'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,re
+          key=os.environ['GE_API_KEY']
+          ids={'CBSV':'4838ba20a6d867655c630b22b303d373','UCBSV':'4838ba20a6d86765e9946fa8964cf21e','MES15':'4838ba20a6d867651be8cf33513e5e16','MES03':'4838ba20a6d8676565bddfd303760257'}
+          def clean(s):
+              s=str(s).replace(key,'[REDACTED]')
+              return re.sub(r'(?i)(bearer\\s+|(?:api[_-]?key|token|password|authorization)\\s*[:=]\\s*)[^\\s,;]+',r'\1[REDACTED]',s)
+          for n,i in ids.items():
+              try:
+                  with urllib.request.urlopen(urllib.request.Request('https://usegalaxy.eu/api/jobs/'+i+'?full=true',headers={'x-api-key':key},method='GET'),timeout=60) as r:j=json.load(r)
+                  print('DIAG',json.dumps(dict(target=n,**{k:clean(j.get(k)) for k in ['state','exit_code','stderr','stdout','tool_stderr','tool_stdout','job_stderr','job_stdout','traceback','job_messages']})))
+              except Exception as e:print('ERROR',n,clean(e))
+          PY
