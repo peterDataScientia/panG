@@ -1,0 +1,88 @@
+name: 2CAR assembly preparation QC v0.0.2
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-2car-preparation-v2.yml'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 biopython==1.85
+          python -m pip check
+      - run: |
+          python - <<'PY'
+          import gzip,urllib.request,json,io,collections,hashlib
+          import numpy as np
+          from scipy.spatial.distance import cdist
+          from Bio.PDB.MMCIF2Dict import MMCIF2Dict
+          from Bio.SeqUtils import seq1
+          def fetch(u):return urllib.request.urlopen(u,timeout=60).read()
+          raw=gzip.decompress(fetch('https://files.rcsb.org/download/2CAR.pdb1.gz')).decode()
+          cif=MMCIF2Dict(io.StringIO(gzip.decompress(fetch('https://files.rcsb.org/download/2CAR-assembly1.cif.gz')).decode()))
+          entity=json.loads(fetch('https://data.rcsb.org/rest/v1/core/polymer_entity/2CAR/1'))
+          seq=''.join(entity['entity_poly']['pdbx_seq_one_letter_code_can'].split())
+          ids=entity['rcsb_polymer_entity_container_identifiers']
+          assert set(ids['auth_asym_ids'])=={'A','B'}
+          mapping={}
+          for ch,au,ins,lab,comp,group in zip(cif['_atom_site.auth_asym_id'],cif['_atom_site.auth_seq_id'],cif['_atom_site.pdbx_PDB_ins_code'],cif['_atom_site.label_seq_id'],cif['_atom_site.label_comp_id'],cif['_atom_site.group_PDB']):
+              if group=='ATOM':
+                  k=(ch,int(au),' ' if ins in ('.','?') else ins)
+                  val=(int(lab),comp)
+                  assert k not in mapping or mapping[k]==val
+                  mapping[k]=val
+          lines=raw.splitlines()
+          assert all(l[17:20]=='HOH' for l in lines if l.startswith('HETATM'))
+          water_serials={l[6:11] for l in lines if l.startswith('HETATM')}
+          # Keep protein coordinates and associated ANISOU records; omit water and stale bookkeeping.
+          kept=[l for l in lines if not l.startswith(('HETATM','CONECT','MASTER')) and not (l.startswith('ANISOU') and l[6:11] in water_serials)]
+          prepared='\n'.join(kept)+'\n'
+          def atoms(s):return [l for l in s.splitlines() if l.startswith('ATOM  ')]
+          a,b=atoms(raw),atoms(prepared)
+          assert a==b
+          def xyz(ls):return np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in ls])
+          rmsd=float(np.sqrt(np.mean(np.sum((xyz(a)-xyz(b))**2,axis=1))))
+          residues=collections.defaultdict(list)
+          for l in a:residues[(l[21],int(l[22:26]),l[26])].append(l)
+          assert set(residues)==set(mapping)
+          qc={}
+          for ch in ['A','B']:
+              rr={k:v for k,v in residues.items() if k[0]==ch}
+              observed={mapping[k][0] for k in rr}
+              mismatch=[(k,mapping[k]) for k in rr if seq1(mapping[k][1])!=seq[mapping[k][0]-1]]
+              assert not mismatch
+              missing=[dict(polymer_position=p,aa=seq[p-1]) for p in range(1,len(seq)+1) if p not in observed]
+              alt=[dict(author_number=k[1],insertion=k[2],polymer_position=mapping[k][0],atoms=[dict(atom=l[12:16].strip(),altloc=l[16],occupancy=float(l[54:60])) for l in v if l[16]!=' ']) for k,v in rr.items() if any(l[16]!=' ' for l in v)]
+              backbone=[]
+              for k,v in rr.items():
+                  conformers={l[16] for l in v if l[16]!=' '} or {' '}
+                  for conf in sorted(conformers):
+                      absent=sorted({'N','CA','C','O'}-{l[12:16].strip() for l in v if l[16] in (' ',conf)})
+                      if absent:backbone.append(dict(author_number=k[1],polymer_position=mapping[k][0],altloc=conf,missing=absent))
+              qc[ch]=dict(observed=len(rr),missing=missing,alternate_conformations=alt,backbone_incomplete=backbone,nonstandard=[k for k,v in rr.items() if seq1(v[0][17:20])=='X'])
+          def contacts(ls,cut):
+              x=[l for l in ls if l[21]=='A' and l[76:78].strip() not in ('H','D')]
+              y=[l for l in ls if l[21]=='B' and l[76:78].strip() not in ('H','D')]
+              i,j=np.where(cdist(xyz(x),xyz(y))<=cut)
+              return {(x[u][6:11],y[v][6:11]) for u,v in zip(i,j)}, {(x[u][22:27],y[v][22:27]) for u,v in zip(i,j)}
+          checks=[]
+          for cut in [4,4.5,5]:
+              x,y=contacts(a,cut);z,w=contacts(b,cut)
+              assert x==z and y==w
+              checks.append(dict(cutoff=cut,atom_pairs=len(x),residue_pairs=len(y),preserved=True))
+          result=dict(polymer_sequence=seq,polymer_length=len(seq),entity_chain_ids=ids['auth_asym_ids'],chains=qc,water_records_removed=len(water_serials),protein_atom_records=len(a),coordinate_rmsd=rmsd,contacts=checks,modres_records=[l for l in lines if l.startswith('MODRES')],source_sha256=hashlib.sha256(raw.encode()).hexdigest(),prepared_sha256=hashlib.sha256(prepared.encode()).hexdigest(),limitations=['Alternate conformations retained; contacts include all deposited alternate heavy atoms, not a single conformer.','No missing residues reconstructed.','No modelling or Galaxy upload.'])
+          open('2CAR_assembly1_prepared_v0.0.2.pdb','w').write(prepared)
+          open('2CAR_assembly1_QC_v0.0.2.json','w').write(json.dumps(result,indent=2))
+          print('QC',json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 2CAR-assembly-preparation-v0.0.2
+          path: |
+            2CAR_assembly1_prepared_v0.0.2.pdb
+            2CAR_assembly1_QC_v0.0.2.json
