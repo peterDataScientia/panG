@@ -41,7 +41,18 @@ jobs:
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add results/HAM1/templates/2CAR_assembly1_*v0.0.2.*
+          git add -f -- results/HAM1/templates/2CAR_assembly1_prepared_v0.0.2.pdb results/HAM1/templates/2CAR_assembly1_QC_v0.0.2.json results/HAM1/templates/2CAR_assembly1_provenance_v0.0.2.json
           git commit -m 'Archive original verified 2CAR preparation artifact v0.0.2'
           git push origin HEAD:main
           git rev-parse HEAD
+          git fetch origin main
+          python - <<'PY'
+          import subprocess,json,hashlib
+          p='results/HAM1/templates/'
+          def read(n):return subprocess.check_output(['git','show','origin/main:'+p+n])
+          prov=json.loads(read('2CAR_assembly1_provenance_v0.0.2.json'))
+          for n,h in prov['files'].items():
+              assert hashlib.sha256(read(n)).hexdigest()==h
+              print('POST_COMMIT_VERIFIED',n,h)
+          assert read('2CAR_assembly1_provenance_v0.0.2.json')==open(p+'2CAR_assembly1_provenance_v0.0.2.json','rb').read()
+          PY
