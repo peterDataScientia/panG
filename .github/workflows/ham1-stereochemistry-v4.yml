@@ -1,0 +1,125 @@
+name: HAM1 Structural Validation v0.0.4
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-stereochemistry-v4.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: ham1
+          python-version: '3.11'
+          miniforge-version: latest
+          channels: conda-forge
+      - name: Install validation tools
+        shell: bash -el {0}
+        run: |
+          mkdir -p results
+          conda install -y -c conda-forge cctbx-base=2026.11
+          python - <<'PY'
+          import importlib, shutil, os, pathlib
+          for n in ('ramalyze','rotalyze','clashscore'):
+              m=importlib.import_module('mmtbx.command_line.'+n)
+              print('MODULE',n,m.__file__)
+          for n in ('reduce','probe','phenix.reduce','phenix.probe','mmtbx.reduce','mmtbx.probe'):
+              print('EXECUTABLE',n,shutil.which(n))
+          import libtbx.load_env
+          print('CCTBX_BUILD',libtbx.env.build_path)
+          for p in pathlib.Path(os.environ['CONDA_PREFIX']).rglob('*'):
+              if p.is_file() and p.name in ('reduce','probe','reduce2','probe2','phenix.reduce','phenix.probe'):
+                  print('FOUND',p)
+          PY
+          conda list --explicit > results/environment.txt
+      - name: Install external dependencies
+        shell: bash -el {0}
+        run: |
+          conda create -y -n molprobity-tools -c conda-forge -c bioconda --strict-channel-priority reduce=4.15 probe=2.18
+          tools="$(conda info --base)/envs/molprobity-tools/bin"
+          test -x "$tools/reduce"
+          test -x "$tools/probe"
+          echo "$tools" >> "$GITHUB_PATH"
+          git clone --depth 1 https://github.com/rlabduke/mon_lib.git "$RUNNER_TEMP/mon_lib"
+          git -C "$RUNNER_TEMP/mon_lib" rev-parse HEAD > results/monomer_library_commit.txt
+          test -s "$RUNNER_TEMP/mon_lib/list/mon_lib_list.cif"
+          echo "MMTBX_CCP4_MONOMER_LIB=$RUNNER_TEMP/mon_lib/" >> "$GITHUB_ENV"
+          echo "CLIBD_MON=$RUNNER_TEMP/mon_lib/" >> "$GITHUB_ENV"
+          conda list -n molprobity-tools --explicit > results/external_environment.txt
+          sha256sum "$tools/reduce" "$tools/probe" > results/binary_hashes.txt
+      - name: Retrieve existing models
+        shell: bash -el {0}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,hashlib,pathlib
+          base='https://usegalaxy.eu'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          def get(p,raw=False):
+              with urllib.request.urlopen(urllib.request.Request(base+p,headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=90) as f:b=f.read()
+              return b if raw else json.loads(b)
+          assert get('/api/users/current')['username']=='tony-2024'
+          rows=[('CBSV','b0a67721c209de20','model_01','aaa2f65e0928906efe4f9e58f3eddddde435cf24a10221a7089bee5693b9c951'),('UCBSV','15be362bd4e6f458','model_01','ac1e665331085ddadff38378094082f26e448aff1505f94beb4db77e09915c14'),('MES15','1ae324a5705ff849','model_02','a91fb6757b0b5227352b047e8cf0296e9ceafbdf869aae63c8782054ceebddd6'),('MES03','af518f38776504d0','model_02','2283ecd29ab86eda2dfa657c0f57246682351ad3b66ffa376b4c7ec626e997d2')]
+          provenance=[]
+          for n,c,m,h in rows:
+              d=get('/api/dataset_collections/'+c);assert d['populated_state']=='ok'
+              e=next(e for e in d['elements'] if e['element_identifier']==m)
+              id=e['object']['id'];raw=get('/api/histories/'+hist+'/contents/'+id+'/display',True)
+              assert hashlib.sha256(raw).hexdigest()==h
+              pathlib.Path('results/'+n+'.pdb').write_bytes(raw)
+              provenance.append(dict(target=n,dataset=id,sha256=h))
+          pathlib.Path('results/provenance.json').write_text(json.dumps(provenance,indent=2))
+          PY
+      - name: Validate four models
+        shell: bash -el {0}
+        run: |
+          failed=0
+          command -v reduce
+          command -v probe
+          python -c "from mmtbx.monomer_library import server; server.server(); print(\x27MONOMER_LIBRARY_OK\x27)" || failed=1
+          cat > results/run_clashscore.py <<'PY'
+          import os, sys, shutil, pathlib, runpy
+          import libtbx.load_env
+          env=libtbx.env
+          probe=shutil.which('probe')
+          assert probe
+          dest=pathlib.Path(str(env.build_path))/'probe'/'exe'/'probe'
+          dest.parent.mkdir(parents=True,exist_ok=True)
+          if not dest.exists(): dest.symlink_to(probe)
+          original=env.has_module
+          env.has_module=lambda name: True if name=='probe' else original(name)
+          sys.argv=['clashscore',sys.argv[1],'keep_hydrogens=True']
+          runpy.run_module('mmtbx.command_line.clashscore',run_name='__main__')
+          PY
+          for n in CBSV UCBSV MES15 MES03; do
+            if reduce -BUILD "results/$n.pdb" > "results/${n}_hydrogenated.pdb" 2> "results/${n}_reduce.log" && grep -Eq '^ATOM.{72} H' "results/${n}_hydrogenated.pdb"; then
+              echo "HYDROGEN_PLACEMENT $n OK"
+            else
+              echo "HYDROGEN_PLACEMENT $n FAILED"
+              failed=1
+            fi
+            for t in rotalyze clashscore; do
+              echo "VALIDATION $n $t"
+              cmd=(python -m "mmtbx.command_line.$t" "results/$n.pdb")
+              if [ "$t" = clashscore ]; then
+                if ! grep -Eq '^ATOM.{72} H' "results/${n}_hydrogenated.pdb"; then failed=1; continue; fi
+                cmd=(python results/run_clashscore.py "results/${n}_hydrogenated.pdb")
+              fi
+              if "${cmd[@]}" > "results/${n}_${t}.txt" 2>&1 && test -s "results/${n}_${t}.txt"; then
+                cat "results/${n}_${t}.txt"
+              else
+                cat "results/${n}_${t}.txt"
+                failed=1
+              fi
+            done
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HAM1-stereochemistry-v0.0.4
+          path: results/
