@@ -1,0 +1,56 @@
+name: CUC7 AKT1 Galaxy read-only inspection v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/cuc7-akt1-readonly-inspection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - name: Inspect existing Galaxy histories, datasets and jobs via GET
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error, collections, re
+          base = 'https://usegalaxy.eu'
+          key = os.environ['GE_API_KEY']
+          if not key: raise RuntimeError('GE_API_KEY is missing')
+          def get(path, params=None):
+              url = base + '/api/' + path
+              if params: url += '?' + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers={'x-api-key':key}, method='GET')
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)
+          def emit(label, data):
+              print(label, json.dumps(data, ensure_ascii=True), flush=True)
+          def normalize(s): return re.sub(r'[^A-Z0-9]', '', s.upper())
+          histories = get('histories')
+          matches = [h for h in histories if 'CUC7' in normalize(h.get('name','')) and 'AKT1' in normalize(h.get('name','')) and not h.get('deleted')]
+          emit('MATCH_COUNT', len(matches))
+          if not matches:
+              emit('PARTIAL_MATCHES', [{'name':h.get('name')} for h in histories if ('CUC7' in normalize(h.get('name','')) or 'AKT1' in normalize(h.get('name',''))) and not h.get('deleted')])
+          for h in matches:
+              hid=h['id']
+              emit('HISTORY', {'name':h['name']})
+              contents=get('histories/'+hid+'/contents', {'deleted':'false'})
+              active=[d for d in contents if not d.get('deleted') and not d.get('purged')]
+              emit('DATASET_COUNT',len(active))
+              emit('DATASET_STATES',dict(collections.Counter(str(d.get('state','unknown')) for d in active)))
+              for d in active:
+                  emit('DATASET', {k:d.get(k) for k in ('hid','name','state','history_content_type','visible','extension')})
+              try:
+                  jobs=get('jobs',{'history_id':hid})
+                  if not isinstance(jobs,list): raise RuntimeError('Unexpected jobs response')
+                  emit('JOB_COUNT',len(jobs))
+                  emit('JOB_STATES',dict(collections.Counter(str(j.get('state','unknown')) for j in jobs)))
+                  for j in jobs:
+                      emit('JOB',{k:j.get(k) for k in ('tool_id','state','exit_code','create_time','update_time')})
+              except urllib.error.HTTPError as e:
+                  emit('JOB_LIST_ERROR', {'http_status':e.code})
+                  raise
+          PY
