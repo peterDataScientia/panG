@@ -1,0 +1,96 @@
+name: 2CAR alternate conformation sensitivity v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-2car-altloc-sensitivity.yml'
+permissions:
+  contents: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 biopython==1.85
+          python -m pip check
+      - run: |
+          python - <<'PY'
+          import json,hashlib,pathlib,collections,statistics,copy
+          import numpy as np
+          from scipy.spatial.distance import cdist
+          from Bio.PDB import Structure,Model,Chain,Residue,Atom
+          from Bio.PDB.SASA import ShrakeRupley
+          p=pathlib.Path('results/HAM1/templates')
+          prov=json.loads((p/'2CAR_assembly1_provenance_v0.0.2.json').read_text())
+          for n,h in prov['files'].items():assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h
+          q=json.loads((p/'2CAR_assembly1_QC_v0.0.2.json').read_text())
+          candidates=[x for x in json.load(open('results/HAM1/HAM1_residue_prioritization_v0.0.1.json'))['candidates'] if x['consensus']]
+          positions={x['canonical'] for x in candidates}
+          assert positions=={47,83,93,96,97,104,107}
+          raw=(p/'2CAR_assembly1_prepared_v0.0.2.pdb').read_text()
+          rr=collections.defaultdict(list)
+          for l in raw.splitlines():
+              if l.startswith('ATOM  ') and l[76:78].strip() not in ('H','D'):
+                  rr[(l[21],int(l[22:26])+2,l[26])].append(l)
+          assert len(rr)==390
+          audit=[]
+          selections={m:{} for m in ['all','highest','A']}
+          for k,ls in rr.items():
+              labels=sorted({l[16] for l in ls if l[16]!=' '})
+              occ={a:[float(l[54:60]) for l in ls if l[16]==a] for a in labels}
+              means={a:statistics.mean(v) for a,v in occ.items()}
+              best=sorted(labels,key=lambda a:(-round(means[a],8),a))[0] if labels else ' '
+              aa='A' if 'A' in labels else best
+              if labels:
+                  sums={n:sum(float(l[54:60]) for l in ls if l[12:16]==n and l[16]!=' ') for n in {l[12:16] for l in ls if l[16]!=' '}}
+                  audit.append(dict(chain=k[0],position=k[1],labels=labels,occupancies=occ,mean=means,tie=len(labels)>1 and abs(max(means.values())-min(means.values()))<1e-8,highest=best,A=aa,occupancy_sums=sums,backbone={a:sorted({'N','CA','C','O'}-{l[12:16].strip() for l in ls if l[16] in (' ',a)}) for a in labels}))
+              for m,a in [('all',None),('highest',best),('A',aa)]:
+                  selections[m][k]=[l for l in ls if a is None or l[16] in (' ',a)]
+          assert len(audit)==35
+          def contacts(sel,cut):
+              x=[(k,l) for k,ls in sel.items() if k[0]=='A' for l in ls]
+              y=[(k,l) for k,ls in sel.items() if k[0]=='B' for l in ls]
+              xyz=lambda ls:np.array([[float(l[i:i+8]) for i in (30,38,46)] for k,l in ls])
+              i,j=np.where(cdist(xyz(x),xyz(y))<=cut)
+              return {(x[u][1][6:11],y[v][1][6:11]) for u,v in zip(i,j)}, {(x[u][0][1],y[v][0][1]) for u,v in zip(i,j)}
+          def structure(sel,chains):
+              s=Structure.Structure('2CAR');m=Model.Model(0);s.add(m)
+              for ch in chains:
+                  c=Chain.Chain(ch);m.add(c)
+                  for k,ls in sel.items():
+                      if k[0]!=ch:continue
+                      r=Residue.Residue((' ',k[1],k[2]),ls[0][17:20],' ');c.add(r)
+                      for l in ls:
+                          name=l[12:16].strip()
+                          # Unique IDs allow simultaneous alternate atoms for geometric envelope only.
+                          ident=name+(':'+l[16] if l[16]!=' ' else '')
+                          r.add(Atom.Atom(ident,np.array([float(l[i:i+8]) for i in (30,38,46)]),float(l[60:66]),float(l[54:60]),' ',l[12:16],int(l[6:11]),element=l[76:78].strip()))
+              return s
+          result=dict(version='0.0.1',provenance=prov,occupancy_audit=audit,candidates=candidates,strategies={},limitations=['All-altloc SASA is a simultaneous-coordinate geometric envelope, not a physical conformer or occupancy-weighted ensemble.','Highest occupancy uses mean over labelled atoms per residue; ties alphabetical; shared blank atoms retained.','A selection falls back to highest if A absent.','SASA is experimental human ITPA, not target models.'])
+          for mode,sel in selections.items():
+              z=dict(atoms=sum(map(len,sel.values())),backbone_missing=[list(k) for k,ls in sel.items() if not {'N','CA','C','O'}<={l[12:16].strip() for l in ls}],contacts=[],sasa=[])
+              for cut in [4,4.5,5]:
+                  a,b=contacts(sel,cut);_,base=contacts(selections['all'],cut)
+                  z['contacts'].append(dict(cutoff=cut,atom_pairs=len(a),residue_pairs=len(b),jaccard=len(b&base)/len(b|base),pairs=sorted(b),candidate_contacts={str(k):{ch:sum(k==pair[idx] for pair in b) for idx,ch in enumerate('AB')} for k in sorted(positions)}))
+              for density in [100,960]:
+                  sr=ShrakeRupley(probe_radius=1.4,n_points=density)
+                  d=structure(sel,'AB');sr.compute(d,level='R')
+                  for ch in 'AB':
+                      m=structure(sel,ch);sr.compute(m,level='R')
+                      rows=[]
+                      for r in m.get_residues():
+                          dr=d[0][ch][r.id]
+                          rows.append(dict(position=r.id[1],mono=r.sasa,dimer=dr.sasa,buried=r.sasa-dr.sasa))
+                      z['sasa'].append(dict(points=density,chain=ch,total_mono=sum(r['mono'] for r in rows),total_dimer=sum(r['dimer'] for r in rows),total_buried=sum(r['buried'] for r in rows),candidates=[r for r in rows if r['position'] in positions],all_residues=rows))
+              result['strategies'][mode]=z
+              print('STRATEGY',json.dumps(dict(mode=mode,atoms=z['atoms'],backbone_missing=z['backbone_missing'],contacts=[{k:v for k,v in x.items() if k!='pairs'} for x in z['contacts']],sasa=[{k:v for k,v in x.items() if k!='all_residues'} for x in z['sasa']])))
+          print('OCCUPANCY',json.dumps(audit))
+          pathlib.Path('2CAR_altloc_sensitivity_v0.0.1.json').write_text(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 2CAR-altloc-sensitivity-v0.0.1
+          path: 2CAR_altloc_sensitivity_v0.0.1.json
