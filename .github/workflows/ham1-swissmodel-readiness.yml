@@ -1,0 +1,63 @@
+name: HAM1 SWISS-MODEL readiness v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-swissmodel-readiness.yml'
+permissions:
+  contents: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install --only-binary=:all: numpy==1.26.4 biopython==1.85
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,hashlib,pathlib,collections
+          from Bio import SeqIO
+          from Bio.Align import PairwiseAligner,substitution_matrices
+          from Bio.PDB import PDBParser
+          import io
+          def get(u,auth=False):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'x-api-key':os.environ['GE_API_KEY']} if auth else {}),timeout=45) as r:return r.read()
+          p=pathlib.Path('results/HAM1/templates')
+          prov=json.loads((p/'2CAR_assembly1_provenance_v0.0.2.json').read_text())
+          for n,h in prov['files'].items():
+              assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h
+          q=json.loads((p/'2CAR_assembly1_QC_v0.0.2.json').read_text())
+          raw=(p/'2CAR_assembly1_prepared_v0.0.2.pdb').read_text()
+          assert not any(l.startswith(('HETATM','MODRES')) for l in raw.splitlines())
+          s=PDBParser(QUIET=True,PERMISSIVE=False).get_structure('2CAR',io.StringIO(raw))
+          print('TEMPLATE',json.dumps(dict(chains={c.id:len(c) for c in s[0]},models=len(s),altloc={k:len(v['alternate_conformations']) for k,v in q['chains'].items()},provenance=prov)))
+          ids={'CBSV':'40160950115d555ef72f4fd7aa76bab9','UCBSV':'40160950115d555e90bb1171faeb2d32','MES15':'40160950115d555eaf64de6f3562dc25','MES03':'40160950115d555ec9770852b035757f'}
+          ref=q['polymer_sequence']
+          for n,i in ids.items():
+              try:
+                  d=json.loads(get('https://usegalaxy.eu/api/datasets/'+i,True))
+                  b=get('https://usegalaxy.eu/api/datasets/'+i+'/display',True)
+                  rec=list(SeqIO.parse(io.StringIO(b.decode()),'fasta'))
+                  assert len(rec)==1
+                  seq=str(rec[0].seq)
+                  assert set(seq)<=set('ACDEFGHIKLMNPQRSTVWY')
+                  assert len(seq)=={'CBSV':226,'UCBSV':226,'MES15':264,'MES03':259}[n]
+                  results=[]
+                  for mode in ['local','global']:
+                      a=PairwiseAligner();a.mode=mode;a.substitution_matrix=substitution_matrices.load('BLOSUM62');a.open_gap_score=-10;a.extend_gap_score=-0.5
+                      if mode=='global':a.end_gap_score=0
+                      al=a.align(seq,ref)[0]
+                      pairs=[(x,y) for (i,j),(k,l) in zip(*al.aligned) for x,y in zip(range(i,j),range(k,l))]
+                      results.append(dict(mode=mode,paired=len(pairs),coverage=len(pairs)/len(seq),chain_B_coverage=sum(y>=2 for x,y in pairs)/len(seq),identity=sum(seq[x]==ref[y] for x,y in pairs)/len(pairs),start=pairs[0][0]+1,end=pairs[-1][0]+1))
+                  print('TARGET',json.dumps(dict(name=n,id=i,header=rec[0].description,length=len(seq),sha256=hashlib.sha256(b).hexdigest(),state=d.get('state'),history_id=d.get('history_id'),alignments=results)))
+              except Exception as e:print('TARGET_ERROR',n,type(e).__name__,str(e))
+          try:
+              t='toolshed.g2.bx.psu.edu/repos/iuc/swissmodel_modelling_api/swissmodel_modelling_api/3.0.1+galaxy1'
+              d=json.loads(get('https://usegalaxy.eu/api/tools/'+urllib.parse.quote(t,safe='')+'?io_details=true',True))
+              print('TOOL',json.dumps(d.get('inputs')))
+          except Exception as e:print('TOOL_ERROR',type(e).__name__,str(e))
+          for u in ['https://usegalaxy.eu/api/version','https://swissmodel.expasy.org/docs/help','https://swissmodel.expasy.org/repository/uniprot/P03989.json']:
+              try:print('CONNECTIVITY',u,len(get(u)))
+              except Exception as e:print('CONNECTIVITY_ERROR',u,type(e).__name__,str(e))
+          PY
