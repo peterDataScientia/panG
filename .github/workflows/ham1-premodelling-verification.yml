@@ -1,0 +1,37 @@
+name: HAM1 pre-modelling verification v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-premodelling-verification.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse
+          def get(url,auth=False):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'x-api-key':os.environ['GE_API_KEY']} if auth else {}),timeout=60) as r:return json.load(r)
+          base='https://usegalaxy.eu'
+          for name,j in [('CBSV','4838ba20a6d8676512d0ef296c324d48'),('UCBSV','4838ba20a6d867653612d172d806bf76'),('MES15','4838ba20a6d867650a917d3b5e7f26'),('MES03','4838ba20a6d8676599d6833c98573ce3')]:
+              d=get(base+'/api/jobs/'+j,True)
+              print('JOB',json.dumps(dict(name=name,id=j,state=d.get('state'),exit_code=d.get('exit_code'),update_time=d.get('update_time'))))
+          tid='toolshed.g2.bx.psu.edu/repos/iuc/swissmodel_modelling_api/swissmodel_modelling_api/3.0.1+galaxy1'
+          d=get(base+'/api/tools/'+urllib.parse.quote(tid,safe='')+'?io_details=true',True)
+          print('TOOL',json.dumps(d))
+          for pdb in ['2CAR','2J4E']:
+              root='https://data.rcsb.org/rest/v1/core/'
+              e=get(root+'entry/'+pdb)
+              for aid in e['rcsb_entry_container_identifiers']['assembly_ids']:
+                  d=get(root+'assembly/'+pdb+'/'+aid)
+                  print('ASSEMBLY',json.dumps(dict(pdb=pdb,id=aid,info=d.get('rcsb_assembly_info'),symmetry=d.get('rcsb_struct_symmetry'))))
+              d=get(root+'polymer_entity/'+pdb+'/1')
+              print('ENTITY',json.dumps(dict(pdb=pdb,sequence=d['entity_poly']['pdbx_seq_one_letter_code_can'],length=d['entity_poly']['rcsb_sample_sequence_length'])))
+          qc=json.load(open('results/HAM1/HAM1_residue_QC_v0.0.1.json'))
+          for x in qc['ALIGN']:print('ALIGN',json.dumps(x))
+          PY
