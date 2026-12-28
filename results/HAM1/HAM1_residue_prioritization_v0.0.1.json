@@ -1,0 +1,2724 @@
+{
+  "version": "0.0.1",
+  "provenance": {
+    "repository": "peterDataScientia/panG",
+    "run_id": 52217849995,
+    "job_id": 161476569776,
+    "workflow_commit": "ce435c73f00816c1d55eb9b04dfb209bd86982cc",
+    "artifact_id": 18018089921,
+    "source": "actual PRIORITY JSON records from successful execution logs",
+    "qc_source": "results/HAM1/HAM1_residue_QC_v0.0.1.json"
+  },
+  "summary": {
+    "candidates": 41,
+    "consensus": 7,
+    "sasa_measurement_records": 1144
+  },
+  "methods": {
+    "algorithm": "Shrake-Rupley",
+    "probe_radius_angstrom": 1.4,
+    "primary_points": 960,
+    "sensitivity_points": 100,
+    "sasa_units": "angstrom squared",
+    "statistics_order": [
+      "minimum",
+      "median",
+      "maximum"
+    ],
+    "contact_cutoffs_angstrom": [
+      4,
+      4.5,
+      5
+    ],
+    "consensus": "all seven assemblies at all three cutoffs",
+    "hydropathy": "Kyte-Doolittle viral minus host",
+    "blosum_cross_order": [
+      "CBSV/MES15",
+      "CBSV/MES03",
+      "UCBSV/MES15",
+      "UCBSV/MES03"
+    ]
+  },
+  "interpretation": {
+    "accessible_lead": "N98",
+    "buried_interface_lead": "F108",
+    "secondary_charge_conserved": "K119/R119",
+    "ranking": "qualitative, no numerical weighting"
+  },
+  "limitations": [
+    "SASA is from human ITPA templates, not viral or cassava structures.",
+    "Six 2J4E assemblies are from one experiment.",
+    "Heteroatoms and ligands excluded from SASA.",
+    "Only two viral proteins and two host homologs assessed.",
+    "Accessibility does not establish druggability or selective inhibition.",
+    "Primary-alignment candidate discovery may miss alternative-only candidates.",
+    "Full per-chain SASA measurements remain in original artifact; this archive contains all 41 candidate summary records."
+  ],
+  "candidates": [
+    {
+      "canonical": 20,
+      "primary": {
+        "CBSV": [
+          37,
+          "Q"
+        ],
+        "UCBSV": [
+          37,
+          "G"
+        ],
+        "MES15": [
+          21,
+          "K"
+        ],
+        "MES03": [
+          25,
+          "K"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        1,
+        1,
+        -2,
+        -2
+      ],
+      "hydropathy_delta": [
+        0.3999999999999999,
+        0.3999999999999999,
+        3.5,
+        3.5
+      ],
+      "chemical_classes": [
+        "polar",
+        "special",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        52.86475767920054,
+        91.67970236447547,
+        117.82042555959352
+      ],
+      "dimer_sasa": [
+        52.86475767920054,
+        91.67970236447547,
+        117.82042555959352
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 23,
+      "primary": {
+        "CBSV": [
+          40,
+          "K"
+        ],
+        "UCBSV": [
+          40,
+          "A"
+        ],
+        "MES15": [
+          24,
+          "E"
+        ],
+        "MES03": [
+          28,
+          "E"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "hydropathy_delta": [
+        -0.3999999999999999,
+        -0.3999999999999999,
+        5.3,
+        5.3
+      ],
+      "chemical_classes": [
+        "positive",
+        "hydrophobic",
+        "negative",
+        "negative"
+      ],
+      "monomer_sasa": [
+        75.52344233333935,
+        92.13381238306872,
+        117.97118666404845
+      ],
+      "dimer_sasa": [
+        75.52344233333935,
+        92.13381238306872,
+        117.97118666404845
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 26,
+      "primary": {
+        "CBSV": [
+          43,
+          "K"
+        ],
+        "UCBSV": [
+          43,
+          "K"
+        ],
+        "MES15": [
+          27,
+          "R"
+        ],
+        "MES03": [
+          31,
+          "R"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "hydropathy_delta": [
+        0.6000000000000001,
+        0.6000000000000001,
+        0.6000000000000001,
+        0.6000000000000001
+      ],
+      "chemical_classes": [
+        "positive",
+        "positive",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        69.25049861821047,
+        85.13757979130385,
+        94.9723355933667
+      ],
+      "dimer_sasa": [
+        69.25049861821047,
+        85.13757979130385,
+        94.9723355933667
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 27,
+      "primary": {
+        "CBSV": [
+          44,
+          "Q"
+        ],
+        "UCBSV": [
+          44,
+          "S"
+        ],
+        "MES15": [
+          28,
+          "A"
+        ],
+        "MES03": [
+          32,
+          "A"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "hydropathy_delta": [
+        -5.3,
+        -5.3,
+        -2.6,
+        -2.6
+      ],
+      "chemical_classes": [
+        "polar",
+        "polar",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        90.40618382401581,
+        104.07771568302725,
+        131.18207857323648
+      ],
+      "dimer_sasa": [
+        90.40618382401581,
+        104.07771568302725,
+        131.18207857323648
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 29,
+      "primary": {
+        "CBSV": [
+          46,
+          "F"
+        ],
+        "UCBSV": [
+          46,
+          "L"
+        ],
+        "MES15": [
+          30,
+          "I"
+        ],
+        "MES03": [
+          34,
+          "V"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": false,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        0,
+        -1,
+        2,
+        1
+      ],
+      "hydropathy_delta": [
+        -1.7000000000000002,
+        -1.4000000000000004,
+        -0.7000000000000002,
+        -0.40000000000000036
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        3.993330781855545,
+        10.156334462072053,
+        31.819715439663817
+      ],
+      "dimer_sasa": [
+        3.993330781855545,
+        10.156334462072053,
+        31.819715439663817
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 37,
+      "primary": {
+        "CBSV": [
+          52,
+          "I"
+        ],
+        "UCBSV": [
+          52,
+          "V"
+        ],
+        "MES15": [
+          36,
+          "L"
+        ],
+        "MES03": [
+          40,
+          "L"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "hydropathy_delta": [
+        0.7000000000000002,
+        0.7000000000000002,
+        0.40000000000000036,
+        0.40000000000000036
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        22.866302040639056,
+        57.33111217642087,
+        59.78384715435956
+      ],
+      "dimer_sasa": [
+        22.866302040639056,
+        57.33111217642087,
+        59.78384715435956
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 38,
+      "primary": {
+        "CBSV": [
+          53,
+          "I"
+        ],
+        "UCBSV": [
+          53,
+          "I"
+        ],
+        "MES15": [
+          37,
+          "R"
+        ],
+        "MES03": [
+          41,
+          "R"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -3,
+        -3,
+        -3,
+        -3
+      ],
+      "hydropathy_delta": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        50.82102075834648,
+        54.09168051012125,
+        63.1205235487587
+      ],
+      "dimer_sasa": [
+        50.82102075834648,
+        54.09168051012125,
+        63.1205235487587
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 40,
+      "primary": {
+        "CBSV": [
+          55,
+          "R"
+        ],
+        "UCBSV": [
+          55,
+          "K"
+        ],
+        "MES15": [
+          39,
+          "L"
+        ],
+        "MES03": [
+          43,
+          "L"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "hydropathy_delta": [
+        -8.3,
+        -8.3,
+        -7.699999999999999,
+        -7.699999999999999
+      ],
+      "chemical_classes": [
+        "positive",
+        "positive",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        73.09504749898284,
+        80.51329808588603,
+        83.89970981898232
+      ],
+      "dimer_sasa": [
+        73.09504749898284,
+        80.51329808588603,
+        83.89970981898232
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 47,
+      "primary": {
+        "CBSV": [
+          62,
+          "P"
+        ],
+        "UCBSV": [
+          62,
+          "V"
+        ],
+        "MES15": [
+          46,
+          "L"
+        ],
+        "MES03": [
+          50,
+          "L"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 7,
+        "5": 7,
+        "4.5": 7
+      },
+      "consensus": true,
+      "blosum_cross": [
+        -3,
+        -3,
+        1,
+        1
+      ],
+      "hydropathy_delta": [
+        -5.4,
+        -5.4,
+        0.40000000000000036,
+        0.40000000000000036
+      ],
+      "chemical_classes": [
+        "special",
+        "hydrophobic",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        49.81595458262839,
+        152.16803269094694,
+        155.48075444136245
+      ],
+      "dimer_sasa": [
+        9.564272528570399,
+        40.05162347038199,
+        53.80269980088386
+      ],
+      "buried_sasa": [
+        40.251682054057994,
+        110.31579819167678,
+        115.8390086740081
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 3.9114763234668857
+    },
+    {
+      "canonical": 50,
+      "primary": {
+        "CBSV": [
+          65,
+          "T"
+        ],
+        "UCBSV": [
+          65,
+          "T"
+        ],
+        "MES15": [
+          49,
+          "E"
+        ],
+        "MES03": [
+          53,
+          "E"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 1,
+        "4.5": 1
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "hydropathy_delta": [
+        2.8,
+        2.8,
+        2.8,
+        2.8
+      ],
+      "chemical_classes": [
+        "polar",
+        "polar",
+        "negative",
+        "negative"
+      ],
+      "monomer_sasa": [
+        110.10182693403466,
+        129.07224777893865,
+        136.04423512939942
+      ],
+      "dimer_sasa": [
+        105.76993718387726,
+        127.92316575999226,
+        135.86453733861106
+      ],
+      "buried_sasa": [
+        0,
+        0.7954564958766923,
+        19.71035492661622
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 3.2430509119362796
+    },
+    {
+      "canonical": 53,
+      "primary": {
+        "CBSV": [
+          68,
+          "E"
+        ],
+        "UCBSV": [
+          68,
+          "E"
+        ],
+        "MES15": [
+          52,
+          "D"
+        ],
+        "MES03": [
+          56,
+          "V"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": false,
+      "contact_counts": {
+        "4": 0,
+        "5": 1,
+        "4.5": 1
+      },
+      "consensus": false,
+      "blosum_cross": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "hydropathy_delta": [
+        0,
+        -7.7,
+        0,
+        -7.7
+      ],
+      "chemical_classes": [
+        "negative",
+        "negative",
+        "negative",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        90.45809078863473,
+        95.51312608026329,
+        109.66091095008804
+      ],
+      "dimer_sasa": [
+        90.45809078863473,
+        93.753137153383,
+        109.66091095008804
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        5.134074490300534
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0.22322063001307413
+    },
+    {
+      "canonical": 55,
+      "primary": {
+        "CBSV": [
+          70,
+          "I"
+        ],
+        "UCBSV": [
+          70,
+          "V"
+        ],
+        "MES15": [
+          54,
+          "S"
+        ],
+        "MES03": [
+          58,
+          "S"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "hydropathy_delta": [
+        5.3,
+        5.3,
+        5,
+        5
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "polar",
+        "polar"
+      ],
+      "monomer_sasa": [
+        0.25158921167498255,
+        1.584752852158469,
+        2.6965598742700183
+      ],
+      "dimer_sasa": [
+        0.25158921167498255,
+        1.584752852158469,
+        2.6965598742700183
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 65,
+      "primary": {
+        "CBSV": [
+          80,
+          "L"
+        ],
+        "UCBSV": [
+          80,
+          "M"
+        ],
+        "MES15": [
+          64,
+          "K"
+        ],
+        "MES03": [
+          68,
+          "K"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -2,
+        -2,
+        -1,
+        -1
+      ],
+      "hydropathy_delta": [
+        7.699999999999999,
+        7.699999999999999,
+        5.8,
+        5.8
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        82.27684290295112,
+        95.9983758270383,
+        105.54966703296469
+      ],
+      "dimer_sasa": [
+        82.27684290295112,
+        95.9983758270383,
+        105.54966703296469
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 67,
+      "primary": {
+        "CBSV": [
+          82,
+          "G"
+        ],
+        "UCBSV": [
+          82,
+          "N"
+        ],
+        "MES15": [
+          66,
+          "K"
+        ],
+        "MES03": [
+          70,
+          "E"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": false,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -2,
+        -2,
+        0,
+        0
+      ],
+      "hydropathy_delta": [
+        3.5,
+        3.1,
+        0.3999999999999999,
+        0
+      ],
+      "chemical_classes": [
+        "special",
+        "polar",
+        "positive",
+        "negative"
+      ],
+      "monomer_sasa": [
+        133.98828526710454,
+        145.82264384922627,
+        160.84279467557994
+      ],
+      "dimer_sasa": [
+        133.98828526710454,
+        145.82264384922627,
+        160.84279467557994
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 79,
+      "primary": {
+        "CBSV": [
+          94,
+          "F"
+        ],
+        "UCBSV": [
+          94,
+          "F"
+        ],
+        "MES15": [
+          78,
+          "Y"
+        ],
+        "MES03": [
+          82,
+          "Y"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "hydropathy_delta": [
+        4.1,
+        4.1,
+        4.1,
+        4.1
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        0,
+        0.06289730291874564,
+        0.37738381751247385
+      ],
+      "dimer_sasa": [
+        0,
+        0.06289730291874564,
+        0.37738381751247385
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 83,
+      "primary": {
+        "CBSV": [
+          98,
+          "N"
+        ],
+        "UCBSV": [
+          98,
+          "N"
+        ],
+        "MES15": [
+          82,
+          "K"
+        ],
+        "MES03": [
+          86,
+          "K"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 7,
+        "5": 7,
+        "4.5": 7
+      },
+      "consensus": true,
+      "blosum_cross": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hydropathy_delta": [
+        0.3999999999999999,
+        0.3999999999999999,
+        0.3999999999999999,
+        0.3999999999999999
+      ],
+      "chemical_classes": [
+        "polar",
+        "polar",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        72.21169447664644,
+        74.34616059333618,
+        76.5464967449931
+      ],
+      "dimer_sasa": [
+        38.42796264770728,
+        40.722839794286244,
+        46.42772727077772
+      ],
+      "buried_sasa": [
+        28.910104532599796,
+        33.96560190014783,
+        35.31630937210621
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 1.7338229943676282
+    },
+    {
+      "canonical": 90,
+      "primary": {
+        "CBSV": [
+          105,
+          "I"
+        ],
+        "UCBSV": [
+          105,
+          "I"
+        ],
+        "MES15": [
+          89,
+          "V"
+        ],
+        "MES03": [
+          93,
+          "V"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "hydropathy_delta": [
+        0.2999999999999998,
+        0.2999999999999998,
+        0.2999999999999998,
+        0.2999999999999998
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        8.805622408624389,
+        9.434595437811845,
+        11.321514525374214
+      ],
+      "dimer_sasa": [
+        8.805622408624389,
+        9.434595437811845,
+        11.321514525374214
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 93,
+      "primary": {
+        "CBSV": [
+          108,
+          "F"
+        ],
+        "UCBSV": [
+          108,
+          "F"
+        ],
+        "MES15": [
+          92,
+          "H"
+        ],
+        "MES03": [
+          96,
+          "H"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 7,
+        "5": 7,
+        "4.5": 7
+      },
+      "consensus": true,
+      "blosum_cross": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "hydropathy_delta": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "histidine",
+        "histidine"
+      ],
+      "monomer_sasa": [
+        77.61527180173212,
+        80.06826661556319,
+        86.86733547038264
+      ],
+      "dimer_sasa": [
+        0.12579460583749127,
+        0.5031784233499651,
+        2.1385082992373516
+      ],
+      "buried_sasa": [
+        77.23788798421964,
+        79.50219088929447,
+        86.74154086454514
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 4.90598962766218
+    },
+    {
+      "canonical": 95,
+      "primary": {
+        "CBSV": [
+          110,
+          "E"
+        ],
+        "UCBSV": [
+          110,
+          "K"
+        ],
+        "MES15": [
+          94,
+          "D"
+        ],
+        "MES03": [
+          98,
+          "D"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        2,
+        2,
+        -1,
+        -1
+      ],
+      "hydropathy_delta": [
+        0,
+        0,
+        -0.3999999999999999,
+        -0.3999999999999999
+      ],
+      "chemical_classes": [
+        "negative",
+        "positive",
+        "negative",
+        "negative"
+      ],
+      "monomer_sasa": [
+        94.55892948908999,
+        109.39645037151189,
+        143.00055247750348
+      ],
+      "dimer_sasa": [
+        93.66604696903772,
+        109.39645037151189,
+        143.00055247750348
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        1.6741547250980062
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0.8928825200522681
+    },
+    {
+      "canonical": 96,
+      "primary": {
+        "CBSV": [
+          111,
+          "G"
+        ],
+        "UCBSV": [
+          111,
+          "E"
+        ],
+        "MES15": [
+          95,
+          "K"
+        ],
+        "MES03": [
+          99,
+          "K"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 7,
+        "5": 7,
+        "4.5": 7
+      },
+      "consensus": true,
+      "blosum_cross": [
+        -2,
+        -2,
+        1,
+        1
+      ],
+      "hydropathy_delta": [
+        3.5,
+        3.5,
+        0.3999999999999999,
+        0.3999999999999999
+      ],
+      "chemical_classes": [
+        "special",
+        "negative",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        145.71502073889593,
+        164.60955183176316,
+        177.07262098918608
+      ],
+      "dimer_sasa": [
+        88.29045468951085,
+        108.00907985878769,
+        124.21610999070123
+      ],
+      "buried_sasa": [
+        48.834811634967366,
+        54.45731149861696,
+        62.95979312361635
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 3.4950152821339486
+    },
+    {
+      "canonical": 97,
+      "primary": {
+        "CBSV": [
+          112,
+          "I"
+        ],
+        "UCBSV": [
+          112,
+          "L"
+        ],
+        "MES15": [
+          96,
+          "T"
+        ],
+        "MES03": [
+          100,
+          "T"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 7,
+        "5": 7,
+        "4.5": 7
+      },
+      "consensus": true,
+      "blosum_cross": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "hydropathy_delta": [
+        5.2,
+        5.2,
+        4.5,
+        4.5
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "polar",
+        "polar"
+      ],
+      "monomer_sasa": [
+        58.18170951385429,
+        60.97010337737649,
+        70.83509177274237
+      ],
+      "dimer_sasa": [
+        15.606395577458404,
+        17.827213604219807,
+        23.28473076617068
+      ],
+      "buried_sasa": [
+        42.141192955559575,
+        44.02811204312195,
+        48.43092324743414
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 5.384009129844628
+    },
+    {
+      "canonical": 103,
+      "primary": {
+        "CBSV": [
+          118,
+          "Y"
+        ],
+        "UCBSV": [
+          118,
+          "V"
+        ],
+        "MES15": [
+          102,
+          "N"
+        ],
+        "MES03": [
+          106,
+          "N"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -2,
+        -2,
+        -3,
+        -3
+      ],
+      "hydropathy_delta": [
+        2.2,
+        2.2,
+        7.7,
+        7.7
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "polar",
+        "polar"
+      ],
+      "monomer_sasa": [
+        49.28124896800272,
+        53.19537430857505,
+        56.54222749967641
+      ],
+      "dimer_sasa": [
+        49.28124896800272,
+        53.19537430857505,
+        56.54222749967641
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 104,
+      "primary": {
+        "CBSV": [
+          119,
+          "K"
+        ],
+        "UCBSV": [
+          119,
+          "R"
+        ],
+        "MES15": [
+          103,
+          "N"
+        ],
+        "MES03": [
+          107,
+          "N"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 7,
+        "5": 7,
+        "4.5": 7
+      },
+      "consensus": true,
+      "blosum_cross": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hydropathy_delta": [
+        -0.3999999999999999,
+        -0.3999999999999999,
+        -1,
+        -1
+      ],
+      "chemical_classes": [
+        "positive",
+        "positive",
+        "polar",
+        "polar"
+      ],
+      "monomer_sasa": [
+        108.58877177121582,
+        119.14099795852081,
+        134.92316564494757
+      ],
+      "dimer_sasa": [
+        47.850133086574175,
+        59.80845367881881,
+        74.27910460714224
+      ],
+      "buried_sasa": [
+        53.48935734961482,
+        59.3485925821741,
+        67.46443512680386
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 7.057527158831505
+    },
+    {
+      "canonical": 107,
+      "primary": {
+        "CBSV": [
+          122,
+          "E"
+        ],
+        "UCBSV": [
+          122,
+          "S"
+        ],
+        "MES15": [
+          106,
+          "A"
+        ],
+        "MES03": [
+          110,
+          "A"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 7,
+        "5": 7,
+        "4.5": 7
+      },
+      "consensus": true,
+      "blosum_cross": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "hydropathy_delta": [
+        -5.3,
+        -5.3,
+        -2.6,
+        -2.6
+      ],
+      "chemical_classes": [
+        "negative",
+        "polar",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        77.22868966272932,
+        79.36391107065285,
+        86.62373244903247
+      ],
+      "dimer_sasa": [
+        55.46622285284333,
+        57.539258397684456,
+        60.72422793734022
+      ],
+      "buried_sasa": [
+        19.818810558999786,
+        21.951158718642226,
+        25.899504511692257
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 3.1700240671047766
+    },
+    {
+      "canonical": 110,
+      "primary": {
+        "CBSV": [
+          125,
+          "Q"
+        ],
+        "UCBSV": [
+          125,
+          "G"
+        ],
+        "MES15": [
+          109,
+          "E"
+        ],
+        "MES03": [
+          113,
+          "E"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 1,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        2,
+        2,
+        -2,
+        -2
+      ],
+      "hydropathy_delta": [
+        0,
+        0,
+        3.1,
+        3.1
+      ],
+      "chemical_classes": [
+        "polar",
+        "special",
+        "negative",
+        "negative"
+      ],
+      "monomer_sasa": [
+        160.74791465045067,
+        180.34601523556643,
+        186.61437877040572
+      ],
+      "dimer_sasa": [
+        157.5112155152612,
+        180.34601523556643,
+        186.61437877040572
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        3.2366991351894683
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0.022322063001325887
+    },
+    {
+      "canonical": 121,
+      "primary": {
+        "CBSV": [
+          136,
+          "A"
+        ],
+        "UCBSV": [
+          136,
+          "A"
+        ],
+        "MES15": [
+          120,
+          "S"
+        ],
+        "MES03": [
+          124,
+          "S"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hydropathy_delta": [
+        2.6,
+        2.6,
+        2.6,
+        2.6
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "polar",
+        "polar"
+      ],
+      "monomer_sasa": [
+        0,
+        0.12579460583749127,
+        0.37738381751247385
+      ],
+      "dimer_sasa": [
+        0,
+        0.12579460583749127,
+        0.37738381751247385
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 129,
+      "primary": {
+        "CBSV": [
+          144,
+          "D"
+        ],
+        "UCBSV": [
+          144,
+          "D"
+        ],
+        "MES15": [
+          128,
+          "E"
+        ],
+        "MES03": [
+          132,
+          "E"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "hydropathy_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "chemical_classes": [
+        "negative",
+        "negative",
+        "negative",
+        "negative"
+      ],
+      "monomer_sasa": [
+        49.81425026861383,
+        88.3819463760635,
+        202.94420852316037
+      ],
+      "dimer_sasa": [
+        49.81425026861383,
+        88.3819463760635,
+        202.94420852316037
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 12,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 135,
+      "primary": {
+        "CBSV": [
+          149,
+          "K"
+        ],
+        "UCBSV": [
+          149,
+          "K"
+        ],
+        "MES15": [
+          133,
+          "L"
+        ],
+        "MES03": [
+          137,
+          "L"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "hydropathy_delta": [
+        -7.699999999999999,
+        -7.699999999999999,
+        -7.699999999999999,
+        -7.699999999999999
+      ],
+      "chemical_classes": [
+        "positive",
+        "positive",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        85.14703598519117,
+        97.6061329914027,
+        121.50212213118542
+      ],
+      "dimer_sasa": [
+        85.14703598519117,
+        97.6061329914027,
+        121.50212213118542
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 137,
+      "primary": {
+        "CBSV": [
+          151,
+          "V"
+        ],
+        "UCBSV": [
+          151,
+          "V"
+        ],
+        "MES15": [
+          135,
+          "K"
+        ],
+        "MES03": [
+          139,
+          "K"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "hydropathy_delta": [
+        8.1,
+        8.1,
+        8.1,
+        8.1
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        112.42222690293018,
+        123.78486749413378,
+        136.69454611768947
+      ],
+      "dimer_sasa": [
+        112.42222690293018,
+        123.78486749413378,
+        136.69454611768947
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 138,
+      "primary": {
+        "CBSV": [
+          152,
+          "L"
+        ],
+        "UCBSV": [
+          152,
+          "V"
+        ],
+        "MES15": [
+          136,
+          "T"
+        ],
+        "MES03": [
+          140,
+          "T"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -1,
+        -1,
+        0,
+        0
+      ],
+      "hydropathy_delta": [
+        4.5,
+        4.5,
+        4.9,
+        4.9
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "hydrophobic",
+        "polar",
+        "polar"
+      ],
+      "monomer_sasa": [
+        3.144865145937282,
+        8.844083356685962,
+        16.59070367971789
+      ],
+      "dimer_sasa": [
+        3.144865145937282,
+        8.844083356685962,
+        16.59070367971789
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 139,
+      "primary": {
+        "CBSV": [
+          153,
+          "R"
+        ],
+        "UCBSV": [
+          153,
+          "N"
+        ],
+        "MES15": [
+          137,
+          "M"
+        ],
+        "MES03": [
+          141,
+          "M"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -1,
+        -1,
+        -2,
+        -2
+      ],
+      "hydropathy_delta": [
+        -6.4,
+        -6.4,
+        -5.4,
+        -5.4
+      ],
+      "chemical_classes": [
+        "positive",
+        "polar",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        41.702943398377684,
+        53.94869746547781,
+        65.08083154970588
+      ],
+      "dimer_sasa": [
+        41.702943398377684,
+        53.94869746547781,
+        65.08083154970588
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 141,
+      "primary": {
+        "CBSV": [
+          155,
+          "E"
+        ],
+        "UCBSV": [
+          155,
+          "E"
+        ],
+        "MES15": [
+          139,
+          "K"
+        ],
+        "MES03": [
+          143,
+          "K"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hydropathy_delta": [
+        0.3999999999999999,
+        0.3999999999999999,
+        0.3999999999999999,
+        0.3999999999999999
+      ],
+      "chemical_classes": [
+        "negative",
+        "negative",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        98.08219161617055,
+        111.80731904585224,
+        124.47281345341688
+      ],
+      "dimer_sasa": [
+        98.08219161617055,
+        111.80731904585224,
+        124.47281345341688
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 149,
+      "primary": {
+        "CBSV": [
+          163,
+          "N"
+        ],
+        "UCBSV": [
+          163,
+          "N"
+        ],
+        "MES15": [
+          147,
+          "K"
+        ],
+        "MES03": [
+          151,
+          "K"
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hydropathy_delta": [
+        0.3999999999999999,
+        0.3999999999999999,
+        0.3999999999999999,
+        0.3999999999999999
+      ],
+      "chemical_classes": [
+        "polar",
+        "polar",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        62.19015004737666,
+        130.84695048591175,
+        169.98112745418274
+      ],
+      "dimer_sasa": [
+        62.19015004737666,
+        130.84695048591175,
+        169.98112745418274
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 150,
+      "primary": {
+        "CBSV": [
+          164,
+          "S"
+        ],
+        "UCBSV": [
+          164,
+          "G"
+        ],
+        "MES15": [
+          148,
+          "D"
+        ],
+        "MES03": [
+          152,
+          "D"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "hydropathy_delta": [
+        2.7,
+        2.7,
+        3.1,
+        3.1
+      ],
+      "chemical_classes": [
+        "polar",
+        "special",
+        "negative",
+        "negative"
+      ],
+      "monomer_sasa": [
+        94.38795747189695,
+        106.03582587811383,
+        130.40460245931382
+      ],
+      "dimer_sasa": [
+        94.38795747189695,
+        106.03582587811383,
+        130.40460245931382
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 162,
+      "primary": {
+        "CBSV": [
+          176,
+          "W"
+        ],
+        "UCBSV": [
+          176,
+          "C"
+        ],
+        "MES15": [
+          160,
+          "Y"
+        ],
+        "MES03": [
+          164,
+          "Y"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        2,
+        2,
+        -2,
+        -2
+      ],
+      "hydropathy_delta": [
+        0.4,
+        0.4,
+        3.8,
+        3.8
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "special",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        53.31744547261955,
+        81.85244384238072,
+        91.22395479071155
+      ],
+      "dimer_sasa": [
+        53.31744547261955,
+        81.85244384238072,
+        91.22395479071155
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 163,
+      "primary": {
+        "CBSV": [
+          177,
+          "R"
+        ],
+        "UCBSV": [
+          177,
+          "D"
+        ],
+        "MES15": [
+          161,
+          "E"
+        ],
+        "MES03": [
+          165,
+          "E"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "hydropathy_delta": [
+        -1,
+        -1,
+        0,
+        0
+      ],
+      "chemical_classes": [
+        "positive",
+        "negative",
+        "negative",
+        "negative"
+      ],
+      "monomer_sasa": [
+        146.52092172134886,
+        153.71746553319895,
+        174.8434136010426
+      ],
+      "dimer_sasa": [
+        146.52092172134886,
+        153.71746553319895,
+        174.8434136010426
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 164,
+      "primary": {
+        "CBSV": [
+          178,
+          "R"
+        ],
+        "UCBSV": [
+          178,
+          "C"
+        ],
+        "MES15": [
+          162,
+          "Q"
+        ],
+        "MES03": [
+          166,
+          "Q"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        1,
+        1,
+        -3,
+        -3
+      ],
+      "hydropathy_delta": [
+        -1,
+        -1,
+        6,
+        6
+      ],
+      "chemical_classes": [
+        "positive",
+        "special",
+        "polar",
+        "polar"
+      ],
+      "monomer_sasa": [
+        58.44242505218796,
+        69.34682377596036,
+        77.18608573935583
+      ],
+      "dimer_sasa": [
+        58.44242505218796,
+        69.34682377596036,
+        77.18608573935583
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 170,
+      "primary": {
+        "CBSV": [
+          184,
+          "M"
+        ],
+        "UCBSV": [
+          184,
+          "S"
+        ],
+        "MES15": [
+          168,
+          "P"
+        ],
+        "MES03": [
+          172,
+          "P"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -2,
+        -2,
+        -1,
+        -1
+      ],
+      "hydropathy_delta": [
+        3.5,
+        3.5,
+        0.8,
+        0.8
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "polar",
+        "special",
+        "special"
+      ],
+      "monomer_sasa": [
+        59.11158559639951,
+        74.61042940386073,
+        82.88676609968536
+      ],
+      "dimer_sasa": [
+        59.11158559639951,
+        74.61042940386073,
+        82.88676609968536
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 171,
+      "primary": {
+        "CBSV": [
+          185,
+          "T"
+        ],
+        "UCBSV": [
+          185,
+          "S"
+        ],
+        "MES15": [
+          169,
+          "K"
+        ],
+        "MES03": [
+          173,
+          "K"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -1,
+        -1,
+        0,
+        0
+      ],
+      "hydropathy_delta": [
+        3.2,
+        3.2,
+        3.0999999999999996,
+        3.0999999999999996
+      ],
+      "chemical_classes": [
+        "polar",
+        "polar",
+        "positive",
+        "positive"
+      ],
+      "monomer_sasa": [
+        45.90128666282486,
+        74.83298244543494,
+        138.76048231763195
+      ],
+      "dimer_sasa": [
+        45.90128666282486,
+        74.83298244543494,
+        138.76048231763195
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 176,
+      "primary": {
+        "CBSV": [
+          190,
+          "M"
+        ],
+        "UCBSV": [
+          190,
+          "D"
+        ],
+        "MES15": [
+          174,
+          "K"
+        ],
+        "MES03": [
+          178,
+          "T"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": false,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "hydropathy_delta": [
+        5.8,
+        2.5999999999999996,
+        0.3999999999999999,
+        -2.8
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "negative",
+        "positive",
+        "polar"
+      ],
+      "monomer_sasa": [
+        51.51086738118499,
+        54.92509071774565,
+        71.44071491453204
+      ],
+      "dimer_sasa": [
+        51.51086738118499,
+        54.92509071774565,
+        71.44071491453204
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    },
+    {
+      "canonical": 181,
+      "primary": {
+        "CBSV": [
+          195,
+          "F"
+        ],
+        "UCBSV": [
+          195,
+          "R"
+        ],
+        "MES15": [
+          179,
+          "Y"
+        ],
+        "MES03": [
+          183,
+          "Y"
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true,
+      "contact_counts": {
+        "4": 0,
+        "5": 0,
+        "4.5": 0
+      },
+      "consensus": false,
+      "blosum_cross": [
+        3,
+        3,
+        -2,
+        -2
+      ],
+      "hydropathy_delta": [
+        4.1,
+        4.1,
+        -3.2,
+        -3.2
+      ],
+      "chemical_classes": [
+        "hydrophobic",
+        "positive",
+        "hydrophobic",
+        "hydrophobic"
+      ],
+      "monomer_sasa": [
+        52.02222965339756,
+        56.446317293956184,
+        67.97650425736347
+      ],
+      "dimer_sasa": [
+        52.02222965339756,
+        56.446317293956184,
+        67.97650425736347
+      ],
+      "buried_sasa": [
+        0,
+        0,
+        0
+      ],
+      "sasa_observations": 14,
+      "sampling_max_delta": 0
+    }
+  ]
+}
