@@ -1,0 +1,47 @@
+name: Archive verified 2CAR artifact
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-2car-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/peterDataScientia/panG/actions/artifacts/18020197065 > /tmp/artifact.json
+          gh api repos/peterDataScientia/panG/actions/artifacts/18020197065/zip > /tmp/original.zip
+      - run: |
+          python - <<'PY'
+          import json,hashlib,zipfile,pathlib
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          meta=json.load(open('/tmp/artifact.json'))
+          assert meta['workflow_run']['id']==52220419309
+          assert meta['workflow_run']['head_sha']=='64d555ba2adb1ba1a7a0fa112b017a1a63c5ee7e'
+          assert h(open('/tmp/original.zip','rb').read())=='cdce48c9f2e3172b74d9fb483c458934e16562af046fb01e0ecd2bfb414fc1c0'
+          p=pathlib.Path('results/HAM1/templates')
+          p.mkdir(parents=True,exist_ok=True)
+          names=['2CAR_assembly1_prepared_v0.0.2.pdb','2CAR_assembly1_QC_v0.0.2.json']
+          with zipfile.ZipFile('/tmp/original.zip') as z:
+              data={n:z.read(n) for n in names}
+          q=json.loads(data[names[1]])
+          assert h(data[names[0]])==q['prepared_sha256']=='2d1ee1b88042580ff460511b275d9765df500e3205526077ab267a478a0cf81e'
+          for n,b in data.items():
+              assert not (p/n).exists() or (p/n).read_bytes()==b
+              (p/n).write_bytes(b)
+          prov=dict(artifact_id=18020197065,run_id=52220419309,job_id=161484775054,source_commit=meta['workflow_run']['head_sha'],archive_sha256=h(open('/tmp/original.zip','rb').read()),files={n:h(b) for n,b in data.items()})
+          (p/'2CAR_assembly1_provenance_v0.0.2.json').write_text(json.dumps(prov,indent=2)+'\n')
+          print('VERIFIED',json.dumps(prov))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/HAM1/templates/2CAR_assembly1_*v0.0.2.*
+          git commit -m 'Archive original verified 2CAR preparation artifact v0.0.2'
+          git push origin HEAD:main
+          git rev-parse HEAD
