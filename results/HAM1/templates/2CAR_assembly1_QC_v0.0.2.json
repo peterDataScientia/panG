@@ -1,0 +1,2601 @@
+{
+  "polymer_sequence": "GSMAASLVGKKIVFVTGNAKKLEEVVQILGDKFPCTLVAQKIDLPEYQGEPDEISIQKCQEAVRQVQGPVLVEDTCLCFNALGGLPGPYIKWFLEKLKPEGLHQLLAGFEDKSAYALCTFALSTGDPSQPVRLFRGRTSGRIVAPRGCQDFGWDPCFQPDGYEQTYAEMPKAEKNAVSHRFRALLELQEYFGSLAA",
+  "polymer_length": 196,
+  "entity_chain_ids": [
+    "A",
+    "B"
+  ],
+  "chains": {
+    "A": {
+      "observed": 196,
+      "missing": [],
+      "alternate_conformations": [
+        {
+          "author_number": 1,
+          "insertion": " ",
+          "polymer_position": 3,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "SD",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "SD",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CE",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CE",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 16,
+          "insertion": " ",
+          "polymer_position": 18,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "OD1",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "OD1",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "ND2",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "ND2",
+              "altloc": "B",
+              "occupancy": 0.5
+            }
+          ]
+        },
+        {
+          "author_number": 18,
+          "insertion": " ",
+          "polymer_position": 20,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.66
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.34
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.66
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.34
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.66
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.34
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.66
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.34
+            },
+            {
+              "atom": "CE",
+              "altloc": "A",
+              "occupancy": 0.66
+            },
+            {
+              "atom": "CE",
+              "altloc": "B",
+              "occupancy": 0.34
+            },
+            {
+              "atom": "NZ",
+              "altloc": "A",
+              "occupancy": 0.66
+            },
+            {
+              "atom": "NZ",
+              "altloc": "B",
+              "occupancy": 0.34
+            }
+          ]
+        },
+        {
+          "author_number": 29,
+          "insertion": " ",
+          "polymer_position": 31,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "OD1",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "OD1",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "OD2",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "OD2",
+              "altloc": "B",
+              "occupancy": 0.47
+            }
+          ]
+        },
+        {
+          "author_number": 41,
+          "insertion": " ",
+          "polymer_position": 43,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.65
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.35
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.65
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.35
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.65
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.35
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.65
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.35
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.65
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.35
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.65
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.35
+            },
+            {
+              "atom": "OD1",
+              "altloc": "A",
+              "occupancy": 0.65
+            },
+            {
+              "atom": "OD1",
+              "altloc": "B",
+              "occupancy": 0.35
+            },
+            {
+              "atom": "OD2",
+              "altloc": "A",
+              "occupancy": 0.65
+            },
+            {
+              "atom": "OD2",
+              "altloc": "B",
+              "occupancy": 0.35
+            }
+          ]
+        },
+        {
+          "author_number": 55,
+          "insertion": " ",
+          "polymer_position": 57,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "NE2",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "NE2",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 68,
+          "insertion": " ",
+          "polymer_position": 70,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.75
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.25
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.75
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.25
+            },
+            {
+              "atom": "CG1",
+              "altloc": "A",
+              "occupancy": 0.75
+            },
+            {
+              "atom": "CG1",
+              "altloc": "B",
+              "occupancy": 0.25
+            },
+            {
+              "atom": "CG2",
+              "altloc": "A",
+              "occupancy": 0.75
+            },
+            {
+              "atom": "CG2",
+              "altloc": "B",
+              "occupancy": 0.25
+            }
+          ]
+        },
+        {
+          "author_number": 71,
+          "insertion": " ",
+          "polymer_position": 73,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "OE2",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "OE2",
+              "altloc": "B",
+              "occupancy": 0.49
+            }
+          ]
+        },
+        {
+          "author_number": 73,
+          "insertion": " ",
+          "polymer_position": 75,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OG1",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OG1",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG2",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG2",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 98,
+          "insertion": " ",
+          "polymer_position": 100,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "OE2",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "OE2",
+              "altloc": "B",
+              "occupancy": 0.47
+            }
+          ]
+        },
+        {
+          "author_number": 130,
+          "insertion": " ",
+          "polymer_position": 132,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "NE",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "NE",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CZ",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CZ",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "NH1",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "NH1",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "NH2",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "NH2",
+              "altloc": "B",
+              "occupancy": 0.47
+            }
+          ]
+        },
+        {
+          "author_number": 133,
+          "insertion": " ",
+          "polymer_position": 135,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "NE",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "NE",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "CZ",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "CZ",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "NH1",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "NH1",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "NH2",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "NH2",
+              "altloc": "B",
+              "occupancy": 0.36
+            }
+          ]
+        },
+        {
+          "author_number": 137,
+          "insertion": " ",
+          "polymer_position": 139,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "OG",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "OG",
+              "altloc": "B",
+              "occupancy": 0.47
+            }
+          ]
+        },
+        {
+          "author_number": 153,
+          "insertion": " ",
+          "polymer_position": 155,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.41
+            }
+          ]
+        },
+        {
+          "author_number": 154,
+          "insertion": " ",
+          "polymer_position": 156,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.41
+            },
+            {
+              "atom": "SG",
+              "altloc": "A",
+              "occupancy": 0.6
+            },
+            {
+              "atom": "SG",
+              "altloc": "B",
+              "occupancy": 0.41
+            }
+          ]
+        },
+        {
+          "author_number": 161,
+          "insertion": " ",
+          "polymer_position": 163,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OE2",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OE2",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 162,
+          "insertion": " ",
+          "polymer_position": 164,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "NE2",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "NE2",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 167,
+          "insertion": " ",
+          "polymer_position": 169,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "SD",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "SD",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CE",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CE",
+              "altloc": "B",
+              "occupancy": 0.5
+            }
+          ]
+        },
+        {
+          "author_number": 178,
+          "insertion": " ",
+          "polymer_position": 180,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "NE",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "NE",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CZ",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CZ",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "NH1",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "NH1",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "NH2",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "NH2",
+              "altloc": "B",
+              "occupancy": 0.49
+            }
+          ]
+        },
+        {
+          "author_number": 191,
+          "insertion": " ",
+          "polymer_position": 193,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.7
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.3
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.7
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.3
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.7
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.3
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.7
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.3
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.7
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.3
+            },
+            {
+              "atom": "OG",
+              "altloc": "A",
+              "occupancy": 0.7
+            },
+            {
+              "atom": "OG",
+              "altloc": "B",
+              "occupancy": 0.3
+            }
+          ]
+        }
+      ],
+      "backbone_incomplete": [],
+      "nonstandard": []
+    },
+    "B": {
+      "observed": 194,
+      "missing": [
+        {
+          "polymer_position": 1,
+          "aa": "G"
+        },
+        {
+          "polymer_position": 2,
+          "aa": "S"
+        }
+      ],
+      "alternate_conformations": [
+        {
+          "author_number": 5,
+          "insertion": " ",
+          "polymer_position": 7,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CD1",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CD1",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CD2",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CD2",
+              "altloc": "B",
+              "occupancy": 0.5
+            }
+          ]
+        },
+        {
+          "author_number": 22,
+          "insertion": " ",
+          "polymer_position": 24,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "OE2",
+              "altloc": "A",
+              "occupancy": 0.53
+            },
+            {
+              "atom": "OE2",
+              "altloc": "B",
+              "occupancy": 0.47
+            }
+          ]
+        },
+        {
+          "author_number": 29,
+          "insertion": " ",
+          "polymer_position": 31,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OD1",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OD1",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OD2",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OD2",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 34,
+          "insertion": " ",
+          "polymer_position": 36,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OG1",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OG1",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG2",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG2",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 39,
+          "insertion": " ",
+          "polymer_position": 41,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "CE",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CE",
+              "altloc": "B",
+              "occupancy": 0.47
+            },
+            {
+              "atom": "NZ",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "NZ",
+              "altloc": "B",
+              "occupancy": 0.47
+            }
+          ]
+        },
+        {
+          "author_number": 48,
+          "insertion": " ",
+          "polymer_position": 50,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.36
+            },
+            {
+              "atom": "OE2",
+              "altloc": "A",
+              "occupancy": 0.64
+            },
+            {
+              "atom": "OE2",
+              "altloc": "B",
+              "occupancy": 0.36
+            }
+          ]
+        },
+        {
+          "author_number": 71,
+          "insertion": " ",
+          "polymer_position": 73,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.49
+            },
+            {
+              "atom": "OE2",
+              "altloc": "A",
+              "occupancy": 0.51
+            },
+            {
+              "atom": "OE2",
+              "altloc": "B",
+              "occupancy": 0.49
+            }
+          ]
+        },
+        {
+          "author_number": 72,
+          "insertion": " ",
+          "polymer_position": 74,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OD1",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OD1",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OD2",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OD2",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 130,
+          "insertion": " ",
+          "polymer_position": 132,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.57
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.43
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.57
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.43
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.57
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.43
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.57
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.43
+            },
+            {
+              "atom": "NE",
+              "altloc": "A",
+              "occupancy": 0.57
+            },
+            {
+              "atom": "NE",
+              "altloc": "B",
+              "occupancy": 0.43
+            },
+            {
+              "atom": "CZ",
+              "altloc": "A",
+              "occupancy": 0.57
+            },
+            {
+              "atom": "CZ",
+              "altloc": "B",
+              "occupancy": 0.43
+            },
+            {
+              "atom": "NH1",
+              "altloc": "A",
+              "occupancy": 0.57
+            },
+            {
+              "atom": "NH1",
+              "altloc": "B",
+              "occupancy": 0.43
+            },
+            {
+              "atom": "NH2",
+              "altloc": "A",
+              "occupancy": 0.57
+            },
+            {
+              "atom": "NH2",
+              "altloc": "B",
+              "occupancy": 0.43
+            }
+          ]
+        },
+        {
+          "author_number": 133,
+          "insertion": " ",
+          "polymer_position": 135,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.56
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.44
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.56
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.44
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.56
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.44
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.56
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.44
+            },
+            {
+              "atom": "NE",
+              "altloc": "A",
+              "occupancy": 0.56
+            },
+            {
+              "atom": "NE",
+              "altloc": "B",
+              "occupancy": 0.44
+            },
+            {
+              "atom": "CZ",
+              "altloc": "A",
+              "occupancy": 0.56
+            },
+            {
+              "atom": "CZ",
+              "altloc": "B",
+              "occupancy": 0.44
+            },
+            {
+              "atom": "NH1",
+              "altloc": "A",
+              "occupancy": 0.56
+            },
+            {
+              "atom": "NH1",
+              "altloc": "B",
+              "occupancy": 0.44
+            },
+            {
+              "atom": "NH2",
+              "altloc": "A",
+              "occupancy": 0.56
+            },
+            {
+              "atom": "NH2",
+              "altloc": "B",
+              "occupancy": 0.44
+            }
+          ]
+        },
+        {
+          "author_number": 144,
+          "insertion": " ",
+          "polymer_position": 146,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "NE",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "NE",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CZ",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CZ",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "NH1",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "NH1",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "NH2",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "NH2",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 147,
+          "insertion": " ",
+          "polymer_position": 149,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.54
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.46
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.54
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.46
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.54
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.46
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.54
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.46
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.54
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.46
+            },
+            {
+              "atom": "NE2",
+              "altloc": "A",
+              "occupancy": 0.54
+            },
+            {
+              "atom": "NE2",
+              "altloc": "B",
+              "occupancy": 0.46
+            }
+          ]
+        },
+        {
+          "author_number": 156,
+          "insertion": " ",
+          "polymer_position": 158,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.48
+            },
+            {
+              "atom": "NE2",
+              "altloc": "A",
+              "occupancy": 0.52
+            },
+            {
+              "atom": "NE2",
+              "altloc": "B",
+              "occupancy": 0.48
+            }
+          ]
+        },
+        {
+          "author_number": 158,
+          "insertion": " ",
+          "polymer_position": 160,
+          "atoms": [
+            {
+              "atom": "N",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "N",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "C",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "C",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "O",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "O",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "OD1",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "OD1",
+              "altloc": "B",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "OD2",
+              "altloc": "A",
+              "occupancy": 0.5
+            },
+            {
+              "atom": "OD2",
+              "altloc": "B",
+              "occupancy": 0.5
+            }
+          ]
+        },
+        {
+          "author_number": 161,
+          "insertion": " ",
+          "polymer_position": 163,
+          "atoms": [
+            {
+              "atom": "CA",
+              "altloc": "A",
+              "occupancy": 0.62
+            },
+            {
+              "atom": "CA",
+              "altloc": "B",
+              "occupancy": 0.38
+            },
+            {
+              "atom": "CB",
+              "altloc": "A",
+              "occupancy": 0.62
+            },
+            {
+              "atom": "CB",
+              "altloc": "B",
+              "occupancy": 0.38
+            },
+            {
+              "atom": "CG",
+              "altloc": "A",
+              "occupancy": 0.62
+            },
+            {
+              "atom": "CG",
+              "altloc": "B",
+              "occupancy": 0.38
+            },
+            {
+              "atom": "CD",
+              "altloc": "A",
+              "occupancy": 0.62
+            },
+            {
+              "atom": "CD",
+              "altloc": "B",
+              "occupancy": 0.38
+            },
+            {
+              "atom": "OE1",
+              "altloc": "A",
+              "occupancy": 0.62
+            },
+            {
+              "atom": "OE1",
+              "altloc": "B",
+              "occupancy": 0.38
+            },
+            {
+              "atom": "OE2",
+              "altloc": "A",
+              "occupancy": 0.62
+            },
+            {
+              "atom": "OE2",
+              "altloc": "B",
+              "occupancy": 0.38
+            }
+          ]
+        }
+      ],
+      "backbone_incomplete": [],
+      "nonstandard": []
+    }
+  },
+  "water_records_removed": 648,
+  "protein_atom_records": 3257,
+  "coordinate_rmsd": 0.0,
+  "contacts": [
+    {
+      "cutoff": 4,
+      "atom_pairs": 155,
+      "residue_pairs": 43,
+      "preserved": true
+    },
+    {
+      "cutoff": 4.5,
+      "atom_pairs": 385,
+      "residue_pairs": 60,
+      "preserved": true
+    },
+    {
+      "cutoff": 5,
+      "atom_pairs": 681,
+      "residue_pairs": 72,
+      "preserved": true
+    }
+  ],
+  "modres_records": [],
+  "source_sha256": "654d979d66264d785426bf32d52b8384c6cdfdc6f706258b82bdb1d8e667d902",
+  "prepared_sha256": "2d1ee1b88042580ff460511b275d9765df500e3205526077ab267a478a0cf81e",
+  "limitations": [
+    "Alternate conformations retained; contacts include all deposited alternate heavy atoms, not a single conformer.",
+    "No missing residues reconstructed.",
+    "No modelling or Galaxy upload."
+  ]
+}

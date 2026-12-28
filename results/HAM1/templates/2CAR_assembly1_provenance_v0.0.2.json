@@ -1,0 +1,11 @@
+{
+  "artifact_id": 18020197065,
+  "run_id": 52220419309,
+  "job_id": 161484775054,
+  "source_commit": "64d555ba2adb1ba1a7a0fa112b017a1a63c5ee7e",
+  "archive_sha256": "cdce48c9f2e3172b74d9fb483c458934e16562af046fb01e0ecd2bfb414fc1c0",
+  "files": {
+    "2CAR_assembly1_prepared_v0.0.2.pdb": "2d1ee1b88042580ff460511b275d9765df500e3205526077ab267a478a0cf81e",
+    "2CAR_assembly1_QC_v0.0.2.json": "6e008491e63e670e51962bb54fcef8b3a0ad2afdefb4cdc2a75cf1b529149e82"
+  }
+}
