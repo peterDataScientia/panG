@@ -1,0 +1,8227 @@
+{
+  "source_run": 52217523356,
+  "source_job": 161475507524,
+  "artifact_id": 18019346265,
+  "summary": {
+    "numbering_records": 2674,
+    "optimal_alignments": 64,
+    "contact_records": 49,
+    "discriminatory_records": 96,
+    "unique_candidates": 48,
+    "stable": 41,
+    "unstable": 7
+  },
+  "limitations": [
+    "Log-derived records; full numbering and all optimal alignment maps remain in original artifact.",
+    "Candidate discovery uses primary alignment; stability tested across sampled alternatives.",
+    "Functional annotations are not experimental validation of viral HAM1."
+  ],
+  "CONTACT": [
+    {
+      "pdb": "2CAR",
+      "assembly": "1",
+      "feature": "interface",
+      "cutoff": 4,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        57,
+        82,
+        83,
+        85,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 20,
+      "atom_pairs": 155,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2CAR",
+      "assembly": "1",
+      "feature": "interface",
+      "cutoff": 4.5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        53,
+        54,
+        57,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 26,
+      "atom_pairs": 383,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2CAR",
+      "assembly": "1",
+      "feature": "interface",
+      "cutoff": 5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        53,
+        54,
+        57,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109,
+        110
+      ],
+      "count": 27,
+      "atom_pairs": 674,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2CAR",
+      "assembly": "1",
+      "feature": "ITT",
+      "cutoff": 4,
+      "sites": [],
+      "count": 0,
+      "ligand_atoms": 0
+    },
+    {
+      "pdb": "2CAR",
+      "assembly": "1",
+      "feature": "ITT",
+      "cutoff": 5,
+      "sites": [],
+      "count": 0,
+      "ligand_atoms": 0
+    },
+    {
+      "pdb": "2CAR",
+      "assembly": "1",
+      "feature": "MG",
+      "cutoff": 3,
+      "sites": [],
+      "count": 0,
+      "ligand_atoms": 0
+    },
+    {
+      "pdb": "2CAR",
+      "assembly": "1",
+      "feature": "MG",
+      "cutoff": 4,
+      "sites": [],
+      "count": 0,
+      "ligand_atoms": 0
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "1",
+      "feature": "interface",
+      "cutoff": 4,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        54,
+        81,
+        82,
+        83,
+        85,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 20,
+      "atom_pairs": 139,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "1",
+      "feature": "interface",
+      "cutoff": 4.5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 24,
+      "atom_pairs": 348,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "1",
+      "feature": "interface",
+      "cutoff": 5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 24,
+      "atom_pairs": 651,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "1",
+      "feature": "ITT",
+      "cutoff": 4,
+      "sites": [
+        16,
+        17,
+        18,
+        21,
+        43,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        174,
+        179,
+        180
+      ],
+      "count": 20,
+      "ligand_atoms": 62
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "1",
+      "feature": "ITT",
+      "cutoff": 5,
+      "sites": [
+        15,
+        16,
+        17,
+        18,
+        21,
+        24,
+        42,
+        43,
+        44,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        166,
+        174,
+        179,
+        180
+      ],
+      "count": 25,
+      "ligand_atoms": 62
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "1",
+      "feature": "MG",
+      "cutoff": 3,
+      "sites": [
+        46
+      ],
+      "count": 1,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "1",
+      "feature": "MG",
+      "cutoff": 4,
+      "sites": [
+        46,
+        58
+      ],
+      "count": 2,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "2",
+      "feature": "interface",
+      "cutoff": 4,
+      "sites": [
+        46,
+        47,
+        48,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 21,
+      "atom_pairs": 141,
+      "independent_match": true,
+      "jaccard": 0.8636363636363636
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "2",
+      "feature": "interface",
+      "cutoff": 4.5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 23,
+      "atom_pairs": 359,
+      "independent_match": true,
+      "jaccard": 0.9583333333333334
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "2",
+      "feature": "interface",
+      "cutoff": 5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 24,
+      "atom_pairs": 674,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "2",
+      "feature": "ITT",
+      "cutoff": 4,
+      "sites": [
+        16,
+        17,
+        18,
+        21,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        174,
+        179,
+        180
+      ],
+      "count": 19,
+      "ligand_atoms": 62
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "2",
+      "feature": "ITT",
+      "cutoff": 5,
+      "sites": [
+        15,
+        16,
+        17,
+        18,
+        21,
+        24,
+        42,
+        43,
+        44,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        174,
+        179,
+        180
+      ],
+      "count": 24,
+      "ligand_atoms": 62
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "2",
+      "feature": "MG",
+      "cutoff": 3,
+      "sites": [
+        46
+      ],
+      "count": 1,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "2",
+      "feature": "MG",
+      "cutoff": 4,
+      "sites": [
+        46,
+        58,
+        91
+      ],
+      "count": 3,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "3",
+      "feature": "interface",
+      "cutoff": 4,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        61,
+        82,
+        83,
+        85,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 20,
+      "atom_pairs": 143,
+      "independent_match": true,
+      "jaccard": 0.8181818181818182
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "3",
+      "feature": "interface",
+      "cutoff": 4.5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 24,
+      "atom_pairs": 359,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "3",
+      "feature": "interface",
+      "cutoff": 5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 24,
+      "atom_pairs": 648,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "3",
+      "feature": "ITT",
+      "cutoff": 4,
+      "sites": [
+        16,
+        17,
+        18,
+        21,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        174,
+        179,
+        180
+      ],
+      "count": 19,
+      "ligand_atoms": 62
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "3",
+      "feature": "ITT",
+      "cutoff": 5,
+      "sites": [
+        15,
+        16,
+        17,
+        18,
+        21,
+        24,
+        42,
+        43,
+        44,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        166,
+        174,
+        179,
+        180
+      ],
+      "count": 25,
+      "ligand_atoms": 62
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "3",
+      "feature": "MG",
+      "cutoff": 3,
+      "sites": [
+        46
+      ],
+      "count": 1,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "3",
+      "feature": "MG",
+      "cutoff": 4,
+      "sites": [
+        44,
+        46,
+        91
+      ],
+      "count": 3,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "4",
+      "feature": "interface",
+      "cutoff": 4,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        61,
+        82,
+        83,
+        85,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 20,
+      "atom_pairs": 143,
+      "independent_match": true,
+      "jaccard": 0.8181818181818182
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "4",
+      "feature": "interface",
+      "cutoff": 4.5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 24,
+      "atom_pairs": 359,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "4",
+      "feature": "interface",
+      "cutoff": 5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 24,
+      "atom_pairs": 648,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "4",
+      "feature": "ITT",
+      "cutoff": 4,
+      "sites": [
+        16,
+        17,
+        18,
+        21,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        174,
+        179,
+        180
+      ],
+      "count": 19,
+      "ligand_atoms": 62
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "4",
+      "feature": "ITT",
+      "cutoff": 5,
+      "sites": [
+        15,
+        16,
+        17,
+        18,
+        21,
+        24,
+        42,
+        43,
+        44,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        166,
+        174,
+        179,
+        180
+      ],
+      "count": 25,
+      "ligand_atoms": 62
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "4",
+      "feature": "MG",
+      "cutoff": 3,
+      "sites": [
+        46
+      ],
+      "count": 1,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "4",
+      "feature": "MG",
+      "cutoff": 4,
+      "sites": [
+        44,
+        46,
+        91
+      ],
+      "count": 3,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "5",
+      "feature": "interface",
+      "cutoff": 4,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        81,
+        82,
+        83,
+        85,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 19,
+      "atom_pairs": 143,
+      "independent_match": true,
+      "jaccard": 0.95
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "5",
+      "feature": "interface",
+      "cutoff": 4.5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 24,
+      "atom_pairs": 343,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "5",
+      "feature": "interface",
+      "cutoff": 5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 25,
+      "atom_pairs": 645,
+      "independent_match": true,
+      "jaccard": 0.96
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "5",
+      "feature": "ITT",
+      "cutoff": 4,
+      "sites": [
+        16,
+        17,
+        18,
+        21,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        151,
+        152,
+        153,
+        154,
+        174,
+        179,
+        180
+      ],
+      "count": 18,
+      "ligand_atoms": 31
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "5",
+      "feature": "ITT",
+      "cutoff": 5,
+      "sites": [
+        15,
+        16,
+        17,
+        18,
+        21,
+        24,
+        42,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        174,
+        179,
+        180
+      ],
+      "count": 22,
+      "ligand_atoms": 31
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "5",
+      "feature": "MG",
+      "cutoff": 3,
+      "sites": [
+        46
+      ],
+      "count": 1,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "5",
+      "feature": "MG",
+      "cutoff": 4,
+      "sites": [
+        46,
+        58,
+        91
+      ],
+      "count": 3,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "6",
+      "feature": "interface",
+      "cutoff": 4,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        81,
+        82,
+        83,
+        85,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 19,
+      "atom_pairs": 143,
+      "independent_match": true,
+      "jaccard": 0.95
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "6",
+      "feature": "interface",
+      "cutoff": 4.5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 24,
+      "atom_pairs": 343,
+      "independent_match": true,
+      "jaccard": 1
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "6",
+      "feature": "interface",
+      "cutoff": 5,
+      "sites": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        54,
+        61,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        101,
+        104,
+        105,
+        107,
+        108,
+        109
+      ],
+      "count": 25,
+      "atom_pairs": 645,
+      "independent_match": true,
+      "jaccard": 0.96
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "6",
+      "feature": "ITT",
+      "cutoff": 4,
+      "sites": [
+        16,
+        17,
+        18,
+        21,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        151,
+        152,
+        153,
+        154,
+        174,
+        179,
+        180
+      ],
+      "count": 18,
+      "ligand_atoms": 31
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "6",
+      "feature": "ITT",
+      "cutoff": 5,
+      "sites": [
+        15,
+        16,
+        17,
+        18,
+        21,
+        24,
+        42,
+        46,
+        58,
+        73,
+        74,
+        75,
+        90,
+        91,
+        94,
+        151,
+        152,
+        153,
+        154,
+        174,
+        179,
+        180
+      ],
+      "count": 22,
+      "ligand_atoms": 31
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "6",
+      "feature": "MG",
+      "cutoff": 3,
+      "sites": [
+        46
+      ],
+      "count": 1,
+      "ligand_atoms": 2
+    },
+    {
+      "pdb": "2J4E",
+      "assembly": "6",
+      "feature": "MG",
+      "cutoff": 4,
+      "sites": [
+        46,
+        58,
+        91
+      ],
+      "count": 3,
+      "ligand_atoms": 2
+    }
+  ],
+  "ALIGN": [
+    {
+      "pdb": "2CAR",
+      "target": "CBSV",
+      "mode": "local",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 204,
+      "mapped": 176,
+      "score": 469.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "CBSV",
+      "mode": "local",
+      "open": -8,
+      "extend": -1,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 204,
+      "mapped": 174,
+      "score": 475
+    },
+    {
+      "pdb": "2CAR",
+      "target": "CBSV",
+      "mode": "local",
+      "open": -12,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 204,
+      "mapped": 176,
+      "score": 465.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "CBSV",
+      "mode": "global",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 18,
+      "end": 215,
+      "mapped": 192,
+      "score": 459
+    },
+    {
+      "pdb": "2CAR",
+      "target": "UCBSV",
+      "mode": "local",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 208,
+      "mapped": 180,
+      "score": 482.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "UCBSV",
+      "mode": "local",
+      "open": -8,
+      "extend": -1,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 208,
+      "mapped": 180,
+      "score": 486
+    },
+    {
+      "pdb": "2CAR",
+      "target": "UCBSV",
+      "mode": "local",
+      "open": -12,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 208,
+      "mapped": 180,
+      "score": 478.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "UCBSV",
+      "mode": "global",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 18,
+      "end": 210,
+      "mapped": 193,
+      "score": 471.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "MES15",
+      "mode": "local",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 1,
+      "end": 189,
+      "mapped": 186,
+      "score": 620.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "MES15",
+      "mode": "local",
+      "open": -8,
+      "extend": -1,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 1,
+      "end": 189,
+      "mapped": 186,
+      "score": 625
+    },
+    {
+      "pdb": "2CAR",
+      "target": "MES15",
+      "mode": "local",
+      "open": -12,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 5,
+      "end": 189,
+      "mapped": 185,
+      "score": 614.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "MES15",
+      "mode": "global",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 1,
+      "end": 194,
+      "mapped": 191,
+      "score": 616.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "MES03",
+      "mode": "local",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 9,
+      "end": 193,
+      "mapped": 185,
+      "score": 607.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "MES03",
+      "mode": "local",
+      "open": -8,
+      "extend": -1,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 8,
+      "end": 193,
+      "mapped": 185,
+      "score": 613
+    },
+    {
+      "pdb": "2CAR",
+      "target": "MES03",
+      "mode": "local",
+      "open": -12,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 9,
+      "end": 193,
+      "mapped": 185,
+      "score": 603.5
+    },
+    {
+      "pdb": "2CAR",
+      "target": "MES03",
+      "mode": "global",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 6,
+      "end": 198,
+      "mapped": 193,
+      "score": 602.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "CBSV",
+      "mode": "local",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 204,
+      "mapped": 176,
+      "score": 469.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "CBSV",
+      "mode": "local",
+      "open": -8,
+      "extend": -1,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 204,
+      "mapped": 174,
+      "score": 475
+    },
+    {
+      "pdb": "2J4E",
+      "target": "CBSV",
+      "mode": "local",
+      "open": -12,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 204,
+      "mapped": 176,
+      "score": 465.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "CBSV",
+      "mode": "global",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 18,
+      "end": 215,
+      "mapped": 192,
+      "score": 459
+    },
+    {
+      "pdb": "2J4E",
+      "target": "UCBSV",
+      "mode": "local",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 208,
+      "mapped": 180,
+      "score": 482.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "UCBSV",
+      "mode": "local",
+      "open": -8,
+      "extend": -1,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 208,
+      "mapped": 180,
+      "score": 486
+    },
+    {
+      "pdb": "2J4E",
+      "target": "UCBSV",
+      "mode": "local",
+      "open": -12,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 29,
+      "end": 208,
+      "mapped": 180,
+      "score": 478.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "UCBSV",
+      "mode": "global",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 18,
+      "end": 210,
+      "mapped": 193,
+      "score": 471.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "MES15",
+      "mode": "local",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 1,
+      "end": 189,
+      "mapped": 186,
+      "score": 620.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "MES15",
+      "mode": "local",
+      "open": -8,
+      "extend": -1,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 1,
+      "end": 189,
+      "mapped": 186,
+      "score": 625
+    },
+    {
+      "pdb": "2J4E",
+      "target": "MES15",
+      "mode": "local",
+      "open": -12,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 5,
+      "end": 189,
+      "mapped": 185,
+      "score": 614.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "MES15",
+      "mode": "global",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 1,
+      "end": 194,
+      "mapped": 191,
+      "score": 616.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "MES03",
+      "mode": "local",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 9,
+      "end": 193,
+      "mapped": 185,
+      "score": 607.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "MES03",
+      "mode": "local",
+      "open": -8,
+      "extend": -1,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 8,
+      "end": 193,
+      "mapped": 185,
+      "score": 613
+    },
+    {
+      "pdb": "2J4E",
+      "target": "MES03",
+      "mode": "local",
+      "open": -12,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 9,
+      "end": 193,
+      "mapped": 185,
+      "score": 603.5
+    },
+    {
+      "pdb": "2J4E",
+      "target": "MES03",
+      "mode": "global",
+      "open": -10,
+      "extend": -0.5,
+      "optimal_index": 0,
+      "truncated": false,
+      "start": 6,
+      "end": 198,
+      "mapped": 193,
+      "score": 602.5
+    }
+  ],
+  "DISCRIM": [
+    {
+      "pdb": "2CAR",
+      "canonical": 20,
+      "reference": "K",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          37,
+          "Q"
+        ],
+        "UCBSV": [
+          37,
+          "G"
+        ],
+        "MES15": [
+          21,
+          "K"
+        ],
+        "MES03": [
+          25,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            37,
+            "Q"
+          ]
+        ],
+        "UCBSV": [
+          [
+            37,
+            "G"
+          ]
+        ],
+        "MES15": [
+          [
+            21,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            25,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 23,
+      "reference": "E",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          40,
+          "K"
+        ],
+        "UCBSV": [
+          40,
+          "A"
+        ],
+        "MES15": [
+          24,
+          "E"
+        ],
+        "MES03": [
+          28,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            40,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            40,
+            "A"
+          ]
+        ],
+        "MES15": [
+          [
+            24,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            28,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 26,
+      "reference": "V",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          43,
+          "K"
+        ],
+        "UCBSV": [
+          43,
+          "K"
+        ],
+        "MES15": [
+          27,
+          "R"
+        ],
+        "MES03": [
+          31,
+          "R"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            43,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            43,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            27,
+            "R"
+          ]
+        ],
+        "MES03": [
+          [
+            31,
+            "R"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 27,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          44,
+          "Q"
+        ],
+        "UCBSV": [
+          44,
+          "S"
+        ],
+        "MES15": [
+          28,
+          "A"
+        ],
+        "MES03": [
+          32,
+          "A"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            44,
+            "Q"
+          ]
+        ],
+        "UCBSV": [
+          [
+            44,
+            "S"
+          ]
+        ],
+        "MES15": [
+          [
+            28,
+            "A"
+          ]
+        ],
+        "MES03": [
+          [
+            32,
+            "A"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 29,
+      "reference": "L",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          46,
+          "F"
+        ],
+        "UCBSV": [
+          46,
+          "L"
+        ],
+        "MES15": [
+          30,
+          "I"
+        ],
+        "MES03": [
+          34,
+          "V"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            46,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            46,
+            "L"
+          ]
+        ],
+        "MES15": [
+          [
+            30,
+            "I"
+          ]
+        ],
+        "MES03": [
+          [
+            34,
+            "V"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": false
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 37,
+      "reference": "L",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          52,
+          "I"
+        ],
+        "UCBSV": [
+          52,
+          "V"
+        ],
+        "MES15": [
+          36,
+          "L"
+        ],
+        "MES03": [
+          40,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            52,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            52,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            36,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            40,
+            "L"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 38,
+      "reference": "V",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          53,
+          "I"
+        ],
+        "UCBSV": [
+          53,
+          "I"
+        ],
+        "MES15": [
+          37,
+          "R"
+        ],
+        "MES03": [
+          41,
+          "R"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            53,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            53,
+            "I"
+          ]
+        ],
+        "MES15": [
+          [
+            37,
+            "R"
+          ]
+        ],
+        "MES03": [
+          [
+            41,
+            "R"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 40,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          55,
+          "R"
+        ],
+        "UCBSV": [
+          55,
+          "K"
+        ],
+        "MES15": [
+          39,
+          "L"
+        ],
+        "MES03": [
+          43,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            55,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            55,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            39,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            43,
+            "L"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 47,
+      "reference": "Y",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          62,
+          "P"
+        ],
+        "UCBSV": [
+          62,
+          "V"
+        ],
+        "MES15": [
+          46,
+          "L"
+        ],
+        "MES03": [
+          50,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            62,
+            "P"
+          ]
+        ],
+        "UCBSV": [
+          [
+            62,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            46,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            50,
+            "L"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 50,
+      "reference": "E",
+      "features": [
+        "interface_1_4.5",
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          65,
+          "T"
+        ],
+        "UCBSV": [
+          65,
+          "T"
+        ],
+        "MES15": [
+          49,
+          "E"
+        ],
+        "MES03": [
+          53,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            65,
+            "T"
+          ]
+        ],
+        "UCBSV": [
+          [
+            65,
+            "T"
+          ]
+        ],
+        "MES15": [
+          [
+            49,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            53,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 53,
+      "reference": "E",
+      "features": [
+        "interface_1_4.5",
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          68,
+          "E"
+        ],
+        "UCBSV": [
+          68,
+          "E"
+        ],
+        "MES15": [
+          52,
+          "D"
+        ],
+        "MES03": [
+          56,
+          "V"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            68,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            68,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            52,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            56,
+            "V"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": false
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 55,
+      "reference": "S",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          70,
+          "I"
+        ],
+        "UCBSV": [
+          70,
+          "V"
+        ],
+        "MES15": [
+          54,
+          "S"
+        ],
+        "MES03": [
+          58,
+          "S"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            70,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            70,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            54,
+            "S"
+          ]
+        ],
+        "MES03": [
+          [
+            58,
+            "S"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 65,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          80,
+          "L"
+        ],
+        "UCBSV": [
+          80,
+          "M"
+        ],
+        "MES15": [
+          64,
+          "K"
+        ],
+        "MES03": [
+          68,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            80,
+            "L"
+          ]
+        ],
+        "UCBSV": [
+          [
+            80,
+            "M"
+          ]
+        ],
+        "MES15": [
+          [
+            64,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            68,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 67,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          82,
+          "G"
+        ],
+        "UCBSV": [
+          82,
+          "N"
+        ],
+        "MES15": [
+          66,
+          "K"
+        ],
+        "MES03": [
+          70,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            82,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            82,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            66,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            70,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": false
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 79,
+      "reference": "F",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          94,
+          "F"
+        ],
+        "UCBSV": [
+          94,
+          "F"
+        ],
+        "MES15": [
+          78,
+          "Y"
+        ],
+        "MES03": [
+          82,
+          "Y"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            94,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            94,
+            "F"
+          ]
+        ],
+        "MES15": [
+          [
+            78,
+            "Y"
+          ]
+        ],
+        "MES03": [
+          [
+            82,
+            "Y"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 83,
+      "reference": "G",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          98,
+          "N"
+        ],
+        "UCBSV": [
+          98,
+          "N"
+        ],
+        "MES15": [
+          82,
+          "K"
+        ],
+        "MES03": [
+          86,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            98,
+            "N"
+          ]
+        ],
+        "UCBSV": [
+          [
+            98,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            82,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            86,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 90,
+      "reference": "I",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          105,
+          "I"
+        ],
+        "UCBSV": [
+          105,
+          "I"
+        ],
+        "MES15": [
+          89,
+          "V"
+        ],
+        "MES03": [
+          93,
+          "V"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            105,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            105,
+            "I"
+          ]
+        ],
+        "MES15": [
+          [
+            89,
+            "V"
+          ]
+        ],
+        "MES03": [
+          [
+            93,
+            "V"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 93,
+      "reference": "F",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          108,
+          "F"
+        ],
+        "UCBSV": [
+          108,
+          "F"
+        ],
+        "MES15": [
+          92,
+          "H"
+        ],
+        "MES03": [
+          96,
+          "H"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            108,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            108,
+            "F"
+          ]
+        ],
+        "MES15": [
+          [
+            92,
+            "H"
+          ]
+        ],
+        "MES03": [
+          [
+            96,
+            "H"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 95,
+      "reference": "E",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          110,
+          "E"
+        ],
+        "UCBSV": [
+          110,
+          "K"
+        ],
+        "MES15": [
+          94,
+          "D"
+        ],
+        "MES03": [
+          98,
+          "D"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            110,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            110,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            94,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            98,
+            "D"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 96,
+      "reference": "K",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          111,
+          "G"
+        ],
+        "UCBSV": [
+          111,
+          "E"
+        ],
+        "MES15": [
+          95,
+          "K"
+        ],
+        "MES03": [
+          99,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            111,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            111,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            95,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            99,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 97,
+      "reference": "L",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          112,
+          "I"
+        ],
+        "UCBSV": [
+          112,
+          "L"
+        ],
+        "MES15": [
+          96,
+          "T"
+        ],
+        "MES03": [
+          100,
+          "T"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            112,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            112,
+            "L"
+          ]
+        ],
+        "MES15": [
+          [
+            96,
+            "T"
+          ]
+        ],
+        "MES03": [
+          [
+            100,
+            "T"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 103,
+      "reference": "H",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          118,
+          "Y"
+        ],
+        "UCBSV": [
+          118,
+          "V"
+        ],
+        "MES15": [
+          102,
+          "N"
+        ],
+        "MES03": [
+          106,
+          "N"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            118,
+            "Y"
+          ]
+        ],
+        "UCBSV": [
+          [
+            118,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            102,
+            "N"
+          ]
+        ],
+        "MES03": [
+          [
+            106,
+            "N"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 104,
+      "reference": "Q",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          119,
+          "K"
+        ],
+        "UCBSV": [
+          119,
+          "R"
+        ],
+        "MES15": [
+          103,
+          "N"
+        ],
+        "MES03": [
+          107,
+          "N"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            119,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            119,
+            "R"
+          ]
+        ],
+        "MES15": [
+          [
+            103,
+            "N"
+          ]
+        ],
+        "MES03": [
+          [
+            107,
+            "N"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 107,
+      "reference": "A",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          122,
+          "E"
+        ],
+        "UCBSV": [
+          122,
+          "S"
+        ],
+        "MES15": [
+          106,
+          "A"
+        ],
+        "MES03": [
+          110,
+          "A"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            122,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            122,
+            "S"
+          ]
+        ],
+        "MES15": [
+          [
+            106,
+            "A"
+          ]
+        ],
+        "MES03": [
+          [
+            110,
+            "A"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 110,
+      "reference": "E",
+      "features": [
+        "interface_1_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          125,
+          "Q"
+        ],
+        "UCBSV": [
+          125,
+          "G"
+        ],
+        "MES15": [
+          109,
+          "E"
+        ],
+        "MES03": [
+          113,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            125,
+            "Q"
+          ]
+        ],
+        "UCBSV": [
+          [
+            125,
+            "G"
+          ]
+        ],
+        "MES15": [
+          [
+            109,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            113,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 121,
+      "reference": "A",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          136,
+          "A"
+        ],
+        "UCBSV": [
+          136,
+          "A"
+        ],
+        "MES15": [
+          120,
+          "S"
+        ],
+        "MES03": [
+          124,
+          "S"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            136,
+            "A"
+          ]
+        ],
+        "UCBSV": [
+          [
+            136,
+            "A"
+          ]
+        ],
+        "MES15": [
+          [
+            120,
+            "S"
+          ]
+        ],
+        "MES03": [
+          [
+            124,
+            "S"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 123,
+      "reference": "S",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          138,
+          "M"
+        ],
+        "UCBSV": [
+          138,
+          "V"
+        ],
+        "MES15": [
+          122,
+          "A"
+        ],
+        "MES03": [
+          126,
+          "A"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            138,
+            "M"
+          ],
+          [
+            140,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            138,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            122,
+            "A"
+          ]
+        ],
+        "MES03": [
+          [
+            126,
+            "A"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 124,
+      "reference": "T",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          139,
+          "N"
+        ],
+        "UCBSV": [
+          139,
+          "H"
+        ],
+        "MES15": [
+          123,
+          "L"
+        ],
+        "MES03": [
+          127,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            139,
+            "N"
+          ],
+          [
+            141,
+            "V"
+          ]
+        ],
+        "UCBSV": [
+          [
+            139,
+            "H"
+          ]
+        ],
+        "MES15": [
+          [
+            123,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            127,
+            "L"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 125,
+      "reference": "G",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          140,
+          "K"
+        ],
+        "UCBSV": [
+          140,
+          "N"
+        ],
+        "MES15": [
+          124,
+          "D"
+        ],
+        "MES03": [
+          128,
+          "D"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            140,
+            "K"
+          ],
+          [
+            142,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            140,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            124,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            128,
+            "D"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 126,
+      "reference": "D",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          141,
+          "V"
+        ],
+        "UCBSV": [
+          141,
+          "E"
+        ],
+        "MES15": [
+          125,
+          "A"
+        ],
+        "MES03": [
+          129,
+          "A"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            141,
+            "V"
+          ],
+          [
+            143,
+            "D"
+          ]
+        ],
+        "UCBSV": [
+          [
+            141,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            125,
+            "A"
+          ]
+        ],
+        "MES03": [
+          [
+            129,
+            "A"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 127,
+      "reference": "P",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          142,
+          "G"
+        ],
+        "UCBSV": [
+          142,
+          "L"
+        ],
+        "MES15": [
+          126,
+          "E"
+        ],
+        "MES03": [
+          130,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            0,
+            "-"
+          ],
+          [
+            142,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            142,
+            "L"
+          ]
+        ],
+        "MES15": [
+          [
+            126,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            130,
+            "E"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 129,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          144,
+          "D"
+        ],
+        "UCBSV": [
+          144,
+          "D"
+        ],
+        "MES15": [
+          128,
+          "E"
+        ],
+        "MES03": [
+          132,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            144,
+            "D"
+          ]
+        ],
+        "UCBSV": [
+          [
+            144,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            128,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            132,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 133,
+      "reference": "L",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          147,
+          "I"
+        ],
+        "UCBSV": [
+          147,
+          "V"
+        ],
+        "MES15": [
+          131,
+          "T"
+        ],
+        "MES03": [
+          135,
+          "T"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            147,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            147,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            0,
+            "-"
+          ],
+          [
+            131,
+            "T"
+          ]
+        ],
+        "MES03": [
+          [
+            0,
+            "-"
+          ],
+          [
+            135,
+            "T"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 135,
+      "reference": "R",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          149,
+          "K"
+        ],
+        "UCBSV": [
+          149,
+          "K"
+        ],
+        "MES15": [
+          133,
+          "L"
+        ],
+        "MES03": [
+          137,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            149,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            149,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            133,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            137,
+            "L"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 137,
+      "reference": "R",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          151,
+          "V"
+        ],
+        "UCBSV": [
+          151,
+          "V"
+        ],
+        "MES15": [
+          135,
+          "K"
+        ],
+        "MES03": [
+          139,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            151,
+            "V"
+          ]
+        ],
+        "UCBSV": [
+          [
+            151,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            135,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            139,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 138,
+      "reference": "T",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          152,
+          "L"
+        ],
+        "UCBSV": [
+          152,
+          "V"
+        ],
+        "MES15": [
+          136,
+          "T"
+        ],
+        "MES03": [
+          140,
+          "T"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            152,
+            "L"
+          ]
+        ],
+        "UCBSV": [
+          [
+            152,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            136,
+            "T"
+          ]
+        ],
+        "MES03": [
+          [
+            140,
+            "T"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 139,
+      "reference": "S",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          153,
+          "R"
+        ],
+        "UCBSV": [
+          153,
+          "N"
+        ],
+        "MES15": [
+          137,
+          "M"
+        ],
+        "MES03": [
+          141,
+          "M"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            153,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            153,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            137,
+            "M"
+          ]
+        ],
+        "MES03": [
+          [
+            141,
+            "M"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 141,
+      "reference": "R",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          155,
+          "E"
+        ],
+        "UCBSV": [
+          155,
+          "E"
+        ],
+        "MES15": [
+          139,
+          "K"
+        ],
+        "MES03": [
+          143,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            155,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            155,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            139,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            143,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 149,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          163,
+          "N"
+        ],
+        "UCBSV": [
+          163,
+          "N"
+        ],
+        "MES15": [
+          147,
+          "K"
+        ],
+        "MES03": [
+          151,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            163,
+            "N"
+          ]
+        ],
+        "UCBSV": [
+          [
+            163,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            147,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            151,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 150,
+      "reference": "D",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          164,
+          "S"
+        ],
+        "UCBSV": [
+          164,
+          "G"
+        ],
+        "MES15": [
+          148,
+          "D"
+        ],
+        "MES03": [
+          152,
+          "D"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            164,
+            "S"
+          ]
+        ],
+        "UCBSV": [
+          [
+            164,
+            "G"
+          ]
+        ],
+        "MES15": [
+          [
+            148,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            152,
+            "D"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 162,
+      "reference": "Y",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          176,
+          "W"
+        ],
+        "UCBSV": [
+          176,
+          "C"
+        ],
+        "MES15": [
+          160,
+          "Y"
+        ],
+        "MES03": [
+          164,
+          "Y"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            176,
+            "W"
+          ]
+        ],
+        "UCBSV": [
+          [
+            176,
+            "C"
+          ]
+        ],
+        "MES15": [
+          [
+            160,
+            "Y"
+          ]
+        ],
+        "MES03": [
+          [
+            164,
+            "Y"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 163,
+      "reference": "E",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          177,
+          "R"
+        ],
+        "UCBSV": [
+          177,
+          "D"
+        ],
+        "MES15": [
+          161,
+          "E"
+        ],
+        "MES03": [
+          165,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            177,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            177,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            161,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            165,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 164,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          178,
+          "R"
+        ],
+        "UCBSV": [
+          178,
+          "C"
+        ],
+        "MES15": [
+          162,
+          "Q"
+        ],
+        "MES03": [
+          166,
+          "Q"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            178,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            178,
+            "C"
+          ]
+        ],
+        "MES15": [
+          [
+            162,
+            "Q"
+          ]
+        ],
+        "MES03": [
+          [
+            166,
+            "Q"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 170,
+      "reference": "P",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          184,
+          "M"
+        ],
+        "UCBSV": [
+          184,
+          "S"
+        ],
+        "MES15": [
+          168,
+          "P"
+        ],
+        "MES03": [
+          172,
+          "P"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            184,
+            "M"
+          ]
+        ],
+        "UCBSV": [
+          [
+            184,
+            "S"
+          ]
+        ],
+        "MES15": [
+          [
+            168,
+            "P"
+          ]
+        ],
+        "MES03": [
+          [
+            172,
+            "P"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 171,
+      "reference": "K",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          185,
+          "T"
+        ],
+        "UCBSV": [
+          185,
+          "S"
+        ],
+        "MES15": [
+          169,
+          "K"
+        ],
+        "MES03": [
+          173,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            185,
+            "T"
+          ]
+        ],
+        "UCBSV": [
+          [
+            185,
+            "S"
+          ]
+        ],
+        "MES15": [
+          [
+            169,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            173,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 176,
+      "reference": "A",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          190,
+          "M"
+        ],
+        "UCBSV": [
+          190,
+          "D"
+        ],
+        "MES15": [
+          174,
+          "K"
+        ],
+        "MES03": [
+          178,
+          "T"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            190,
+            "M"
+          ]
+        ],
+        "UCBSV": [
+          [
+            190,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            174,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            178,
+            "T"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": false
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 181,
+      "reference": "F",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          195,
+          "F"
+        ],
+        "UCBSV": [
+          195,
+          "R"
+        ],
+        "MES15": [
+          179,
+          "Y"
+        ],
+        "MES03": [
+          183,
+          "Y"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            195,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            195,
+            "R"
+          ]
+        ],
+        "MES15": [
+          [
+            179,
+            "Y"
+          ]
+        ],
+        "MES03": [
+          [
+            183,
+            "Y"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 185,
+      "reference": "L",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          199,
+          "S"
+        ],
+        "UCBSV": [
+          199,
+          "E"
+        ],
+        "MES15": [
+          183,
+          "L"
+        ],
+        "MES03": [
+          187,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            199,
+            "S"
+          ],
+          [
+            205,
+            "L"
+          ]
+        ],
+        "UCBSV": [
+          [
+            199,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            183,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            187,
+            "L"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 20,
+      "reference": "K",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          37,
+          "Q"
+        ],
+        "UCBSV": [
+          37,
+          "G"
+        ],
+        "MES15": [
+          21,
+          "K"
+        ],
+        "MES03": [
+          25,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            37,
+            "Q"
+          ]
+        ],
+        "UCBSV": [
+          [
+            37,
+            "G"
+          ]
+        ],
+        "MES15": [
+          [
+            21,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            25,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 23,
+      "reference": "E",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          40,
+          "K"
+        ],
+        "UCBSV": [
+          40,
+          "A"
+        ],
+        "MES15": [
+          24,
+          "E"
+        ],
+        "MES03": [
+          28,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            40,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            40,
+            "A"
+          ]
+        ],
+        "MES15": [
+          [
+            24,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            28,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 26,
+      "reference": "V",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          43,
+          "K"
+        ],
+        "UCBSV": [
+          43,
+          "K"
+        ],
+        "MES15": [
+          27,
+          "R"
+        ],
+        "MES03": [
+          31,
+          "R"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            43,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            43,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            27,
+            "R"
+          ]
+        ],
+        "MES03": [
+          [
+            31,
+            "R"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 27,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          44,
+          "Q"
+        ],
+        "UCBSV": [
+          44,
+          "S"
+        ],
+        "MES15": [
+          28,
+          "A"
+        ],
+        "MES03": [
+          32,
+          "A"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            44,
+            "Q"
+          ]
+        ],
+        "UCBSV": [
+          [
+            44,
+            "S"
+          ]
+        ],
+        "MES15": [
+          [
+            28,
+            "A"
+          ]
+        ],
+        "MES03": [
+          [
+            32,
+            "A"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 29,
+      "reference": "L",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          46,
+          "F"
+        ],
+        "UCBSV": [
+          46,
+          "L"
+        ],
+        "MES15": [
+          30,
+          "I"
+        ],
+        "MES03": [
+          34,
+          "V"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            46,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            46,
+            "L"
+          ]
+        ],
+        "MES15": [
+          [
+            30,
+            "I"
+          ]
+        ],
+        "MES03": [
+          [
+            34,
+            "V"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": false
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 37,
+      "reference": "L",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          52,
+          "I"
+        ],
+        "UCBSV": [
+          52,
+          "V"
+        ],
+        "MES15": [
+          36,
+          "L"
+        ],
+        "MES03": [
+          40,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            52,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            52,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            36,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            40,
+            "L"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 38,
+      "reference": "V",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          53,
+          "I"
+        ],
+        "UCBSV": [
+          53,
+          "I"
+        ],
+        "MES15": [
+          37,
+          "R"
+        ],
+        "MES03": [
+          41,
+          "R"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            53,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            53,
+            "I"
+          ]
+        ],
+        "MES15": [
+          [
+            37,
+            "R"
+          ]
+        ],
+        "MES03": [
+          [
+            41,
+            "R"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 40,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          55,
+          "R"
+        ],
+        "UCBSV": [
+          55,
+          "K"
+        ],
+        "MES15": [
+          39,
+          "L"
+        ],
+        "MES03": [
+          43,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            55,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            55,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            39,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            43,
+            "L"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 47,
+      "reference": "Y",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0",
+        "interface_2_4.0",
+        "interface_2_4.5",
+        "interface_2_5.0",
+        "interface_3_4.0",
+        "interface_3_4.5",
+        "interface_3_5.0",
+        "interface_4_4.0",
+        "interface_4_4.5",
+        "interface_4_5.0",
+        "interface_5_4.0",
+        "interface_5_4.5",
+        "interface_5_5.0",
+        "interface_6_4.0",
+        "interface_6_4.5",
+        "interface_6_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          62,
+          "P"
+        ],
+        "UCBSV": [
+          62,
+          "V"
+        ],
+        "MES15": [
+          46,
+          "L"
+        ],
+        "MES03": [
+          50,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            62,
+            "P"
+          ]
+        ],
+        "UCBSV": [
+          [
+            62,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            46,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            50,
+            "L"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 50,
+      "reference": "E",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          65,
+          "T"
+        ],
+        "UCBSV": [
+          65,
+          "T"
+        ],
+        "MES15": [
+          49,
+          "E"
+        ],
+        "MES03": [
+          53,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            65,
+            "T"
+          ]
+        ],
+        "UCBSV": [
+          [
+            65,
+            "T"
+          ]
+        ],
+        "MES15": [
+          [
+            49,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            53,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 53,
+      "reference": "E",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          68,
+          "E"
+        ],
+        "UCBSV": [
+          68,
+          "E"
+        ],
+        "MES15": [
+          52,
+          "D"
+        ],
+        "MES03": [
+          56,
+          "V"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            68,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            68,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            52,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            56,
+            "V"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": false
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 55,
+      "reference": "S",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          70,
+          "I"
+        ],
+        "UCBSV": [
+          70,
+          "V"
+        ],
+        "MES15": [
+          54,
+          "S"
+        ],
+        "MES03": [
+          58,
+          "S"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            70,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            70,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            54,
+            "S"
+          ]
+        ],
+        "MES03": [
+          [
+            58,
+            "S"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 65,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          80,
+          "L"
+        ],
+        "UCBSV": [
+          80,
+          "M"
+        ],
+        "MES15": [
+          64,
+          "K"
+        ],
+        "MES03": [
+          68,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            80,
+            "L"
+          ]
+        ],
+        "UCBSV": [
+          [
+            80,
+            "M"
+          ]
+        ],
+        "MES15": [
+          [
+            64,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            68,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 67,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          82,
+          "G"
+        ],
+        "UCBSV": [
+          82,
+          "N"
+        ],
+        "MES15": [
+          66,
+          "K"
+        ],
+        "MES03": [
+          70,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            82,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            82,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            66,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            70,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": false
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 79,
+      "reference": "F",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          94,
+          "F"
+        ],
+        "UCBSV": [
+          94,
+          "F"
+        ],
+        "MES15": [
+          78,
+          "Y"
+        ],
+        "MES03": [
+          82,
+          "Y"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            94,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            94,
+            "F"
+          ]
+        ],
+        "MES15": [
+          [
+            78,
+            "Y"
+          ]
+        ],
+        "MES03": [
+          [
+            82,
+            "Y"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 83,
+      "reference": "G",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0",
+        "interface_2_4.0",
+        "interface_2_4.5",
+        "interface_2_5.0",
+        "interface_3_4.0",
+        "interface_3_4.5",
+        "interface_3_5.0",
+        "interface_4_4.0",
+        "interface_4_4.5",
+        "interface_4_5.0",
+        "interface_5_4.0",
+        "interface_5_4.5",
+        "interface_5_5.0",
+        "interface_6_4.0",
+        "interface_6_4.5",
+        "interface_6_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          98,
+          "N"
+        ],
+        "UCBSV": [
+          98,
+          "N"
+        ],
+        "MES15": [
+          82,
+          "K"
+        ],
+        "MES03": [
+          86,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            98,
+            "N"
+          ]
+        ],
+        "UCBSV": [
+          [
+            98,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            82,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            86,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 90,
+      "reference": "I",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          105,
+          "I"
+        ],
+        "UCBSV": [
+          105,
+          "I"
+        ],
+        "MES15": [
+          89,
+          "V"
+        ],
+        "MES03": [
+          93,
+          "V"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            105,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            105,
+            "I"
+          ]
+        ],
+        "MES15": [
+          [
+            89,
+            "V"
+          ]
+        ],
+        "MES03": [
+          [
+            93,
+            "V"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 93,
+      "reference": "F",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0",
+        "interface_2_4.0",
+        "interface_2_4.5",
+        "interface_2_5.0",
+        "interface_3_4.0",
+        "interface_3_4.5",
+        "interface_3_5.0",
+        "interface_4_4.0",
+        "interface_4_4.5",
+        "interface_4_5.0",
+        "interface_5_4.0",
+        "interface_5_4.5",
+        "interface_5_5.0",
+        "interface_6_4.0",
+        "interface_6_4.5",
+        "interface_6_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          108,
+          "F"
+        ],
+        "UCBSV": [
+          108,
+          "F"
+        ],
+        "MES15": [
+          92,
+          "H"
+        ],
+        "MES03": [
+          96,
+          "H"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            108,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            108,
+            "F"
+          ]
+        ],
+        "MES15": [
+          [
+            92,
+            "H"
+          ]
+        ],
+        "MES03": [
+          [
+            96,
+            "H"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 95,
+      "reference": "E",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          110,
+          "E"
+        ],
+        "UCBSV": [
+          110,
+          "K"
+        ],
+        "MES15": [
+          94,
+          "D"
+        ],
+        "MES03": [
+          98,
+          "D"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            110,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            110,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            94,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            98,
+            "D"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 96,
+      "reference": "K",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0",
+        "interface_2_4.0",
+        "interface_2_4.5",
+        "interface_2_5.0",
+        "interface_3_4.0",
+        "interface_3_4.5",
+        "interface_3_5.0",
+        "interface_4_4.0",
+        "interface_4_4.5",
+        "interface_4_5.0",
+        "interface_5_4.0",
+        "interface_5_4.5",
+        "interface_5_5.0",
+        "interface_6_4.0",
+        "interface_6_4.5",
+        "interface_6_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          111,
+          "G"
+        ],
+        "UCBSV": [
+          111,
+          "E"
+        ],
+        "MES15": [
+          95,
+          "K"
+        ],
+        "MES03": [
+          99,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            111,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            111,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            95,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            99,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 97,
+      "reference": "L",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0",
+        "interface_2_4.0",
+        "interface_2_4.5",
+        "interface_2_5.0",
+        "interface_3_4.0",
+        "interface_3_4.5",
+        "interface_3_5.0",
+        "interface_4_4.0",
+        "interface_4_4.5",
+        "interface_4_5.0",
+        "interface_5_4.0",
+        "interface_5_4.5",
+        "interface_5_5.0",
+        "interface_6_4.0",
+        "interface_6_4.5",
+        "interface_6_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          112,
+          "I"
+        ],
+        "UCBSV": [
+          112,
+          "L"
+        ],
+        "MES15": [
+          96,
+          "T"
+        ],
+        "MES03": [
+          100,
+          "T"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            112,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            112,
+            "L"
+          ]
+        ],
+        "MES15": [
+          [
+            96,
+            "T"
+          ]
+        ],
+        "MES03": [
+          [
+            100,
+            "T"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 103,
+      "reference": "H",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          118,
+          "Y"
+        ],
+        "UCBSV": [
+          118,
+          "V"
+        ],
+        "MES15": [
+          102,
+          "N"
+        ],
+        "MES03": [
+          106,
+          "N"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            118,
+            "Y"
+          ]
+        ],
+        "UCBSV": [
+          [
+            118,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            102,
+            "N"
+          ]
+        ],
+        "MES03": [
+          [
+            106,
+            "N"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 104,
+      "reference": "Q",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0",
+        "interface_2_4.0",
+        "interface_2_4.5",
+        "interface_2_5.0",
+        "interface_3_4.0",
+        "interface_3_4.5",
+        "interface_3_5.0",
+        "interface_4_4.0",
+        "interface_4_4.5",
+        "interface_4_5.0",
+        "interface_5_4.0",
+        "interface_5_4.5",
+        "interface_5_5.0",
+        "interface_6_4.0",
+        "interface_6_4.5",
+        "interface_6_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          119,
+          "K"
+        ],
+        "UCBSV": [
+          119,
+          "R"
+        ],
+        "MES15": [
+          103,
+          "N"
+        ],
+        "MES03": [
+          107,
+          "N"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            119,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            119,
+            "R"
+          ]
+        ],
+        "MES15": [
+          [
+            103,
+            "N"
+          ]
+        ],
+        "MES03": [
+          [
+            107,
+            "N"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 107,
+      "reference": "A",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0",
+        "interface_2_4.0",
+        "interface_2_4.5",
+        "interface_2_5.0",
+        "interface_3_4.0",
+        "interface_3_4.5",
+        "interface_3_5.0",
+        "interface_4_4.0",
+        "interface_4_4.5",
+        "interface_4_5.0",
+        "interface_5_4.0",
+        "interface_5_4.5",
+        "interface_5_5.0",
+        "interface_6_4.0",
+        "interface_6_4.5",
+        "interface_6_5.0"
+      ],
+      "primary": {
+        "CBSV": [
+          122,
+          "E"
+        ],
+        "UCBSV": [
+          122,
+          "S"
+        ],
+        "MES15": [
+          106,
+          "A"
+        ],
+        "MES03": [
+          110,
+          "A"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            122,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            122,
+            "S"
+          ]
+        ],
+        "MES15": [
+          [
+            106,
+            "A"
+          ]
+        ],
+        "MES03": [
+          [
+            110,
+            "A"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 110,
+      "reference": "E",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          125,
+          "Q"
+        ],
+        "UCBSV": [
+          125,
+          "G"
+        ],
+        "MES15": [
+          109,
+          "E"
+        ],
+        "MES03": [
+          113,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            125,
+            "Q"
+          ]
+        ],
+        "UCBSV": [
+          [
+            125,
+            "G"
+          ]
+        ],
+        "MES15": [
+          [
+            109,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            113,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 121,
+      "reference": "A",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          136,
+          "A"
+        ],
+        "UCBSV": [
+          136,
+          "A"
+        ],
+        "MES15": [
+          120,
+          "S"
+        ],
+        "MES03": [
+          124,
+          "S"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            136,
+            "A"
+          ]
+        ],
+        "UCBSV": [
+          [
+            136,
+            "A"
+          ]
+        ],
+        "MES15": [
+          [
+            120,
+            "S"
+          ]
+        ],
+        "MES03": [
+          [
+            124,
+            "S"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 123,
+      "reference": "S",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          138,
+          "M"
+        ],
+        "UCBSV": [
+          138,
+          "V"
+        ],
+        "MES15": [
+          122,
+          "A"
+        ],
+        "MES03": [
+          126,
+          "A"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            138,
+            "M"
+          ],
+          [
+            140,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            138,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            122,
+            "A"
+          ]
+        ],
+        "MES03": [
+          [
+            126,
+            "A"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 124,
+      "reference": "T",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          139,
+          "N"
+        ],
+        "UCBSV": [
+          139,
+          "H"
+        ],
+        "MES15": [
+          123,
+          "L"
+        ],
+        "MES03": [
+          127,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            139,
+            "N"
+          ],
+          [
+            141,
+            "V"
+          ]
+        ],
+        "UCBSV": [
+          [
+            139,
+            "H"
+          ]
+        ],
+        "MES15": [
+          [
+            123,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            127,
+            "L"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 125,
+      "reference": "G",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          140,
+          "K"
+        ],
+        "UCBSV": [
+          140,
+          "N"
+        ],
+        "MES15": [
+          124,
+          "D"
+        ],
+        "MES03": [
+          128,
+          "D"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            140,
+            "K"
+          ],
+          [
+            142,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            140,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            124,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            128,
+            "D"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 126,
+      "reference": "D",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          141,
+          "V"
+        ],
+        "UCBSV": [
+          141,
+          "E"
+        ],
+        "MES15": [
+          125,
+          "A"
+        ],
+        "MES03": [
+          129,
+          "A"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            141,
+            "V"
+          ],
+          [
+            143,
+            "D"
+          ]
+        ],
+        "UCBSV": [
+          [
+            141,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            125,
+            "A"
+          ]
+        ],
+        "MES03": [
+          [
+            129,
+            "A"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 127,
+      "reference": "P",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          142,
+          "G"
+        ],
+        "UCBSV": [
+          142,
+          "L"
+        ],
+        "MES15": [
+          126,
+          "E"
+        ],
+        "MES03": [
+          130,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            0,
+            "-"
+          ],
+          [
+            142,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            142,
+            "L"
+          ]
+        ],
+        "MES15": [
+          [
+            126,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            130,
+            "E"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 129,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          144,
+          "D"
+        ],
+        "UCBSV": [
+          144,
+          "D"
+        ],
+        "MES15": [
+          128,
+          "E"
+        ],
+        "MES03": [
+          132,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            144,
+            "D"
+          ]
+        ],
+        "UCBSV": [
+          [
+            144,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            128,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            132,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 133,
+      "reference": "L",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          147,
+          "I"
+        ],
+        "UCBSV": [
+          147,
+          "V"
+        ],
+        "MES15": [
+          131,
+          "T"
+        ],
+        "MES03": [
+          135,
+          "T"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            147,
+            "I"
+          ]
+        ],
+        "UCBSV": [
+          [
+            147,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            0,
+            "-"
+          ],
+          [
+            131,
+            "T"
+          ]
+        ],
+        "MES03": [
+          [
+            0,
+            "-"
+          ],
+          [
+            135,
+            "T"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 135,
+      "reference": "R",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          149,
+          "K"
+        ],
+        "UCBSV": [
+          149,
+          "K"
+        ],
+        "MES15": [
+          133,
+          "L"
+        ],
+        "MES03": [
+          137,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            149,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            149,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            133,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            137,
+            "L"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 137,
+      "reference": "R",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          151,
+          "V"
+        ],
+        "UCBSV": [
+          151,
+          "V"
+        ],
+        "MES15": [
+          135,
+          "K"
+        ],
+        "MES03": [
+          139,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            151,
+            "V"
+          ]
+        ],
+        "UCBSV": [
+          [
+            151,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            135,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            139,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 138,
+      "reference": "T",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          152,
+          "L"
+        ],
+        "UCBSV": [
+          152,
+          "V"
+        ],
+        "MES15": [
+          136,
+          "T"
+        ],
+        "MES03": [
+          140,
+          "T"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            152,
+            "L"
+          ]
+        ],
+        "UCBSV": [
+          [
+            152,
+            "V"
+          ]
+        ],
+        "MES15": [
+          [
+            136,
+            "T"
+          ]
+        ],
+        "MES03": [
+          [
+            140,
+            "T"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 139,
+      "reference": "S",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          153,
+          "R"
+        ],
+        "UCBSV": [
+          153,
+          "N"
+        ],
+        "MES15": [
+          137,
+          "M"
+        ],
+        "MES03": [
+          141,
+          "M"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            153,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            153,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            137,
+            "M"
+          ]
+        ],
+        "MES03": [
+          [
+            141,
+            "M"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 141,
+      "reference": "R",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          155,
+          "E"
+        ],
+        "UCBSV": [
+          155,
+          "E"
+        ],
+        "MES15": [
+          139,
+          "K"
+        ],
+        "MES03": [
+          143,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            155,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            155,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            139,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            143,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 149,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          163,
+          "N"
+        ],
+        "UCBSV": [
+          163,
+          "N"
+        ],
+        "MES15": [
+          147,
+          "K"
+        ],
+        "MES03": [
+          151,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            163,
+            "N"
+          ]
+        ],
+        "UCBSV": [
+          [
+            163,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            147,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            151,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": true,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 150,
+      "reference": "D",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          164,
+          "S"
+        ],
+        "UCBSV": [
+          164,
+          "G"
+        ],
+        "MES15": [
+          148,
+          "D"
+        ],
+        "MES03": [
+          152,
+          "D"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            164,
+            "S"
+          ]
+        ],
+        "UCBSV": [
+          [
+            164,
+            "G"
+          ]
+        ],
+        "MES15": [
+          [
+            148,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            152,
+            "D"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 162,
+      "reference": "Y",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          176,
+          "W"
+        ],
+        "UCBSV": [
+          176,
+          "C"
+        ],
+        "MES15": [
+          160,
+          "Y"
+        ],
+        "MES03": [
+          164,
+          "Y"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            176,
+            "W"
+          ]
+        ],
+        "UCBSV": [
+          [
+            176,
+            "C"
+          ]
+        ],
+        "MES15": [
+          [
+            160,
+            "Y"
+          ]
+        ],
+        "MES03": [
+          [
+            164,
+            "Y"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 163,
+      "reference": "E",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          177,
+          "R"
+        ],
+        "UCBSV": [
+          177,
+          "D"
+        ],
+        "MES15": [
+          161,
+          "E"
+        ],
+        "MES03": [
+          165,
+          "E"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            177,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            177,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            161,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            165,
+            "E"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 164,
+      "reference": "Q",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          178,
+          "R"
+        ],
+        "UCBSV": [
+          178,
+          "C"
+        ],
+        "MES15": [
+          162,
+          "Q"
+        ],
+        "MES03": [
+          166,
+          "Q"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            178,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            178,
+            "C"
+          ]
+        ],
+        "MES15": [
+          [
+            162,
+            "Q"
+          ]
+        ],
+        "MES03": [
+          [
+            166,
+            "Q"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 170,
+      "reference": "P",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          184,
+          "M"
+        ],
+        "UCBSV": [
+          184,
+          "S"
+        ],
+        "MES15": [
+          168,
+          "P"
+        ],
+        "MES03": [
+          172,
+          "P"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            184,
+            "M"
+          ]
+        ],
+        "UCBSV": [
+          [
+            184,
+            "S"
+          ]
+        ],
+        "MES15": [
+          [
+            168,
+            "P"
+          ]
+        ],
+        "MES03": [
+          [
+            172,
+            "P"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 171,
+      "reference": "K",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          185,
+          "T"
+        ],
+        "UCBSV": [
+          185,
+          "S"
+        ],
+        "MES15": [
+          169,
+          "K"
+        ],
+        "MES03": [
+          173,
+          "K"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            185,
+            "T"
+          ]
+        ],
+        "UCBSV": [
+          [
+            185,
+            "S"
+          ]
+        ],
+        "MES15": [
+          [
+            169,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            173,
+            "K"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 176,
+      "reference": "A",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          190,
+          "M"
+        ],
+        "UCBSV": [
+          190,
+          "D"
+        ],
+        "MES15": [
+          174,
+          "K"
+        ],
+        "MES03": [
+          178,
+          "T"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            190,
+            "M"
+          ]
+        ],
+        "UCBSV": [
+          [
+            190,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            174,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            178,
+            "T"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": false
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 181,
+      "reference": "F",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          195,
+          "F"
+        ],
+        "UCBSV": [
+          195,
+          "R"
+        ],
+        "MES15": [
+          179,
+          "Y"
+        ],
+        "MES03": [
+          183,
+          "Y"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            195,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            195,
+            "R"
+          ]
+        ],
+        "MES15": [
+          [
+            179,
+            "Y"
+          ]
+        ],
+        "MES03": [
+          [
+            183,
+            "Y"
+          ]
+        ]
+      },
+      "stable": true,
+      "viral_shared": false,
+      "host_shared": true
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 185,
+      "reference": "L",
+      "features": [],
+      "primary": {
+        "CBSV": [
+          199,
+          "S"
+        ],
+        "UCBSV": [
+          199,
+          "E"
+        ],
+        "MES15": [
+          183,
+          "L"
+        ],
+        "MES03": [
+          187,
+          "L"
+        ]
+      },
+      "states": {
+        "CBSV": [
+          [
+            199,
+            "S"
+          ],
+          [
+            205,
+            "L"
+          ]
+        ],
+        "UCBSV": [
+          [
+            199,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            183,
+            "L"
+          ]
+        ],
+        "MES03": [
+          [
+            187,
+            "L"
+          ]
+        ]
+      },
+      "stable": false,
+      "viral_shared": false,
+      "host_shared": true
+    }
+  ],
+  "ANNOTATION": [
+    {
+      "pdb": "2CAR",
+      "canonical": 16,
+      "aa": "T",
+      "features": [
+        "literature_14"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            33,
+            "T"
+          ]
+        ],
+        "UCBSV": [
+          [
+            33,
+            "T"
+          ]
+        ],
+        "MES15": [
+          [
+            17,
+            "T"
+          ]
+        ],
+        "MES03": [
+          [
+            21,
+            "T"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 17,
+      "aa": "G",
+      "features": [
+        "literature_15"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            34,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            34,
+            "G"
+          ]
+        ],
+        "MES15": [
+          [
+            18,
+            "G"
+          ]
+        ],
+        "MES03": [
+          [
+            22,
+            "G"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 18,
+      "aa": "N",
+      "features": [
+        "literature_16"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            35,
+            "N"
+          ]
+        ],
+        "UCBSV": [
+          [
+            35,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            19,
+            "N"
+          ]
+        ],
+        "MES03": [
+          [
+            23,
+            "N"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 21,
+      "aa": "K",
+      "features": [
+        "literature_19"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            38,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            38,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            22,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            26,
+            "K"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 46,
+      "aa": "E",
+      "features": [
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0",
+        "literature_44"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            61,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            61,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            45,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            49,
+            "E"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 58,
+      "aa": "K",
+      "features": [
+        "literature_56"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            73,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            73,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            57,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            61,
+            "K"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 74,
+      "aa": "D",
+      "features": [
+        "literature_72"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            89,
+            "D"
+          ]
+        ],
+        "UCBSV": [
+          [
+            89,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            73,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            77,
+            "D"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 91,
+      "aa": "K",
+      "features": [
+        "literature_89"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            106,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            106,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            90,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            94,
+            "K"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 151,
+      "aa": "F",
+      "features": [
+        "literature_149"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            165,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            165,
+            "F"
+          ]
+        ],
+        "MES15": [
+          [
+            149,
+            "F"
+          ]
+        ],
+        "MES03": [
+          [
+            153,
+            "F"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 153,
+      "aa": "W",
+      "features": [
+        "literature_151"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            167,
+            "W"
+          ]
+        ],
+        "UCBSV": [
+          [
+            167,
+            "W"
+          ]
+        ],
+        "MES15": [
+          [
+            151,
+            "W"
+          ]
+        ],
+        "MES03": [
+          [
+            155,
+            "W"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 154,
+      "aa": "D",
+      "features": [
+        "literature_152"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            168,
+            "D"
+          ]
+        ],
+        "UCBSV": [
+          [
+            168,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            152,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            156,
+            "D"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 174,
+      "aa": "K",
+      "features": [
+        "literature_172"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            188,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            188,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            172,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            176,
+            "K"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 179,
+      "aa": "H",
+      "features": [
+        "literature_177"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            193,
+            "H"
+          ]
+        ],
+        "UCBSV": [
+          [
+            193,
+            "H"
+          ]
+        ],
+        "MES15": [
+          [
+            177,
+            "H"
+          ]
+        ],
+        "MES03": [
+          [
+            181,
+            "H"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2CAR",
+      "canonical": 180,
+      "aa": "R",
+      "features": [
+        "literature_178"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            194,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            194,
+            "R"
+          ]
+        ],
+        "MES15": [
+          [
+            178,
+            "R"
+          ]
+        ],
+        "MES03": [
+          [
+            182,
+            "R"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 16,
+      "aa": "T",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_14"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            33,
+            "T"
+          ]
+        ],
+        "UCBSV": [
+          [
+            33,
+            "T"
+          ]
+        ],
+        "MES15": [
+          [
+            17,
+            "T"
+          ]
+        ],
+        "MES03": [
+          [
+            21,
+            "T"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 17,
+      "aa": "G",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_15"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            34,
+            "G"
+          ]
+        ],
+        "UCBSV": [
+          [
+            34,
+            "G"
+          ]
+        ],
+        "MES15": [
+          [
+            18,
+            "G"
+          ]
+        ],
+        "MES03": [
+          [
+            22,
+            "G"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 18,
+      "aa": "N",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_16"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            35,
+            "N"
+          ]
+        ],
+        "UCBSV": [
+          [
+            35,
+            "N"
+          ]
+        ],
+        "MES15": [
+          [
+            19,
+            "N"
+          ]
+        ],
+        "MES03": [
+          [
+            23,
+            "N"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 21,
+      "aa": "K",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_19"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            38,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            38,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            22,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            26,
+            "K"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 46,
+      "aa": "E",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "MG_1_3.0",
+        "MG_1_4.0",
+        "MG_2_3.0",
+        "MG_2_4.0",
+        "MG_3_3.0",
+        "MG_3_4.0",
+        "MG_4_3.0",
+        "MG_4_4.0",
+        "MG_5_3.0",
+        "MG_5_4.0",
+        "MG_6_3.0",
+        "MG_6_4.0",
+        "interface_1_4.0",
+        "interface_1_4.5",
+        "interface_1_5.0",
+        "interface_2_4.0",
+        "interface_2_4.5",
+        "interface_2_5.0",
+        "interface_3_4.0",
+        "interface_3_4.5",
+        "interface_3_5.0",
+        "interface_4_4.0",
+        "interface_4_4.5",
+        "interface_4_5.0",
+        "interface_5_4.0",
+        "interface_5_4.5",
+        "interface_5_5.0",
+        "interface_6_4.0",
+        "interface_6_4.5",
+        "interface_6_5.0",
+        "literature_44"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            61,
+            "E"
+          ]
+        ],
+        "UCBSV": [
+          [
+            61,
+            "E"
+          ]
+        ],
+        "MES15": [
+          [
+            45,
+            "E"
+          ]
+        ],
+        "MES03": [
+          [
+            49,
+            "E"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 58,
+      "aa": "K",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "MG_1_4.0",
+        "MG_2_4.0",
+        "MG_5_4.0",
+        "MG_6_4.0",
+        "literature_56"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            73,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            73,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            57,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            61,
+            "K"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 74,
+      "aa": "D",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_72"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            89,
+            "D"
+          ]
+        ],
+        "UCBSV": [
+          [
+            89,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            73,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            77,
+            "D"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 91,
+      "aa": "K",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "MG_2_4.0",
+        "MG_3_4.0",
+        "MG_4_4.0",
+        "MG_5_4.0",
+        "MG_6_4.0",
+        "literature_89"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            106,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            106,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            90,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            94,
+            "K"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 151,
+      "aa": "F",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_149"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            165,
+            "F"
+          ]
+        ],
+        "UCBSV": [
+          [
+            165,
+            "F"
+          ]
+        ],
+        "MES15": [
+          [
+            149,
+            "F"
+          ]
+        ],
+        "MES03": [
+          [
+            153,
+            "F"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 153,
+      "aa": "W",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_151"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            167,
+            "W"
+          ]
+        ],
+        "UCBSV": [
+          [
+            167,
+            "W"
+          ]
+        ],
+        "MES15": [
+          [
+            151,
+            "W"
+          ]
+        ],
+        "MES03": [
+          [
+            155,
+            "W"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 154,
+      "aa": "D",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_152"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            168,
+            "D"
+          ]
+        ],
+        "UCBSV": [
+          [
+            168,
+            "D"
+          ]
+        ],
+        "MES15": [
+          [
+            152,
+            "D"
+          ]
+        ],
+        "MES03": [
+          [
+            156,
+            "D"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 174,
+      "aa": "K",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_172"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            188,
+            "K"
+          ]
+        ],
+        "UCBSV": [
+          [
+            188,
+            "K"
+          ]
+        ],
+        "MES15": [
+          [
+            172,
+            "K"
+          ]
+        ],
+        "MES03": [
+          [
+            176,
+            "K"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 179,
+      "aa": "H",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_177"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            193,
+            "H"
+          ]
+        ],
+        "UCBSV": [
+          [
+            193,
+            "H"
+          ]
+        ],
+        "MES15": [
+          [
+            177,
+            "H"
+          ]
+        ],
+        "MES03": [
+          [
+            181,
+            "H"
+          ]
+        ]
+      }
+    },
+    {
+      "pdb": "2J4E",
+      "canonical": 180,
+      "aa": "R",
+      "features": [
+        "ITT_1_4.0",
+        "ITT_1_5.0",
+        "ITT_2_4.0",
+        "ITT_2_5.0",
+        "ITT_3_4.0",
+        "ITT_3_5.0",
+        "ITT_4_4.0",
+        "ITT_4_5.0",
+        "ITT_5_4.0",
+        "ITT_5_5.0",
+        "ITT_6_4.0",
+        "ITT_6_5.0",
+        "literature_178"
+      ],
+      "states": {
+        "CBSV": [
+          [
+            194,
+            "R"
+          ]
+        ],
+        "UCBSV": [
+          [
+            194,
+            "R"
+          ]
+        ],
+        "MES15": [
+          [
+            178,
+            "R"
+          ]
+        ],
+        "MES03": [
+          [
+            182,
+            "R"
+          ]
+        ]
+      }
+    }
+  ]
+}
