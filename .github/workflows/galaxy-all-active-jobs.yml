@@ -22,6 +22,14 @@ jobs:
                   key=os.environ[name+"_API_KEY"]
                   if not key: raise ValueError("Missing key")
                   histories=get_json(base+"/api/histories",key)
+                  if name=="GE":
+                      for h in histories:
+                          if h.get("name")=="CBSD_HAM1_Target_Assessment":
+                              hid=h["id"]
+                              ds=get_json(base+"/api/histories/"+hid+"/contents",key)
+                              print("CBSD_DATASETS",json.dumps([{k:d.get(k) for k in ("id","name","state","deleted","visible")} for d in ds]),flush=True)
+                              js=get_json(base+"/api/jobs?history_id="+hid,key)
+                              print("CBSD_JOBS",json.dumps([{k:j.get(k) for k in ("id","tool_id","state","create_time","update_time")} for j in js]),flush=True)
                   for state in ("running","queued","new","waiting","error"):
                       jobs=get_json(base+"/api/jobs?state="+state,key)
                       print(json.dumps({"account":name,"state":state,"count":len(jobs),"jobs":[{k:j.get(k) for k in ("id","tool_id","history_id","create_time","update_time","state")} for j in jobs] if state!="error" else []}),flush=True)
