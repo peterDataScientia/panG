@@ -1,0 +1,70 @@
+name: HAM1 approved modelling v0.0.3
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-swissmodel-submit.yml'
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      GE_API_KEY: ${{ secrets.GE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import json,hashlib,pathlib,collections,statistics,urllib.request,time
+          p=pathlib.Path('results/HAM1/templates')
+          prov=json.loads((p/'2CAR_assembly1_provenance_v0.0.2.json').read_text())
+          for n,h in prov['files'].items():assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h
+          raw=(p/'2CAR_assembly1_prepared_v0.0.2.pdb').read_text()
+          groups=collections.defaultdict(list)
+          for l in raw.splitlines():
+              if l.startswith('ATOM  '):groups[l[21:27]].append(l)
+          chosen={}
+          for k,ls in groups.items():
+              labels=sorted({l[16] for l in ls if l[16]!=' '})
+              chosen[k]=min(labels,key=lambda a:(-round(statistics.mean(float(l[54:60]) for l in ls if l[16]==a),8),a)) if labels else ' '
+          out=[]
+          for l in raw.splitlines():
+              if l.startswith('ATOM  '):
+                  if l[16] in (' ',chosen[l[21:27]]):out.append(l[:16]+' '+l[17:])
+              elif l.startswith(('TER','END','MODEL','SEQRES','HEADER','TITLE','COMPND','SOURCE','CRYST1','REMARK')):out.append(l)
+          b='\n'.join(out)+'\n'
+          assert sum(l.startswith('ATOM  ') for l in out)==3028
+          name='2CAR_assembly1_prepared_v0.0.3.pdb'
+          pathlib.Path(name).write_text(b)
+          print('DERIVATIVE',hashlib.sha256(b.encode()).hexdigest(),flush=True)
+          base='https://usegalaxy.eu'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          import os
+          def api(path,data=None):
+              req=urllib.request.Request(base+path,data=None if data is None else json.dumps(data).encode(),headers={'x-api-key':os.environ['GE_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=90) as r:return json.load(r)
+          upload=api('/api/tools',dict(history_id=hist,tool_id='upload1',inputs={'files_0|type':'upload_dataset','files_0|url_paste':b,'files_0|file_type':'txt','files_0|NAME':name,'files_0|to_posix_lines':False,'dbkey':'?'}))
+          tid=upload['outputs'][0]['id']
+          print('UPLOAD',json.dumps(dict(id=tid,hid=upload['outputs'][0].get('hid'))),flush=True)
+          for i in range(120):
+              d=api('/api/datasets/'+tid)
+              if d['state']=='ok':break
+              if d['state'] in ('error','discarded','failed_metadata'):raise RuntimeError('upload '+d['state'])
+              time.sleep(5)
+          else:raise RuntimeError('upload timeout')
+          ids={'CBSV':'40160950115d555ef72f4fd7aa76bab9','UCBSV':'40160950115d555e90bb1171faeb2d32','MES15':'40160950115d555eaf64de6f3562dc25','MES03':'40160950115d555ec9770852b035757f'}
+          tool='toolshed.g2.bx.psu.edu/repos/iuc/swissmodel_modelling_api/swissmodel_modelling_api/3.0.1+galaxy1'
+          failures=[]
+          for n,i in ids.items():
+              try:
+                  r=api('/api/tools',dict(history_id=hist,tool_id=tool,inputs={'project_title':'HAM1 '+n+' 2CAR v0.0.3','project|project_type':'usertemplate','project|target_sequences':{'src':'hda','id':i},'project|template_file':{'src':'hda','id':tid},'output_format|modelcif':True,'output_format|pdb':True}))
+                  print('SUBMITTED',json.dumps(dict(target=n,jobs=[{'id':j['id'],'state':j.get('state')} for j in r.get('jobs',[])],collections=[{'id':x['id'],'hid':x.get('hid')} for x in r.get('output_collections',[])])),flush=True)
+                  if not r.get('jobs'):failures.append(n)
+              except Exception as e:
+                  print('SUBMISSION_ERROR',n,type(e).__name__,str(e),flush=True);failures.append(n)
+          if failures:raise RuntimeError('Unconfirmed submissions: '+','.join(failures))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 2CAR-prepared-v0.0.3
+          path: 2CAR_assembly1_prepared_v0.0.3.pdb
