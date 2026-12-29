@@ -1,0 +1,162 @@
+name: HAM1 Template Target Functional Geometry v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-functional-geometry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          mkdir -p results
+          pip install biopython==1.85 numpy==1.26.4 scipy==1.13.1
+      - name: Retrieve existing models
+        env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,hashlib,pathlib
+          base='https://usegalaxy.eu'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          def get(p,raw=False):
+              with urllib.request.urlopen(urllib.request.Request(base+p,method='GET',headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=90) as f:b=f.read()
+              return b if raw else json.loads(b)
+          assert get('/api/users/current')['username']=='tony-2024'
+          rows=[('CBSV','b0a67721c209de20','model_01','aaa2f65e0928906efe4f9e58f3eddddde435cf24a10221a7089bee5693b9c951'),('UCBSV','15be362bd4e6f458','model_01','ac1e665331085ddadff38378094082f26e448aff1505f94beb4db77e09915c14'),('MES15','1ae324a5705ff849','model_02','a91fb6757b0b5227352b047e8cf0296e9ceafbdf869aae63c8782054ceebddd6'),('MES03','af518f38776504d0','model_02','2283ecd29ab86eda2dfa657c0f57246682351ad3b66ffa376b4c7ec626e997d2')]
+          provenance=[]
+          for n,c,m,h in rows:
+              d=get('/api/dataset_collections/'+c);assert d['populated_state']=='ok'
+              e=next(e for e in d['elements'] if e['element_identifier']==m)
+              id=e['object']['id'];raw=get('/api/histories/'+hist+'/contents/'+id+'/display',True)
+              assert hashlib.sha256(raw).hexdigest()==h
+              pathlib.Path('results/'+n+'.pdb').write_bytes(raw)
+              provenance.append(dict(target=n,dataset=id,sha256=h))
+          pathlib.Path('results/provenance.json').write_text(json.dumps(provenance,indent=2))
+          PY
+
+
+      - name: Compare functional geometry
+        run: |
+          cat > geometry.py <<'PY'
+          import json,csv,hashlib,urllib.request,itertools
+          from pathlib import Path
+          import numpy as np
+          from Bio.PDB import MMCIFParser,PDBParser,Superimposer
+          from Bio.PDB.vectors import calc_dihedral
+          from Bio.PDB.Polypeptide import is_aa
+          from Bio.SeqUtils import seq1
+          from Bio.Align import PairwiseAligner,substitution_matrices
+          from scipy.spatial.distance import cdist
+          root=Path('results')
+          qc=json.loads(Path('results/HAM1/HAM1_residue_QC_v0.0.1.json').read_text())
+          prov=json.loads((root/'provenance.json').read_text())
+          templates={}
+          for pdb in ('4F95','2J4E'):
+              path=root/(pdb+'.cif')
+              url='https://files.rcsb.org/download/'+pdb+'.cif'
+              path.write_bytes(urllib.request.urlopen(url,timeout=90).read())
+              templates[pdb]=MMCIFParser(QUIET=True).get_structure(pdb,path)[0]
+              print('TEMPLATE',pdb,hashlib.sha256(path.read_bytes()).hexdigest(),[(c.id,len(list(c))) for c in templates[pdb]])
+          def protein(c):return [r for r in c if r.id[0]==' ' and is_aa(r,standard=True) and 'CA' in r]
+          def seq(rs):return ''.join(seq1(r.resname) for r in rs)
+          aligner=PairwiseAligner(mode='global',substitution_matrix=substitution_matrices.load('BLOSUM62'),open_gap_score=-10,extend_gap_score=-0.5)
+          aligner.end_gap_score=0
+          def mapseq(a,b):
+              aa=aligner.align(seq(a),seq(b))
+              maps=[]
+              for al in itertools.islice(aa,101):
+                  maps.append({i:j for (s,e),(t,u) in zip(*al.aligned) for i,j in zip(range(s,e),range(t,u))})
+              assert len(maps)<=100,'too many optimal alignments'
+              return {i:j for i,j in maps[0].items() if all(m.get(i)==j for m in maps)},len(maps)
+          chi={
+          'R':['N CA CB CG','CA CB CG CD','CB CG CD NE','CG CD NE CZ'],
+          'K':['N CA CB CG','CA CB CG CD','CB CG CD CE','CG CD CE NZ'],
+          'E':['N CA CB CG','CA CB CG CD','CB CG CD OE1'],
+          'Q':['N CA CB CG','CA CB CG CD','CB CG CD OE1'],
+          'D':['N CA CB CG','CA CB CG OD1'],'N':['N CA CB CG','CA CB CG OD1'],
+          'H':['N CA CB CG','CA CB CG ND1'],'F':['N CA CB CG','CA CB CG CD1'],
+          'Y':['N CA CB CG','CA CB CG CD1'],'W':['N CA CB CG','CA CB CG CD1'],
+          'I':['N CA CB CG1','CA CB CG1 CD1'],'L':['N CA CB CG','CA CB CG CD1'],
+          'M':['N CA CB CG','CA CB CG SD','CB CG SD CE'],
+          'P':['N CA CB CG','CA CB CG CD'],'V':['N CA CB CG1'],
+          'T':['N CA CB OG1'],'S':['N CA CB OG'],'C':['N CA CB SG']}
+          def angles(r):
+              return [float(np.degrees(calc_dihedral(*(r[x].get_vector() for x in names.split())))) if all(x in r for x in names.split()) else None for names in chi.get(seq1(r.resname),[])]
+          def heavy(r):return [a for a in r.get_atoms() if a.element not in ('H','D')]
+          def mind(a,b):return float(cdist([x.coord for x in a],[x.coord for x in b]).min())
+          def rid(r):return str(r.id[1])+r.id[2].strip()
+          contacts=[]; geometry=[]; maps=[]; fits=[]; pairrows=[]
+          ref=templates['2J4E']
+          ligands=[r for r in ref.get_residues() if r.resname in ('ITT','MG')]
+          assert any(r.resname=='ITT' for r in ligands),'ITT missing'
+          for c in ref:
+              for r in protein(c):
+                  for l in ligands:
+                      d=mind(heavy(r),heavy(l))
+                      if d<=5:contacts.append(dict(chain=c.id,residue=rid(r),aa=seq1(r.resname),ligand=l.resname,ligand_chain=l.parent.id,ligand_id=rid(l),distance=d))
+          assert contacts
+          for p in prov:
+              n=p['target'];path=root/(n+'.pdb')
+              model=PDBParser(QUIET=True,PERMISSIVE=False).get_structure(n,path)[0]
+              for c in model:
+                  target=protein(c);assert len(target)==186
+                  functional={}
+                  for x in qc['ANNOTATION']:
+                      if x['pdb']=='2CAR' and len(x['states'][n])==1:
+                          pos,aa=x['states'][n][0];functional[pos]=aa
+                  assert all(any(r.id[1]==pos and seq1(r.resname)==aa for r in target) for pos,aa in functional.items())
+                  for pdb,tm in templates.items():
+                      for tc in tm:
+                          source=protein(tc)
+                          if len(source)<100:continue
+                          mp,num=mapseq(source,target)
+                          assert len(mp)>=150
+                          sup=Superimposer();sup.set_atoms([target[j]['CA'] for i,j in mp.items()],[source[i]['CA'] for i,j in mp.items()])
+                          rot,tran=sup.rotran
+                          fits.append(dict(target=n,chain=c.id,template=pdb,template_chain=tc.id,paired=len(mp),optimal_alignments=num,identity=sum(seq1(source[i].resname)==seq1(target[j].resname) for i,j in mp.items())/len(mp),rmsd=float(sup.rms)))
+                          for i,j in mp.items():
+                              r,t=source[i],target[j]
+                              maps.append(dict(target=n,chain=c.id,template=pdb,template_chain=tc.id,template_residue=rid(r),target_residue=rid(t),template_aa=seq1(r.resname),target_aa=seq1(t.resname)))
+                              ls=[l for l in ligands if pdb=='2J4E' and mind(heavy(r),heavy(l))<=5]
+                              if t.id[1] not in functional and not ls:continue
+                              ca,cb=angles(r),angles(t)
+                              row=dict(target=n,chain=c.id,residue=rid(t),aa=seq1(t.resname),template=pdb,template_chain=tc.id,template_residue=rid(r),template_aa=seq1(r.resname),functional=t.id[1] in functional,template_chi=ca,target_chi=cb,chi_delta=[abs((a-b+180)%360-180) if a is not None and b is not None else None for a,b in zip(ca,cb)] if r.resname==t.resname else [],ca_displacement=float(np.linalg.norm(r['CA'].coord@rot+tran-t['CA'].coord)))
+                              geometry.append(row)
+                              for l in ls:
+                                  projected=np.array([a.coord for a in heavy(l)])@rot+tran
+                                  pairrows.append(dict(**{k:row[k] for k in ('target','chain','residue','aa','template_chain','template_residue')},ligand=l.resname,ligand_chain=l.parent.id,ligand_id=rid(l),reference_distance=mind(heavy(r),heavy(l)),projected_distance=float(cdist([a.coord for a in heavy(t)],projected).min())))
+                          # report unmapped reference contact residues explicitly
+                          if pdb=='2J4E':
+                              for i,r in enumerate(source):
+                                  if i not in mp and any(mind(heavy(r),heavy(l))<=5 for l in ligands):
+                                      maps.append(dict(target=n,chain=c.id,template=pdb,template_chain=tc.id,template_residue=rid(r),target_residue='',template_aa=seq1(r.resname),target_aa=''))
+              assert hashlib.sha256(path.read_bytes()).hexdigest()==p['sha256']
+          for name,rows in [('contacts',contacts),('mapping',maps),('fits',fits),('geometry',geometry),('projected_ligand_distances',pairrows)]:
+              assert rows,name
+              with (root/(name+'.csv')).open('w',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+          print('SUMMARY',json.dumps(dict(contacts=len(contacts),mapping=len(maps),geometry=len(geometry),projected=len(pairrows),fits=fits)))
+          for r in geometry:
+              if r['aa']=='K' and int(r['residue'])=={'CBSV':38,'UCBSV':38,'MES15':22,'MES03':26}[r['target']]:print('LYS',json.dumps(r))
+          assert {x['target'] for x in fits}=={p['target'] for p in prov}
+          assert all({x['template'] for x in fits if x['target']==p['target']}=={'4F95','2J4E'} for p in prov)
+          print('FINAL_GATE PASS')
+          PY
+          python geometry.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HAM1-functional-geometry-v0.0.1
+          path: |
+            results/*.csv
+            results/*.cif
+            results/provenance.json
+            geometry.py
