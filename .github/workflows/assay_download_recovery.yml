@@ -1,0 +1,72 @@
+name: Assay download recovery
+on:
+  push:
+    paths: ['.github/workflows/assay_download_recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python -m pip install requests beautifulsoup4
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, pathlib, json, hashlib, zipfile, io, re
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          from requests.adapters import HTTPAdapter
+          from urllib3.util.retry import Retry
+          s=requests.Session()
+          s.mount('https://',HTTPAdapter(max_retries=Retry(total=2,backoff_factor=1,status_forcelist=[429,500,502,503,504])))
+          root=pathlib.Path('recovered')
+          log=[]
+          def download(url,name):
+              try:
+                  r=s.get(url,timeout=45); r.raise_for_status()
+                  b=r.content
+                  if name.endswith('.pdf') and not b.startswith(b'%PDF'): raise ValueError('Not PDF')
+                  if name.endswith(('.zip','.xlsx')) and not zipfile.is_zipfile(io.BytesIO(b)): raise ValueError('Not ZIP')
+                  if name.endswith('.xml'):
+                      import xml.etree.ElementTree as ET
+                      if ET.fromstring(b).tag.split('}')[-1]!='article': raise ValueError('Not article XML')
+                  p=root/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(b)
+                  log.append(dict(url=url,file=name,status='PASS',bytes=len(b),sha256=hashlib.sha256(b).hexdigest()))
+                  return True
+              except Exception as e:
+                  log.append(dict(url=url,file=name,status='FAIL',error=str(e)))
+                  return False
+          def discover(doi,folder):
+              ok=False
+              try:
+                  r=s.get('https://doi.org/'+doi,timeout=45); r.raise_for_status()
+                  soup=BeautifulSoup(r.text,'html.parser')
+                  links=set()
+                  for a in soup.find_all('a',href=True):
+                      h=a['href']; t=a.get_text(' ',strip=True)
+                      if re.search(r'\.(zip|xlsx|pzfx|csv)(?:$|[?#])',h,re.I) or re.search(r'\.(zip|xlsx|pzfx|csv)$',t,re.I) or '/downloads/file_stream/' in h or '/api/access/datafile/' in h:
+                          links.add((urljoin(r.url,h),t))
+                  for i,(u,t) in enumerate(sorted(links)):
+                      m=re.search(r'\.(zip|xlsx|pzfx|csv)(?:$|[?#])',t+' '+u,re.I)
+                      ext=m.group(1).lower() if m else 'zip'
+                      if ext in ('csv','pzfx'): continue
+                      ok=download(u,f'{folder}/file_{i}.{ext}') or ok
+              except Exception as e: log.append(dict(source=doi,status='FAIL',error=str(e)))
+              return ok
+          checks={}
+          checks['Carna']=download('https://www.carnabio.com/data/pdf/pdf13/p722.pdf','CDK4.pdf')
+          checks['Kim']=download('https://www.nature.com/articles/emm200355.pdf','Kim2003.pdf')
+          checks['CDK_fulltext']=download('https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12182275/fullTextXML','CDK.xml')
+          checks['CDK_supplement']=download('https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12182275/supplementaryFiles','CDK_supplement.zip')
+          checks['Dryad']=discover('10.5061/dryad.cnp5hqcgd','Dryad')
+          checks['Jagiellonian']=discover('10.57903/UJ/BLDBS3','Jagiellonian')
+          (root/'manifest.json').write_text(json.dumps(dict(checks=checks,attempts=log),indent=2))
+          print(json.dumps(dict(checks=checks,attempts=log),indent=2))
+          if not all(checks.values()): raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validated-assay-recovery
+          path: recovered/
