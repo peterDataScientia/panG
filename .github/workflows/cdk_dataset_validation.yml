@@ -1,0 +1,77 @@
+name: CDK dataset validation
+on:
+  push:
+    paths: ['.github/workflows/cdk_dataset_validation.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cdk-dataset-search
+          run-id: 52465447673
+          github-token: ${{ github.token }}
+          path: search
+      - run: |
+          mkdir -p validation
+          python - <<'PY'
+          import json,pathlib,re,csv,requests,hashlib,zipfile,io
+          root=pathlib.Path('validation')
+          rows={}
+          def walk(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values(): yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x: yield from walk(v)
+          for p in pathlib.Path('search').rglob('*.json'):
+              for d in walk(json.loads(p.read_text())):
+                  a=d.get('attributes',d)
+                  if not isinstance(a,dict): continue
+                  t=a.get('title') or a.get('titles')
+                  if isinstance(t,list): t='; '.join(str(z.get('title','')) for z in t if isinstance(z,dict))
+                  if not isinstance(t,str): continue
+                  desc=str(a.get('description',''))+' '+str(a.get('descriptions',''))+' '+str(a.get('abstractText',''))
+                  if not re.search(r'CDK[246]\b|cyclin.dependent kinase [246]\b',t+' '+desc,re.I): continue
+                  score=sum(bool(re.search(k,t+' '+desc,re.I)) for k in ['kinase assay','kinetic','ATP','ADP.Glo','titration','biochemical','enzyme','cyclin'])
+                  doi=a.get('doi',''); url=a.get('url') or a.get('url_public_html') or ('https://doi.org/'+doi if isinstance(doi,str) and doi else '')
+                  key=str(doi or t.lower())
+                  row=dict(title=t,doi=doi,url=url,score=score,source=p.name,pmcid=a.get('pmcid',''),figshare_id=a.get('id','') if 'figshare' in p.name else '')
+                  if key not in rows or score>rows[key]['score']: rows[key]=row
+          ranked=sorted(rows.values(),key=lambda x:-x['score'])
+          fields=['title','doi','url','score','source','pmcid','figshare_id']
+          with (root/'candidates.csv').open('w') as f:
+              w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(ranked)
+          print('Unique candidates:',len(ranked))
+          manifest=[]
+          for i,r in enumerate(ranked[:25]):
+              print(r['score'],r['title'],r['doi'])
+              links=[]
+              try:
+                  if r['pmcid']:
+                      links.append(('https://www.ebi.ac.uk/europepmc/webservices/rest/'+r['pmcid']+'/supplementaryFiles','supplement.zip'))
+                  if r['figshare_id']:
+                      j=requests.get('https://api.figshare.com/v2/articles/'+str(r['figshare_id']),timeout=25);j.raise_for_status()
+                      for f in j.json().get('files',[]): links.append((f['downloadUrl'],pathlib.Path(f['name']).name))
+                  for url,name in links:
+                      try:
+                          res=requests.get(url,timeout=45);res.raise_for_status();b=res.content
+                          if name.lower().endswith(('.zip','.xlsx')) and not zipfile.is_zipfile(io.BytesIO(b)): raise ValueError('Invalid archive')
+                          if name.lower().endswith('.pdf') and not b.startswith(b'%PDF'): raise ValueError('Invalid PDF')
+                          if 'text/html' in res.headers.get('Content-Type',''): raise ValueError('HTML response')
+                          dest=root/'files'/str(i)/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+                          manifest.append(dict(candidate=r['title'],url=url,file=str(dest),bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),status='downloaded_unreviewed'))
+                      except Exception as e: manifest.append(dict(candidate=r['title'],url=url,error=str(e)))
+              except Exception as e: manifest.append(dict(candidate=r['title'],error=str(e)))
+          (root/'manifest.json').write_text(json.dumps(manifest,indent=2))
+          print('Download inventory:',json.dumps(manifest,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cdk-screened-candidates
+          path: validation/
