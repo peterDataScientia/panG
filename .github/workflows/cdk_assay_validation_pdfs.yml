@@ -1,0 +1,53 @@
+name: Download CDK assay validation PDFs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cdk_assay_validation_pdfs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify original reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          mkdir -p reports
+          printf 'filename\turl\tbytes\tpages\tsha256\n' > reports/manifest.tsv
+          download() {
+            local file="$1" url="$2" expected="$3"
+            curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 --user-agent 'Mozilla/5.0' --output "reports/$file.tmp" "$url"
+            test "$(head -c 5 "reports/$file.tmp")" = '%PDF-'
+            local pages
+            pages="$(pdfinfo "reports/$file.tmp" | awk '/^Pages:/ {print $2}')"
+            test "$pages" -eq 14
+            pdftotext -f 1 -l 1 "reports/$file.tmp" - | grep -iEq "$expected"
+            mv "reports/$file.tmp" "reports/$file"
+            printf '%s\t%s\t%s\t%s\t%s\n' "$file" "$url" "$(stat -c%s "reports/$file")" "$pages" "$(sha256sum "reports/$file" | cut -d' ' -f1)" >> reports/manifest.tsv
+            echo "PASS: $file ($pages pages)"
+          }
+          base='https://www.assayquant.com/hubfs/_Assay%20Validation%20Reports/'
+          suffix='%20PhosphoSens-Kinetic%20Assay%20Validation%20Report.pdf'
+          download 'CDK2_CyclinE1_AssayQuant.pdf' "${base}AQT0297%20-%20CDK2CycE1${suffix}" 'CDK2'
+          download 'CDK4_CyclinD1_AssayQuant.pdf' "${base}AQT0258%20-%20CDK4cycD1${suffix}" 'CDK4'
+          download 'CDK6_CyclinD3_AssayQuant.pdf' "${base}AQT0258%20-%20CDK6CycD3${suffix}" 'CDK6'
+          test "$(find reports -maxdepth 1 -name '*.pdf' | wc -l)" -eq 3
+          cat reports/manifest.tsv
+      - name: Upload verified PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: CDK_AssayQuant_Validation_PDFs
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14
