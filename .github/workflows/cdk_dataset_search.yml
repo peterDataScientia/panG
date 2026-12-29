@@ -1,0 +1,37 @@
+name: CDK experimental dataset search
+on:
+  push:
+    paths: ['.github/workflows/cdk_dataset_search.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p cdk_search
+          python - <<'PY'
+          import requests,json,pathlib
+          root=pathlib.Path('cdk_search')
+          queries=['CDK2 cyclin E1','CDK4 cyclin D1','CDK6 cyclin D3','CDK kinase ADP-Glo','CDK kinase kinetics']
+          for i,q in enumerate(queries):
+              for name,url,params in [
+                ('zenodo','https://zenodo.org/api/records',{'q':q,'size':50}),
+                ('datacite','https://api.datacite.org/dois',{'query':q,'page[size]':50}),
+                ('figshare','https://api.figshare.com/v2/articles/search',None),
+                ('europepmc','https://www.ebi.ac.uk/europepmc/webservices/rest/search',{'query':q+' AND (kinase OR kinetics)','format':'json','pageSize':50}),
+                ('dryad','https://datadryad.org/api/v2/search',{'q':q}),
+                ('mendeley','https://api.datacite.org/dois',{'query':'('+q+') AND prefix:10.17632','page[size]':50})]:
+                  try:
+                      r=requests.post(url,json={'search_for':q,'limit':50},timeout=45) if params is None else requests.get(url,params=params,timeout=45)
+                      r.raise_for_status()
+                      (root/f'{i}_{name}.json').write_text(json.dumps(r.json(),indent=2))
+                      print(name,q,r.status_code)
+                  except Exception as e:
+                      print(name,q,e)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdk-dataset-search
+          path: cdk_search/
