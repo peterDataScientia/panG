@@ -1,0 +1,160 @@
+name: HAM1 Experimental Template Validation v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-template-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: ham1
+          python-version: '3.11'
+          miniforge-version: latest
+          channels: conda-forge
+      - name: Install official CCTBX and chem_data
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          conda install -y --override-channels -c conda-forge -c chem_data cctbx-base=2026.11 chem_data::chem_data=2026.11 2>&1 | tee results/install.log
+          conda list --explicit > results/environment.txt
+          conda list --json > results/packages.json
+          conda list cctbx
+          conda list chem_data
+      - name: Smoke test official dependencies
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          cat > smoke.py <<'PY'
+          import importlib, pathlib
+          import libtbx.load_env
+          from mmtbx.monomer_library import server
+          from mmtbx.rotamer.rotamer_eval import find_rotarama_data_dir, RotamerEval
+          for name in ('mmtbx.programs.rotalyze','mmtbx.programs.reduce2','mmtbx.programs.probe2','mmtbx.programs.clashscore2','mmtbx_probe_ext'):
+              mod=importlib.import_module(name)
+              print('MODULE_OK', name, mod.__file__)
+          mon=server.server()
+          print('MONOMER_LIBRARY_OK')
+          rota=pathlib.Path(find_rotarama_data_dir())
+          print('ROTARAMA_DIR',rota)
+          assert rota.is_dir()
+          print('ROTARAMA_FILES',len(list(rota.iterdir())))
+          ev=RotamerEval(mon_lib_srv=mon)
+          val=ev.evaluate('ser',[60.0])
+          assert val is not None and 0 <= val <= 1, val
+          print('ROTAMER_REFERENCE_OK',val)
+          PY
+          if ! python smoke.py 2>&1 | tee results/smoke-initial.log; then
+            if grep -Fq 'pickle files are missing or out of date' results/smoke-initial.log; then
+              python -m mmtbx.command_line.rebuild_rotarama_cache 2>&1 | tee results/rebuild-cache.log
+            else
+              exit 1
+            fi
+          fi
+          python smoke.py 2>&1 | tee results/smoke-final.log
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52307050492
+          name: HAM1-stereochemistry-v0.0.3
+          path: prior-rama
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52312388180
+          name: HAM1-stereochemistry-v0.0.6
+          path: prior-rota
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52583199436
+          name: HAM1-functional-geometry-v0.0.1
+          path: prior-geometry
+      - name: Validate experimental structures
+        shell: bash -el {0}
+        run: |
+          python - <<'PY'
+          import json,hashlib,urllib.request
+          from pathlib import Path
+          from iotbx.cli_parser import run_program
+          from mmtbx.programs import ramalyze,rotalyze,clashscore2
+          root=Path('results')
+          for n in ('4F95','2J4E'):
+              p=root/(n+'.cif')
+              p.write_bytes(urllib.request.urlopen('https://files.rcsb.org/download/'+n+'.cif',timeout=90).read())
+              h=hashlib.sha256(p.read_bytes()).hexdigest()
+              print('TEMPLATE_HASH',n,h)
+              for t,cls in [('ramalyze',ramalyze.Program),('rotalyze',rotalyze.Program),('clashscore2',clashscore2.Program)]:
+                  args=[str(p),'verbose=True']
+                  if t=='clashscore2':args+=['keep_hydrogens=False','do_flips=False','ignore_missing_restraints=False']
+                  result=run_program(program_class=cls,args=args,json=True,hide_parsing_output=True)
+                  data=json.loads(result) if isinstance(result,str) else result
+                  assert data['validation_type']==('clashscore' if t=='clashscore2' else t)
+                  assert data['summary_results']
+                  (root/(n+'_'+t+'.json')).write_text(json.dumps(data,indent=2))
+                  print('VALIDATION_RESULT',n,t,json.dumps(data['summary_results']))
+                  assert hashlib.sha256(p.read_bytes()).hexdigest()==h
+          PY
+      - name: Compare functional residue classifications
+        shell: bash -el {0}
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          root=Path('results')
+          def load(p):return json.loads(p.read_text())
+          def flat(p):
+              d=load(p)
+              assert isinstance(d.get('flat_results'),list),str(p)
+              return d['flat_results']
+          def number(r):return str(r.get('resseq','')).strip()
+          def chain(r):return str(r.get('chain_id','')).strip()
+          def lookup(rows,c,pos):
+              return [r for r in rows if chain(r)==c and number(r)==str(pos)]
+          qc=load(Path('results/HAM1/HAM1_residue_QC_v0.0.1.json'))
+          out=[]
+          for n in ('4F95','2J4E'):
+              for t in ('ramalyze','rotalyze'):
+                  rows=flat(root/(n+'_'+t+'.json'))
+                  lys=[r for r in rows if number(r)=='19']
+                  assert lys,(n,t)
+                  print('TEMPLATE_LYS',n,t,json.dumps(lys))
+          for n,pos in [('CBSV',38),('UCBSV',38),('MES15',22),('MES03',26)]:
+              for t,folder in [('ramalyze','prior-rama'),('rotalyze','prior-rota')]:
+                  files=list(Path(folder).rglob(n+'_'+t+'.json'))
+                  assert len(files)==1,(n,t,files)
+                  rows=flat(files[0])
+                  lys=[r for r in rows if number(r)==str(pos)]
+                  assert len(lys)>=2,(n,t,lys)
+                  print('TARGET_LYS',n,t,json.dumps(lys))
+                  for x in qc['ANNOTATION']:
+                      if x['pdb']!='2CAR' or len(x['states'][n])!=1:continue
+                      p,aa=x['states'][n][0]
+                      for c in ('A','B'):
+                          matches=lookup(rows,c,p)
+                          out.append(dict(target=n,chain=c,residue=p,aa=aa,canonical=x['canonical'],test=t,records=matches))
+          # Use actual geometry mapping from previous successful run, not numbering assumptions.
+          files=list(Path('prior-geometry').rglob('mapping.csv'));assert len(files)==1
+          with files[0].open() as f:maps=list(csv.DictReader(f))
+          template_cache={(n,t):flat(root/(n+'_'+t+'.json')) for n in ('4F95','2J4E') for t in ('ramalyze','rotalyze')}
+          for row in out:
+              matches=[m for m in maps if m['target']==row['target'] and m['chain']==row['chain'] and m['target_residue']==str(row['residue'])]
+              row['template_records']=[dict(template=m['template'],chain=m['template_chain'],residue=m['template_residue'],aa=m['template_aa'],records=lookup(template_cache[m['template'],row['test']],m['template_chain'],m['template_residue'])) for m in matches]
+          (root/'functional_comparison.json').write_text(json.dumps(out,indent=2))
+          print('COMPARISON',len(out),'mapped',sum(bool(r['template_records']) for r in out))
+          assert out and all(r['template_records'] for r in out)
+          print('FINAL_GATE PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HAM1-template-validation-v0.0.1
+          path: results/
