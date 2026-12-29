@@ -1,0 +1,60 @@
+name: Assay literature downloads
+on:
+  push:
+    paths:
+      - '.github/workflows/assay_literature_download.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect source files
+        run: |
+          mkdir -p assay_data
+          python - <<'PY'
+          import requests, pathlib, hashlib, json
+          root=pathlib.Path('assay_data')
+          manifest=[]
+          def get(url,name):
+              try:
+                  r=requests.get(url,timeout=120)
+                  r.raise_for_status()
+                  p=root/name
+                  p.parent.mkdir(parents=True,exist_ok=True)
+                  p.write_bytes(r.content)
+                  manifest.append(dict(url=url,file=name,sha256=hashlib.sha256(r.content).hexdigest(),content_type=r.headers.get('Content-Type'),bytes=len(r.content)))
+              except Exception as e:
+                  manifest.append(dict(url=url,error=str(e)))
+          for url,name in [
+              ('https://www.carnabio.com/data/pdf/pdf13/p722.pdf','CDK4.pdf'),
+              ('https://www.nature.com/articles/emm200355.pdf','Kim2003.pdf'),
+              ('https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12182275/supplementaryFiles','CDK_supplement.zip'),
+              ('https://www.ebi.ac.uk/europepmc/webservices/rest/MED/PMC12182275/fullTextXML','CDK.xml')]:
+              get(url,name)
+          for doi,folder in [('10.5061/dryad.cnp5hqcgd','Dryad'),('10.57903/UJ/BLDBS3','Jagiellonian')]:
+              get('https://doi.org/'+doi,folder+'/landing.html')
+              try:
+                  if folder=='Dryad':
+                      u='https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.cnp5hqcgd/download'
+                      get(u,folder+'/dataset.zip')
+                  else:
+                      j=requests.get('https://ruj.uj.edu.pl/api/datasets/:persistentId/',params={'persistentId':'doi:'+doi},timeout=60).json()
+                      for f in j['data']['latestVersion']['files']:
+                          d=f['dataFile']; get('https://ruj.uj.edu.pl/api/access/datafile/'+str(d['id']),folder+'/'+pathlib.Path(d['filename']).name)
+              except Exception as e: manifest.append(dict(source=doi,error=str(e)))
+          try:
+              j=requests.get('https://zenodo.org/api/records',params={'q':'"ADP-Glo" AND "PI3KC3"','size':20},timeout=60).json()
+              (root/'zenodo_search.json').write_text(json.dumps(j,indent=2))
+              for rec in j['hits']['hits']:
+                  for f in rec.get('files',[]):
+                      get(f['links']['self'],'Zenodo/'+str(rec['id'])+'/'+pathlib.Path(f['key']).name)
+          except Exception as e: manifest.append(dict(source='Zenodo',error=str(e)))
+          (root/'manifest.json').write_text(json.dumps(manifest,indent=2))
+          print(json.dumps(manifest,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assay-literature-sources
+          path: assay_data/
