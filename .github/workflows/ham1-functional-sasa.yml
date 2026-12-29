@@ -1,0 +1,120 @@
+name: HAM1 Functional Site SASA v0.0.1
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-functional-sasa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          mkdir -p results
+          pip install biopython==1.85 numpy==1.26.4 scipy==1.13.1
+      - name: Retrieve existing models
+        env:
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,hashlib,pathlib
+          base='https://usegalaxy.eu'
+          hist='11ac94870d0bb33a10fff89bf7b21522'
+          def get(p,raw=False):
+              with urllib.request.urlopen(urllib.request.Request(base+p,method='GET',headers={'x-api-key':os.environ['GE_API_KEY']}),timeout=90) as f:b=f.read()
+              return b if raw else json.loads(b)
+          assert get('/api/users/current')['username']=='tony-2024'
+          rows=[('CBSV','b0a67721c209de20','model_01','aaa2f65e0928906efe4f9e58f3eddddde435cf24a10221a7089bee5693b9c951'),('UCBSV','15be362bd4e6f458','model_01','ac1e665331085ddadff38378094082f26e448aff1505f94beb4db77e09915c14'),('MES15','1ae324a5705ff849','model_02','a91fb6757b0b5227352b047e8cf0296e9ceafbdf869aae63c8782054ceebddd6'),('MES03','af518f38776504d0','model_02','2283ecd29ab86eda2dfa657c0f57246682351ad3b66ffa376b4c7ec626e997d2')]
+          provenance=[]
+          for n,c,m,h in rows:
+              d=get('/api/dataset_collections/'+c);assert d['populated_state']=='ok'
+              e=next(e for e in d['elements'] if e['element_identifier']==m)
+              id=e['object']['id'];raw=get('/api/histories/'+hist+'/contents/'+id+'/display',True)
+              assert hashlib.sha256(raw).hexdigest()==h
+              pathlib.Path('results/'+n+'.pdb').write_bytes(raw)
+              provenance.append(dict(target=n,dataset=id,sha256=h))
+          pathlib.Path('results/provenance.json').write_text(json.dumps(provenance,indent=2))
+          PY
+
+      - name: Residue SASA and reference mapping
+        run: |
+          cat > assess.py <<'PY'
+          import json,csv,hashlib,copy
+          from pathlib import Path
+          import numpy as np
+          from Bio.PDB import PDBParser,ShrakeRupley
+          from Bio.SeqUtils import seq1
+          from scipy.spatial.distance import cdist
+          root=Path('results')
+          qc=json.loads(Path('results/HAM1/HAM1_residue_QC_v0.0.1.json').read_text())
+          cand=json.loads(Path('results/HAM1/HAM1_residue_prioritization_v0.0.1.json').read_text())['candidates']
+          assert len(cand)==41
+          prov=json.loads((root/'provenance.json').read_text())
+          rows=[]; summaries=[]; mapping=[]
+          for p in prov:
+              n=p['target']; path=root/(n+'.pdb')
+              model=PDBParser(QUIET=True,PERMISSIVE=False).get_structure(n,path)[0]
+              assert set(c.id for c in model)=={'A','B'}
+              assert all(len(list(c.get_residues()))==186 for c in model)
+              tags={}
+              def tag(pos,aa,label):
+                  tags.setdefault(int(pos),[]).append((aa,label))
+              for x in cand:
+                  pos,aa=x['primary'][n];tag(pos,aa,'candidate:'+str(x['canonical']))
+              for x in qc['ANNOTATION']:
+                  if x['pdb']=='2CAR' and len(x['states'][n])==1:
+                      pos,aa=x['states'][n][0];tag(pos,aa,'reference:'+str(x['canonical']))
+              for x in qc['DISCRIM']:
+                  if x['pdb']=='2J4E' and x['stable'] and any('ITT' in str(f) for f in x['features']):
+                      pos,aa=x['primary'][n];tag(pos,aa,'template_ITT:'+str(x['canonical']))
+              chains={c.id:c for c in model}
+              for cid,c in chains.items():
+                  for pos,labels in tags.items():
+                      r=c.child_dict.get((' ',pos,' '))
+                      for aa,label in labels:
+                          status='missing' if r is None else ('matched' if seq1(r.resname)==aa else 'mismatch')
+                          mapping.append(dict(target=n,chain=cid,residue=pos,expected=aa,feature=label,status=status))
+              assert not any(x['status']=='mismatch' for x in mapping if x['target']==n)
+              for points in (100,960):
+                  sr=ShrakeRupley(probe_radius=1.4,n_points=points)
+                  sr.compute(model,level='R')
+                  bound={(c.id,r.id):r.sasa for c in model for r in c}
+                  total=0
+                  for cid,c in chains.items():
+                      isolated=copy.deepcopy(c);sr.compute(isolated,level='R')
+                      other=chains['B' if cid=='A' else 'A']
+                      xyz=np.array([a.coord for a in other.get_atoms() if a.element!='H'])
+                      for r in isolated:
+                          pos=r.id[1]; b=bound[cid,r.id]; delta=r.sasa-b
+                          assert delta>=-1e-6
+                          total+=delta
+                          dist=float(cdist(np.array([a.coord for a in r if a.element!='H']),xyz).min())
+                          rows.append(dict(target=n,chain=cid,residue=pos,aa=seq1(r.resname),points=points,isolated_sasa=float(r.sasa),dimer_sasa=float(b),buried_sasa=float(delta),opposite_chain_distance=dist,features=';'.join(label for aa,label in tags.get(pos,[]) if aa==seq1(r.resname))))
+                  summaries.append(dict(target=n,points=points,total_buried_sasa=total,interface_area=total/2))
+              assert hashlib.sha256(path.read_bytes()).hexdigest()==p['sha256']
+          for name,data in [('residue_sasa',rows),('mapping',mapping),('summary',summaries)]:
+              with (root/(name+'.csv')).open('w',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=list(data[0]));w.writeheader();w.writerows(data)
+          assert len(rows)==4*2*372
+          print('SUMMARY',json.dumps(summaries))
+          print('MAPPING',json.dumps({s:sum(x['status']==s for x in mapping) for s in ('matched','missing','mismatch')}))
+          for x in rows:
+              if x['points']==960 and x['features']:print('SITE',json.dumps(x))
+          print('FINAL_GATE PASS')
+          
+          PY
+          python assess.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HAM1-functional-sasa-v0.0.1
+          path: |
+            results/*.csv
+            results/provenance.json
+            assess.py
