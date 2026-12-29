@@ -1,0 +1,114 @@
+name: HAM1 Experimental Template Comparison Repair v0.0.2
+on:
+  push:
+    paths:
+      - '.github/workflows/ham1-template-comparison-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52307050492
+          name: HAM1-stereochemistry-v0.0.3
+          path: prior-rama
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52312388180
+          name: HAM1-stereochemistry-v0.0.6
+          path: prior-rota
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52583199436
+          name: HAM1-functional-geometry-v0.0.1
+          path: prior-geometry
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52586089861
+          name: HAM1-template-validation-v0.0.1
+          path: prior-template
+      - name: Audit archived records and compare
+        run: |
+          cat > compare.py <<'PY'
+          import json,csv,hashlib,collections
+          from pathlib import Path
+          root=Path('repair');root.mkdir()
+          def file(folder,name):
+              f=list(Path(folder).rglob(name));assert len(f)==1,(folder,name,f);return f[0]
+          def load(p):return json.loads(p.read_text())
+          def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          inputs={}
+          def flat(folder,name):
+              p=file(folder,name);inputs[str(p)]=digest(p);d=load(p)
+              rows=d['flat_results'];assert isinstance(rows,list)
+              print('SCHEMA',name,list(d),len(rows),list(rows[0]) if rows else [],json.dumps(rows[:1]))
+              return rows
+          def lookup(rows,c,pos):
+              return [r for r in rows if str(r.get('chain_id','')).strip()==c and str(r.get('resseq','')).strip()==str(pos)]
+          qc=load(Path('results/HAM1/HAM1_residue_QC_v0.0.1.json'))
+          with file('prior-geometry','mapping.csv').open() as f:maps=list(csv.DictReader(f))
+          aa3=dict(zip('ACDEFGHIKLMNPQRSTVWY','ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR'.split()))
+          templates={(n,t):flat('prior-template',n+'_'+t+'.json') for n in ('4F95','2J4E') for t in ('ramalyze','rotalyze')}
+          out=[];diagnostics=[]
+          for n,lys in [('CBSV',38),('UCBSV',38),('MES15',22),('MES03',26)]:
+              for t,folder in [('ramalyze','prior-rama'),('rotalyze','prior-rota')]:
+                  rows=flat(folder,n+'_'+t+'.json')
+                  pdb=file(folder,n+'.pdb')
+                  expected={'CBSV':'aaa2f65e0928906efe4f9e58f3eddddde435cf24a10221a7089bee5693b9c951','UCBSV':'ac1e665331085ddadff38378094082f26e448aff1505f94beb4db77e09915c14','MES15':'a91fb6757b0b5227352b047e8cf0296e9ceafbdf869aae63c8782054ceebddd6','MES03':'2283ecd29ab86eda2dfa657c0f57246682351ad3b66ffa376b4c7ec626e997d2'}[n]
+                  assert digest(pdb)==expected
+                  inputs[str(pdb)]=expected
+                  residues={}
+                  for line in pdb.read_text().splitlines():
+                      if line.startswith('ATOM  '):
+                          residues[(line[21].strip(),line[22:26].strip(),line[26].strip())]=line[17:20].strip()
+                  matched=[r for r in rows if residues.get((str(r.get('chain_id','')).strip(),str(r.get('resseq','')).strip(),str(r.get('icode','')).strip()))==r.get('resname')]
+                  diag=dict(target=n,test=t,records=len(rows),matched_pdb=len(matched),chains=dict(collections.Counter(str(r.get('chain_id')) for r in rows)),lys_records=[r for c in ('A','B') for r in lookup(rows,c,lys)],lys_present_in_pdb=[(c,residues.get((c,str(lys),''))) for c in ('A','B')])
+                  diagnostics.append(diag);print('DIAGNOSTIC',json.dumps(diag))
+                  assert len(matched)==len(rows),'record identity mismatch; no inferred numbering shift'
+                  for x in qc['ANNOTATION']:
+                      if x['pdb']!='2CAR' or len(x['states'][n])!=1:continue
+                      pos,aa=x['states'][n][0]
+                      for c in ('A','B'):
+                          assert residues.get((c,str(pos),''))==aa3[aa]
+                          rec=lookup(rows,c,pos)
+                          status='evaluated' if rec else ('not_applicable' if t=='rotalyze' and aa in 'AG' else 'missing_record')
+                          refs=[]
+                          for m in maps:
+                              if m['target']==n and m['chain']==c and m['target_residue']==str(pos):
+                                  rr=lookup(templates[m['template'],t],m['template_chain'],m['template_residue'])
+                                  assert all(r['resname']==aa3[m['template_aa']] for r in rr)
+                                  refs.append(dict(template=m['template'],chain=m['template_chain'],residue=m['template_residue'],aa=m['template_aa'],records=rr,status='evaluated' if rr else ('not_applicable' if t=='rotalyze' and m['template_aa'] in 'AG' else 'missing_record')))
+                          out.append(dict(target=n,chain=c,residue=pos,aa=aa,canonical=x['canonical'],test=t,status=status,records=rec,template_records=refs))
+                          if pos==lys:print('TARGET_LYS',json.dumps(out[-1]))
+          (root/'diagnostics.json').write_text(json.dumps(diagnostics,indent=2))
+          (root/'functional_comparison.json').write_text(json.dumps(out,indent=2))
+          (root/'input_hashes.json').write_text(json.dumps(inputs,indent=2))
+          assert all(digest(Path(p))==h for p,h in inputs.items())
+          counts=collections.Counter(r['status'] for r in out)
+          missing=[r for r in out if r['status']=='missing_record' or not r['template_records']]
+          print('COMPARISON',len(out),dict(counts),'unresolved',len(missing))
+          # Missing archived observations cannot be recreated without rerunning validation.
+          assert out and not missing,'Unresolved target observations; inspect diagnostics'
+          assert all(r['status']!='missing_record' for row in out for r in row['template_records']),'Unresolved template observations'
+          print('FINAL_GATE PASS')
+          PY
+          python compare.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HAM1-template-comparison-v0.0.2
+          path: |
+            repair/
+            compare.py
