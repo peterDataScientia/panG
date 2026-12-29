@@ -1,0 +1,106 @@
+name: CDK targeted recovery
+on:
+  push:
+    paths: ['.github/workflows/cdk_targeted_recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cdk-dataset-search
+          run-id: 52465447673
+          github-token: ${{ github.token }}
+          path: search
+      - run: |
+          mkdir -p output
+          python - <<'PY'
+          import requests,json,pathlib,re,csv,hashlib,io,zipfile
+          from requests.adapters import HTTPAdapter
+          from urllib3.util.retry import Retry
+          s=requests.Session()
+          s.mount('https://',HTTPAdapter(max_retries=Retry(total=2,backoff_factor=1,status_forcelist=[429,500,502,503,504])))
+          root=pathlib.Path('output')
+          pairs=[('CDK2','E1'),('CDK4','D1'),('CDK6','D3')]
+          rows={}; attempts=[]
+          def walk(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values(): yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x: yield from walk(v)
+          def add(a,source):
+              if not isinstance(a,dict): return
+              t=a.get('title') or a.get('titles') or ''
+              if isinstance(t,list): t=' '.join(z.get('title','') for z in t if isinstance(z,dict))
+              if not isinstance(t,str): return
+              desc=' '.join(str(a.get(k,'')) for k in ['description','descriptions','abstractText'])
+              body=t+' '+desc
+              if re.search(r'Hamzah Equation|entropic noise|inverse.frequency gamma',t,re.I): return
+              targets=[k+'/'+c for k,c in pairs if re.search(r'\b'+k+r'\b',body,re.I) and re.search(r'cyclin[\s-]*'+c+r'\b',body,re.I)]
+              if not targets: return
+              assay=re.findall(r'ADP.Glo|kinase activity|kinase assay|ATP titration|Michaelis.Menten|enzyme kinetics|phosphorylation assay|biochemical assay|substrate titration',body,re.I)
+              if not assay: return
+              doi=str(a.get('doi') or '')
+              fid=a.get('id') if 'figshare' in source else None
+              pmc=a.get('pmcid') or ''
+              key=doi.lower() or t.lower()
+              r=dict(title=t,doi=doi,targets=';'.join(targets),evidence=';'.join(sorted(set(assay))),figshare_id=fid,pmcid=pmc,source=source)
+              if key in rows:
+                  for k in ['figshare_id','pmcid']:
+                      if r[k]: rows[key][k]=r[k]
+              else: rows[key]=r
+          for p in pathlib.Path('search').rglob('*.json'):
+              for d in walk(json.loads(p.read_text())): add(d.get('attributes',d),p.name)
+          # Fresh exact queries, including abstracts.
+          for k,c in pairs:
+              try:
+                  q=f'("{k}" AND "cyclin {c}") AND ("kinase activity" OR "ADP-Glo" OR "kinase assay" OR "kinetics")'
+                  r=s.get('https://www.ebi.ac.uk/europepmc/webservices/rest/search',params={'query':q,'format':'json','resultType':'core','pageSize':100},timeout=45);r.raise_for_status()
+                  for a in r.json().get('resultList',{}).get('result',[]): add(a,'europepmc_exact')
+              except Exception as e: attempts.append(dict(source=k,error=str(e)))
+          ranked=sorted(rows.values(),key=lambda r:(not bool(r['figshare_id'] or r['pmcid']),-len(r['evidence'])))
+          with (root/'candidates.csv').open('w') as f:
+              w=csv.DictWriter(f,fieldnames=['title','doi','targets','evidence','figshare_id','pmcid','source']);w.writeheader();w.writerows(ranked)
+          def get(url,name,label):
+              try:
+                  r=s.get(url,timeout=45);r.raise_for_status();b=r.content
+                  ext=pathlib.Path(name).suffix.lower()
+                  if ext not in ['.pdf','.zip','.xlsx','.csv','.tsv','.txt','.xls','.pzfx']: raise ValueError('Unsupported format')
+                  if ext in ['.zip','.xlsx'] and not zipfile.is_zipfile(io.BytesIO(b)): raise ValueError('Invalid ZIP')
+                  if ext=='.pdf' and not b.startswith(b'%PDF'): raise ValueError('Invalid PDF')
+                  if ext=='.xls' and not b.startswith(bytes.fromhex('d0cf11e0')): raise ValueError('Invalid XLS')
+                  if not b or b.lstrip().lower().startswith((b'<html',b'<!doctype html')) or 'text/html' in r.headers.get('Content-Type',''): raise ValueError('Empty or HTML')
+                  p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+                  attempts.append(dict(candidate=label,url=url,file=name,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),status='downloaded_unreviewed'))
+              except Exception as e: attempts.append(dict(candidate=label,url=url,error=str(e)))
+          for i,a in enumerate(ranked[:40]):
+              print(a['targets'],a['title'],a['doi'])
+              if a['pmcid']: get('https://www.ebi.ac.uk/europepmc/webservices/rest/'+a['pmcid']+'/supplementaryFiles',f'{i}/supplement.zip',a['title'])
+              if a['figshare_id']:
+                  try:
+                      r=s.get('https://api.figshare.com/v2/articles/'+str(a['figshare_id']),timeout=30);r.raise_for_status()
+                      for f in r.json().get('files',[]):
+                          u=f.get('downloadUrl') or f.get('download_url') or ('https://api.figshare.com/v2/file/download/'+str(f['id']) if f.get('id') else None)
+                          if u: get(u,f'{i}/'+pathlib.Path(f['name']).name,a['title'])
+                  except Exception as e: attempts.append(dict(candidate=a['title'],error=str(e)))
+          for k,c in pairs:
+              if k!='CDK4':
+                  get('https://www.promega.com/-/media/files/resources/protocols/kinase-enzyme-appnotes/'+k.lower()+'-cyclin-'+c.lower()+'-kinase-assay.pdf',f'protocols/{k}_{c}.pdf','Manufacturer protocol')
+          get('https://www.carnabio.com/data/pdf/pdf13/p722.pdf','protocols/CDK4_D1.pdf','Manufacturer protocol')
+          (root/'manifest.json').write_text(json.dumps(attempts,indent=2))
+          print('Candidates:',len(ranked))
+          print(json.dumps(attempts,indent=2))
+          n=sum(x.get('status')=='downloaded_unreviewed' and x.get('candidate')!='Manufacturer protocol' for x in attempts)
+          print('Non-protocol downloads:',n)
+          if not n: raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cdk-targeted-recovery
+          path: output/
