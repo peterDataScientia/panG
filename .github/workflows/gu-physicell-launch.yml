@@ -1,0 +1,80 @@
+name: GU PhysiCell Studio launch
+on:
+  push:
+    paths:
+      - '.github/workflows/gu-physicell-launch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Launch one PhysiCell Studio session via GU API
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error, time
+          base = 'https://usegalaxy.org'
+          key = os.environ.get('GU_API_KEY')
+          if not key:
+              raise SystemExit('GU_API_KEY missing')
+          def request(path, payload=None):
+              headers={'x-api-key':key,'Accept':'application/json'}
+              data=None
+              if payload is not None:
+                  headers['Content-Type']='application/json'
+                  data=json.dumps(payload).encode()
+              req=urllib.request.Request(base+path,data=data,headers=headers)
+              with urllib.request.urlopen(req,timeout=25) as response:
+                  return json.load(response)
+          user=request('/api/users/current')
+          if not user.get('id') or user.get('is_anonymous'):
+              raise SystemExit('GU authentication not confirmed')
+          print('GU authentication: PASS')
+          tool='toolshed.g2.bx.psu.edu/repos/rheiland/physicell_studio/interactive_tool_pcstudio/2.48.0'
+          hist_name='CDK_PhysiCell_2D_Feasibility_v0.1.0'
+          histories=request('/api/histories')
+          if any(h.get('name')==hist_name and not h.get('deleted') for h in histories):
+              raise SystemExit('Dedicated history already exists. No duplicate launch.')
+          history=request('/api/histories',{'name':hist_name})
+          hid=history['id']
+          print('Dedicated Galaxy history created:',hist_name)
+          encoded=urllib.parse.quote(tool,safe='')
+          try:
+              build=request('/api/tools/'+encoded+'/build?'+urllib.parse.urlencode({'history_id':hid}))
+              params=build.get('inputs',[])
+              if isinstance(params,dict):
+                  params=list(params.values())
+              print('Tool input schema:',json.dumps([{k:x.get(k) for k in ('name','type','optional','label')} for x in params if isinstance(x,dict)]))
+              if build.get('errors'):
+                  raise SystemExit('Tool build returned validation errors')
+          except urllib.error.HTTPError as e:
+              print('Tool build HTTP status:',e.code)
+              raise SystemExit('No launch because build could not be verified')
+          try:
+              result=request('/api/tools',{'history_id':hid,'tool_id':tool,'inputs':{}})
+          except urllib.error.HTTPError as e:
+              print('Launch HTTP status:',e.code)
+              # Do not print response body, which could contain identifiers.
+              raise SystemExit('Launch rejected by Galaxy')
+          jobs=result.get('jobs',[])
+          print('Submitted jobs:',len(jobs))
+          print('Returned output names:',[x.get('output_name') for x in result.get('outputs',[])])
+          if len(jobs)!=1:
+              raise SystemExit('Expected exactly one job; no retry')
+          jid=jobs[0]['id']
+          for _ in range(12):
+              job=request('/api/jobs/'+urllib.parse.quote(jid,safe=''))
+              state=job.get('state','unknown')
+              print('Galaxy job state:',state,flush=True)
+              if state in {'running','ok','error','deleted','stopped','failed'}:
+                  break
+              time.sleep(5)
+          if state in {'error','deleted','stopped','failed'}:
+              raise SystemExit('Galaxy session could not start')
+          print('SESSION_SUBMITTED; this is not a completed simulation. GUI interaction may be needed.')
+          PY
