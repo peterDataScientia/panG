@@ -55,6 +55,14 @@ jobs:
               interactive=[j for j in all_jobs if ('interactive_tool' in str(j.get('tool_id','')) or 'interactivetool' in str(j.get('tool_id',''))) and j.get('state') in ('new','queued','running','waiting')]
               from collections import Counter
               print('ACTIVE INTERACTIVE JOB STATES:',json.dumps(dict(Counter(j.get('state') for j in interactive))))
+              for j in interactive:
+                  jd=get('/api/jobs/'+urllib.parse.quote(j['id'],safe=''))
+                  try:
+                      ep=get('/api/entry_points?'+urllib.parse.urlencode({'job_id':j['id']}))
+                      count=len(ep) if isinstance(ep,list) else None
+                  except urllib.error.HTTPError:
+                      count=None
+                  print('INTERACTIVE JOB SUMMARY:',json.dumps({'tool_id':j.get('tool_id'),'state':jd.get('state',j.get('state')),'created':jd.get('create_time',j.get('create_time')),'updated':jd.get('update_time',j.get('update_time')),'entry_point_count':count,'in_target_history':any(x.get('id')==j.get('id') for x in jobs)}))
           except urllib.error.HTTPError as e:
               print('Job list unavailable HTTP',e.code)
           PY
