@@ -1,0 +1,42 @@
+name: GU PhysiCell status
+on:
+  push:
+    paths:
+      - '.github/workflows/gu-physicell-status.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Inspect existing dedicated GU history without mutations
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,urllib.error
+          key=os.environ.get('GU_API_KEY')
+          if not key:
+              raise SystemExit('Missing GU_API_KEY')
+          def get(p):
+              with urllib.request.urlopen(urllib.request.Request('https://usegalaxy.org'+p,headers={'x-api-key':key}),timeout=25) as r:
+                  return json.load(r)
+          name='CDK_PhysiCell_2D_Feasibility_v0.1.0'
+          matches=[h for h in get('/api/histories') if h.get('name')==name and not h.get('deleted')]
+          if len(matches)!=1:
+              raise SystemExit('History not uniquely found')
+          h=matches[0]['id']
+          print('History:',name)
+          for d in get('/api/histories/'+urllib.parse.quote(h,safe='')+'/contents'):
+              if not d.get('deleted'):
+                  print('DATASET',d.get('name'),d.get('state'))
+          try:
+              jobs=get('/api/jobs?'+urllib.parse.urlencode({'history_id':h}))
+              for j in jobs:
+                  if 'pcstudio' in str(j.get('tool_id','')):
+                      print('STUDIO JOB STATE:',j.get('state','unknown'))
+          except urllib.error.HTTPError as e:
+              print('Job list unavailable HTTP',e.code)
+          PY
