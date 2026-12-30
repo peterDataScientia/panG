@@ -37,6 +37,24 @@ jobs:
               for j in jobs:
                   if 'pcstudio' in str(j.get('tool_id','')):
                       print('STUDIO JOB STATE:',j.get('state','unknown'))
+                      jid=j['id']
+                      detail=get('/api/jobs/'+urllib.parse.quote(jid,safe=''))
+                      print('JOB TIMES:',json.dumps({k:detail.get(k,j.get(k)) for k in ('create_time','update_time','state')}))
+                      print('JOB EXIT CODE:',detail.get('exit_code'))
+                      print('JOB HAS INFO:',bool(detail.get('info')))
+                      print('JOB HAS STDERR:',bool(detail.get('stderr') or detail.get('tool_stderr')))
+                      try:
+                          entries=get('/api/entry_points?'+urllib.parse.urlencode({'job_id':jid}))
+                          print('ENTRY POINT COUNT:',len(entries) if isinstance(entries,list) else 'unknown')
+                          if isinstance(entries,list):
+                              for ep in entries:
+                                  print('ENTRY POINT FLAGS:',json.dumps({k:ep.get(k) for k in ('active','configured','deleted','state')}))
+                      except urllib.error.HTTPError as e:
+                          print('Entry point inspection HTTP:',e.code)
+              all_jobs=get('/api/jobs')
+              interactive=[j for j in all_jobs if ('interactive_tool' in str(j.get('tool_id','')) or 'interactivetool' in str(j.get('tool_id',''))) and j.get('state') in ('new','queued','running','waiting')]
+              from collections import Counter
+              print('ACTIVE INTERACTIVE JOB STATES:',json.dumps(dict(Counter(j.get('state') for j in interactive))))
           except urllib.error.HTTPError as e:
               print('Job list unavailable HTTP',e.code)
           PY
