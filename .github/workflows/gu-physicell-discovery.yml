@@ -1,0 +1,62 @@
+name: GU PhysiCell Studio discovery
+on:
+  push:
+    paths:
+      - '.github/workflows/gu-physicell-discovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect authenticated GU tool catalog
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          base = 'https://usegalaxy.org'
+          key = os.environ.get('GU_API_KEY')
+          if not key:
+              raise SystemExit('GU_API_KEY not configured')
+          def get(path):
+              req = urllib.request.Request(base + path, headers={'x-api-key': key, 'Accept': 'application/json'})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.load(response)
+          user = get('/api/users/current')
+          if not isinstance(user, dict) or not user.get('id') or user.get('is_anonymous'):
+              raise SystemExit('GU authentication not confirmed')
+          print('GU authentication: PASS')
+          version = get('/api/version')
+          print('Galaxy version:', version.get('version_major', 'unknown'))
+          catalog = get('/api/tools?in_panel=false')
+          def walk(item):
+              if isinstance(item, list):
+                  for child in item:
+                      yield from walk(child)
+              elif isinstance(item, dict):
+                  if 'id' in item and 'name' in item:
+                      yield item
+                  for k in ('elems', 'tools', 'children', 'items'):
+                      if k in item:
+                          yield from walk(item[k])
+          found = {}
+          for item in walk(catalog):
+              if 'physicell' in (str(item.get('name','')) + ' ' + str(item.get('id',''))).lower() or 'pcstudio' in str(item.get('id','')).lower():
+                  found[item['id']] = item
+          print('PhysiCell tools:', len(found))
+          for identifier, tool in found.items():
+              print(json.dumps({k: tool.get(k) for k in ('id','name','version','description','tool_type')}, sort_keys=True))
+              try:
+                  detail = get('/api/tools/' + urllib.parse.quote(identifier, safe='') + '?io_details=true')
+                  for param in detail.get('inputs', []):
+                      print('INPUT', json.dumps({k: param.get(k) for k in ('name','type','label','optional','value','options')}, default=str))
+                  print('Output names:', [x.get('name') for x in detail.get('outputs', []) if isinstance(x, dict)])
+              except Exception as exc:
+                  print('Tool details unavailable:', type(exc).__name__)
+          if not found:
+              raise SystemExit('PhysiCell not found in authenticated GU catalog')
+          PY
