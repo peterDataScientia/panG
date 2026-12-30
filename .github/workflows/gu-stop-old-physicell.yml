@@ -1,0 +1,78 @@
+name: GU stop superseded PhysiCell session
+on:
+  push:
+    paths:
+      - '.github/workflows/gu-stop-old-physicell.yml'
+permissions:
+  contents: read
+jobs:
+  stop-old:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Stop only the explicitly identified old session
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,urllib.error,time
+          key=os.environ.get('GU_API_KEY')
+          if not key:
+              raise SystemExit('Missing GU_API_KEY')
+          def api(path,method='GET'):
+              req=urllib.request.Request('https://usegalaxy.org'+path,headers={'x-api-key':key,'Accept':'application/json'},method=method)
+              with urllib.request.urlopen(req,timeout=25) as response:
+                  body=response.read()
+                  return json.loads(body) if body else None
+          def enc(s):
+              return urllib.parse.quote(s,safe='')
+          tool='toolshed.g2.bx.psu.edu/repos/rheiland/physicell_studio/interactive_tool_pcstudio/2.48.0'
+          wanted='CDK_PhysiCell_2D_Feasibility_v0.1.0'
+          histories=[x for x in api('/api/histories') if x.get('name')==wanted and not x.get('deleted')]
+          if len(histories)!=1:
+              raise SystemExit('Target history not unique: no action')
+          hid=histories[0]['id']
+          target=[j for j in api('/api/jobs?'+urllib.parse.urlencode({'history_id':hid})) if j.get('tool_id')==tool]
+          if len(target)!=1:
+              raise SystemExit('Target Studio job not unique: no action')
+          target_id=target[0]['id']
+          others=[]
+          for j in api('/api/jobs'):
+              if j.get('tool_id')!=tool or j['id']==target_id:
+                  continue
+              detail=api('/api/jobs/'+enc(j['id']))
+              if str(detail.get('create_time',j.get('create_time',''))).startswith('2026-12-30T10:41:29.310140'):
+                  others.append((j,detail))
+          if len(others)!=1:
+              raise SystemExit('Exact previous session not uniquely found: no action')
+          old,details=others[0]
+          print('Confirmed old session:',details.get('create_time'),details.get('state'))
+          print('Protected target session:',target[0].get('state'))
+          if details.get('state') in ('running','queued','new','waiting'):
+              entries=api('/api/entry_points?'+urllib.parse.urlencode({'job_id':old['id']}))
+              if not isinstance(entries,list) or len(entries)!=1 or not entries[0].get('id'):
+                  raise SystemExit('Old entry point not uniquely identified: no action')
+              try:
+                  api('/api/entry_points/'+enc(entries[0]['id']),'DELETE')
+                  print('Old entry point stop requested: ACCEPTED')
+              except urllib.error.HTTPError as e:
+                  print('Stop rejected: HTTP',e.code)
+                  raise SystemExit(1)
+          else:
+              print('Old session already inactive: no mutation')
+          for _ in range(12):
+              old_state=api('/api/jobs/'+enc(old['id'])).get('state')
+              new_state=api('/api/jobs/'+enc(target_id)).get('state')
+              eps=api('/api/entry_points?'+urllib.parse.urlencode({'job_id':target_id}))
+              print('Old state:',old_state,'Protected target:',new_state,'Target entry points:',len(eps) if isinstance(eps,list) else None,flush=True)
+              if old_state not in ('running','queued','new','waiting') and new_state in ('running','ok','error','deleted','stopped'):
+                  break
+              time.sleep(5)
+          contents=api('/api/histories/'+enc(hid)+'/contents')
+          datasets=[d for d in contents if not d.get('deleted') and d.get('name','').startswith(('G01_','G02_','G03_','G04_'))]
+          print('Protected configurations:',len(datasets),'ready:',sum(d.get('state')=='ok' for d in datasets))
+          if old_state in ('running','queued','new','waiting'):
+              raise SystemExit('Old session not confirmed stopped')
+          if len(datasets)!=4 or any(d.get('state')!='ok' for d in datasets):
+              raise SystemExit('Protected configurations require review')
+          PY
