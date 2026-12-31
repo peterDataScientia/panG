@@ -1,0 +1,35 @@
+name: GU destination audit
+on:
+  push:
+    paths: ['.github/workflows/gu-destination-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect existing Galaxy jobs only
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+        run: |
+          python - <<'PY'
+          import urllib.request,json,os,collections
+          base='https://usegalaxy.org'
+          def get(path):
+              try:
+                  req=urllib.request.Request(base+path,headers={'x-api-key':os.environ['GU_API_KEY']})
+                  with urllib.request.urlopen(req,timeout=12) as r:return json.load(r)
+              except Exception as e:
+                  print('API',path,getattr(e,'code',type(e).__name__));return None
+          jobs=get('/api/jobs?state=ok&limit=30') or []
+          print('Completed jobs returned',len(jobs))
+          for j in jobs[:20]:
+              if not isinstance(j,dict) or 'id' not in j:continue
+              id=j['id'];d=get('/api/jobs/'+id+'/details') or {}
+              print('JOB',id,j.get('tool_id'),json.dumps({k:v for k,v in d.items() if any(x in k.lower() for x in ['destination','runner','handler','resource'])}))
+              m=get('/api/jobs/'+id+'/metrics')
+              if m is not None:print('METRICS',json.dumps(m))
+          PY
