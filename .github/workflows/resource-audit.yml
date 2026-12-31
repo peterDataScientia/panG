@@ -1,0 +1,40 @@
+name: Galaxy resource audit
+on:
+  push:
+    paths: ['.github/workflows/resource-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Galaxy configuration and resource parameters
+        env:
+          GU_API_KEY: ${{ secrets.GU_API_KEY }}
+          GE_API_KEY: ${{ secrets.GE_API_KEY }}
+          GE2_API_KEY: ${{ secrets.GE2_API_KEY }}
+        run: |
+          python - <<'PY'
+          import urllib.request,json,os
+          for name,base in [('GU','https://usegalaxy.org'),('GE','https://usegalaxy.eu'),('GE2','https://usegalaxy.eu')]:
+              print('\nPROFILE',name)
+              key=os.environ.get(name+'_API_KEY','')
+              if not key:
+                  print('Missing credential');continue
+              for path in ['/api/users/current','/api/configuration','/api/tools?in_panel=false','/api/job_resource_parameters']:
+                  try:
+                      req=urllib.request.Request(base+path,headers={'x-api-key':key})
+                      with urllib.request.urlopen(req,timeout=20) as res: d=json.load(res)
+                      if path.endswith('current'): print('Authentication OK')
+                      elif path.startswith('/api/tools'):
+                          for t in d:
+                              if isinstance(t,dict) and any(x in str(t.get('id','')).lower() for x in ['gromacs','gmx','interactive_tool_jupyter','physicell']):
+                                  print('Tool',t.get('id'))
+                      elif isinstance(d,dict):
+                          print(path,json.dumps({k:v for k,v in d.items() if any(x in k.lower() for x in ['cpu','core','memory','ram','walltime','resource','limit','quota','version'])}))
+                      else: print(path,'response type',type(d).__name__)
+                  except Exception as e: print(path,type(e).__name__,getattr(e,'code',''))
+          PY
